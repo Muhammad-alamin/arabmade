@@ -55,90 +55,110 @@
 
 @extends('front.layouts.master')
 @section('content')
-<main class="main">
-      <section class="section-box shop-template mt-60">
-        <div class="container">
-          <div class="row mb-100">
-            <div class="col-lg-1"></div>
-            <div class="col-lg-5">
-              <h3>Create an account</h3>
-              <p class="font-md color-gray-500">Access to all features. No credit card required.</p>
-              <form method="post" action="{{ route('register') }}">
-                @csrf
-                <div class="form-register mt-30 mb-30">
-                    <div class="form-group">
-                    <label class="mb-5 font-sm color-gray-700">User Name *</label>
-                    <input type="text" class="form-control" name="name" id="name" >
-                    @error('name')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
-                    </div>
-                    <div class="form-group">
-                    <label class="mb-5 font-sm color-gray-700">Email *</label>
-                    <input type="email" class="form-control" name="email" id="email" >
-                    @error('email')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
-                    </div>
-                    {{-- <div class="form-group">
-                    <label class="mb-5 font-sm color-gray-700">Mobile *</label>
-                    <input type="text" class="form-control" name="mobile" id="mobile" >
-                    @error('mobile')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
-                    </div> --}}
-                    <div class="form-group">
-                    <label class="mb-5 font-sm color-gray-700">Password *</label>
-                    <input type="password" class="form-control" name="password" id="password" >
-                    @error('password')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
-                    </div>
-                    <div class="form-group">
-                    <label class="mb-5 font-sm color-gray-700">Re-Password *</label>
-                    <input type="password" class="form-control" name="password_confirmation" id="confirmed_password" >
-                    </div>
-                    <div class="form-group">
-                    <label>
-                        <input class="checkagree" type="checkbox">By clicking Register button, you agree our terms and policy,
-                    </label>
-                    </div>
-                    <div class="form-group mb-0">
-                        {!! NoCaptcha::renderJs() !!}
-                        {!! NoCaptcha::display() !!}
-                        @error('g-recaptcha-response')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
-                    </div>
-                    <br>
-                    <div class="form-group">
-                    <button class="font-md-bold btn btn-buy" type="submit">Sign Up</button>
-                    </div>
-                    <div class="mt-20"><span class="font-xs color-gray-500 font-medium">Already have an account?</span><a class="font-xs color-brand-3 font-medium" href="{{ route('login') }}"> Sign In</a></div>
+ <!-- breadcrumb start -->
+ <div class="breadcrumb-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="page-title">
+                    <h2>create account</h2>
                 </div>
-              </form>
             </div>
-            <div class="col-lg-5">
-              <div class="box-login-social pt-65 pl-50">
-                <h5 class="text-center">Use Social Network Account</h5>
-                <div class="box-button-login mt-25">
-                    <a href="{{ url('authorized/google') }}" class="btn btn-login font-md-bold color-brand-3 mb-15">Sign up with<img src="{{ asset('front/assets/imgs/page/account/google.svg') }}" alt="Ecom"></a>
-                    {{-- <a href="{{ url('redirect') }}" class="btn btn-login font-md-bold color-brand-3 mb-15">Sign up with<span class="color-blue font-md-bold">Facebook</span></a> --}}
-                    <a href="{{ route('auth.github') }}" class="btn btn-login font-md-bold color-brand-3 mb-15">Sign up with Github<img src="{{ asset('front/assets/imgs/page/account/github.svg') }}" alt="Ecom"></a>
+            <div class="col-sm-6">
+                <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">create account</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- breadcrumb End -->
+
+
+<!-- section start -->
+<section class="register-page section-b-space">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3>Create an account</h3>
+                <div class="theme-card">
+                    <form method="post" action="{{ route('register') }}" class="theme-form">
+                        @csrf
+                        <div class="form-row row">
+                            <div class="col-md-6">
+                                <label for="fname">First Name</label>
+                                <input type="text" class="form-control" id="fname" name="name" placeholder="First Name" required="">
+                                @error('name')
+                                <i class="text-danger" style="color: red">{{ $message }}</i>
+                                @enderror
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lname">Last Name</label>
+                                <input type="text" class="form-control" id="lname" placeholder="Last Name" required="">
+                            </div>
+                        </div>
+                        <div class="form-row row">
+                            <div class="col-md-6">
+                                <label for="email">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Email" required="">
+                                @error('email')
+                                <i class="text-danger" style="color: red">{{ $message }}</i>
+                                @enderror
+                            </div>
+                            <div class="col-md-6">
+                                <label for="password">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required="">
+                                @error('password')
+                                <i class="text-danger" style="color: red">{{ $message }}</i>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="form-row row">
+                            <div class="col-md-6">
+                                <label for="password_confirmation">Re-Password</label>
+                                <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="Re-enter your password" required="">
+                            </div>
+                        </div>
+                        <div class="form-row row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label>
+                                        <input class="checkagree" type="checkbox">  By clicking Register button, you agree our terms and policy
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row row">
+                            <div class="col-md-12">
+                                {{-- {!! NoCaptcha::renderJs() !!}
+                                {!! NoCaptcha::display() !!} --}}
+                                @error('g-recaptcha-response')
+                                <i class="text-danger" style="color: red">{{ $message }}</i>
+                                @enderror
+                            </div>
+                        </div>
+                        <br>
+                        <div class="form-row row">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-solid">create Account</button>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="form-row row mt-20">
+                            <div class="col-md-12">
+                                <span class="font-xs color-gray-500 font-large" style="font-size: 18px;">Already have an account?</span>
+                                <a class="font-xs color-brand-3 font-large" style="font-size: 18px;" href="{{ route('login') }}">Sign In</a>
+                            </div>
+                        </div>
+                    </form>
                 </div>
-                <div class="mt-10 text-center"><span class="font-xs color-gray-900">Buying for work?</span><a class="color-brand-1 font-xs" href="#">Create a free business account</a></div>
-              </div>
             </div>
-          </div>
         </div>
-      </section>
-      <section class="section-box box-newsletter">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-6 col-md-7 col-sm-12">
-              <h3 class="color-white">Subscrible &amp; Get <span class="color-warning">10%</span> Discount</h3>
-              <p class="font-lg color-white">Get E-mail updates about our latest shop and <span class="font-lg-bold">special offers.</span></p>
-            </div>
-            <div class="col-lg-4 col-md-5 col-sm-12">
-              <div class="box-form-newsletter mt-15">
-                <form class="form-newsletter">
-                  <input class="input-newsletter font-xs" value="" placeholder="Your email Address">
-                  <button class="btn btn-brand-2">Sign Up</button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    </div>
+</section>
+<!-- Section ends -->
+
 @endsection

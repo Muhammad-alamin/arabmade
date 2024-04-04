@@ -1,26 +1,37 @@
-    <script src="{{ asset('front/assets/js/vendors/modernizr-3.6.0.min.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/jquery-3.6.0.min.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/jquery-migrate-3.3.0.min.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/waypoints.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/wow.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/magnific-popup.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/perfect-scrollbar.min.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/select2.min.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/isotope.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/scrollup.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/swiper-bundle.min.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/noUISlider.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/slider.js') }}"></script>
-    <!-- Count down-->
-    <script src="{{ asset('front/assets/js/vendors/counterup.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/jquery.countdown.min.js') }}"></script>
-    <!-- Count down--><script src="{{ asset('front/assets/js/vendors/jquery.elevatezoom.js') }}"></script>
-    <script src="{{ asset('front/assets/js/vendors/slick.js') }}"></script>
-    <script src="{{ asset('front/assets/js/main.js?v=3.0.0') }}"></script>
-    <script src="{{ asset('front/assets/js/shop.js?v=1.2.1') }}"></script>
-    <script src="https://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
-    <script src="https://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+<!-- latest jquery-->
+<script src="{{ asset('front/assets/js/jquery-3.3.1.min.js') }}"></script>
+
+<!-- menu js-->
+<script src="{{ asset('front/assets/js/menu.js') }}"></script>
+<script src="{{ asset('front/assets/js/sticky-menu.js') }}"></script>
+
+<!-- lazyload js-->
+<script src="{{ asset('front/assets/js/lazysizes.min.js') }}"></script>
+
+<!-- slick js-->
+<script src="{{ asset('front/assets/js/slick.js') }}"></script>
+
+<!-- Bootstrap js-->
+<script src="{{ asset('front/assets/js/bootstrap.bundle.min.js') }}"></script>
+
+<!-- feather icon js-->
+<script src="{{ asset('front/assets/js/feather.min.js') }} "></script>
+
+<!-- Timer js-->
+<script src="{{ asset('front/assets/js/timer.js') }}"></script>
+
+<!-- Video js-->
+<script src="{{ asset('front/assets/js/jquery.vide.min.js') }}"></script>
+
+<!-- Bootstrap Notification js-->
+<script src="{{ asset('front/assets/js/bootstrap-notify.min.js') }}"></script>
+
+<!-- Theme js-->
+<script src="{{ asset('front/assets/js/theme-setting.js') }}"></script>
+<script src="{{ asset('front/assets/js/script.js') }}"></script>
+<script src="{{ asset('front/assets/js/color-setting.js') }}"></script>
+{{-- <script src="https://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="https://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script> --}}
 
 
 

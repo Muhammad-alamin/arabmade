@@ -1,68 +1,138 @@
-
-<footer class="footer">
-    <div class="footer-1">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-4 width-25 mb-30">
-            <h4 class="mb-30 color-gray-1000">Contact</h4>
-            <?php
-                $header_contents = DB::table('header_contents')->first();
-            ?>
-            @if (isset($header_contents->address))
-            <div class="font-md mb-20 color-gray-900"><strong class="font-md-bold">Address:</strong> {{ $header_contents->address }}</div>
-            @endif
-            @if (isset($header_contents->phone))
-            <div class="font-md mb-20 color-gray-900"><strong class="font-md-bold">Phone:</strong> {{ $header_contents->phone }}</div>
-            @endif
-            @if (isset($header_contents->email))
-            <div class="font-md mb-20 color-gray-900"><strong class="font-md-bold">E-mail:</strong> {{ $header_contents->email }}</div>
-            @endif
-            <ul class="menu-footer">
-                <li><a href="{{ route('contact') }}">Contact Us</a></li>
-            </ul>
-            {{-- <div class="font-md mb-20 color-gray-900"><strong class="font-md-bold">Hours:</strong> 8:00 - 17:00, Mon - Sat</div> --}}
-            <div class="mt-30">
-                <a class="icon-socials icon-facebook" href="https://www.facebook.com/Kraftyee"></a>
-                <a class="icon-socials icon-instagram" href="https://www.instagram.com/kraftyeeofficial/"></a>
+ <!-- footer start -->
+ <footer class="footer-light">
+    <div class="light-layout">
+        <div class="container">
+            <section class="small-section border-section border-top-0">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="subscribe">
+                            <div>
+                                <h4>KNOW IT ALL FIRST!</h4>
+                                <p>Never Miss Anything From Multikart By Signing Up To Our Newsletter.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <form
+                            action="https://pixelstrap.us19.list-manage.com/subscribe/post?u=5a128856334b598b395f1fc9b&amp;id=082f74cbda"
+                            class="form-inline subscribe-form auth-form needs-validation" method="post"
+                            id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" target="_blank">
+                            <div class="form-group mx-sm-3">
+                                <input type="text" class="form-control" name="EMAIL" id="mce-EMAIL"
+                                    placeholder="Enter your email" required="required">
+                            </div>
+                            <button type="submit" class="btn btn-solid" id="mc-submit">subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <section class="section-b-space light-layout">
+        <div class="container">
+            <div class="row footer-theme partition-f">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-title footer-mobile-title">
+                        <h4>about</h4>
+                    </div>
+                    <div class="footer-contant">
+                        <div class="footer-logo"><img src="../assets/images/icon/logo/32.png" alt=""></div>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
+                            ut labore et dolore magna aliqua. Ut enim ad minim veniam,</p>
+                        <div class="footer-social">
+                            <ul>
+                                <li><a href="#"><i class="fa fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                                <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa fa-instagram"></i></a></li>
+                                <li><a href="#"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col offset-xl-1">
+                    <div class="sub-title">
+                        <div class="footer-title">
+                            <h4>my account</h4>
+                        </div>
+                        <div class="footer-contant">
+                            <ul>
+                                <li><a href="#">mens</a></li>
+                                <li><a href="#">womens</a></li>
+                                <li><a href="#">clothing</a></li>
+                                <li><a href="#">accessories</a></li>
+                                <li><a href="#">featured</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="sub-title">
+                        <div class="footer-title">
+                            <h4>why we choose</h4>
+                        </div>
+                        <div class="footer-contant">
+                            <ul>
+                                <li><a href="#">shipping & return</a></li>
+                                <li><a href="#">secure shopping</a></li>
+                                <li><a href="#">gallary</a></li>
+                                <li><a href="#">affiliates</a></li>
+                                <li><a href="#">contacts</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="sub-title">
+                        <div class="footer-title">
+                            <h4>store information</h4>
+                        </div>
+                        <div class="footer-contant">
+                            <ul class="contact-list">
+                                <li><i class="fa fa-map-marker"></i>Multikart Demo Store, Demo store India
+                                    345-659</li>
+                                <li><i class="fa fa-phone"></i>Call Us: 123-456-7898</li>
+                                <li><i class="fa fa-envelope"></i>Email Us: Support@Multikart.com</li>
+                                <li><i class="fa fa-fax"></i>Fax: 123456</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-          <?php
-                $parentCategories = DB::table('parent_footers')->limit(3)->get();
-            ?>
-            @if (!empty($parentCategories))
-                @foreach ($parentCategories as $parentCategory)
-                    <div class="col-lg-4 width-20 mb-30">
-                        <h4 class="mb-30 color-gray-1000">{{ $parentCategory->parent_footer_name }}</h4>
-                        <?php
-                            $childCategories = DB::table('child_footers')->where('parent_footer_id',$parentCategory->id)->get();
-                        ?>
-                        <ul class="menu-footer">
-                        @if (!empty($childCategories))
-                            @foreach ($childCategories as $childCategory)
-                                <li><a href="{{ route('information', encrypt($childCategory->id)) }}">{{ $childCategory->child_footer_name }}</a></li>
-                            @endforeach
-                        @endif
+        </div>
+    </section>
+    <div class="sub-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-6 col-md-6 col-sm-12">
+                    <div class="footer-end">
+                        <p><i class="fa fa-copyright" aria-hidden="true"></i> 2023-24 themeforest powered by
+                            pixelstrap</p>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-md-6 col-sm-12">
+                    <div class="payment-card-bottom">
+                        <ul>
+                            <li>
+                                <a href="#"><img src="../assets/images/icon/visa.png" alt=""></a>
+                            </li>
+                            <li>
+                                <a href="#"><img src="../assets/images/icon/mastercard.png" alt=""></a>
+                            </li>
+                            <li>
+                                <a href="#"><img src="../assets/images/icon/paypal.png" alt=""></a>
+                            </li>
+                            <li>
+                                <a href="#"><img src="../assets/images/icon/american-express.png" alt=""></a>
+                            </li>
+                            <li>
+                                <a href="#"><img src="../assets/images/icon/discover.png" alt=""></a>
+                            </li>
                         </ul>
                     </div>
-                @endforeach
-            @endif
-        </div>
-      </div>
-    </div>
-    <div class="footer-2">
-      <div class="container">
-        <div class="footer-bottom mt-20">
-          <div class="row">
-            <div class="col-lg-6 col-md-12 text-center text-lg-start"><span class="color-gray-900 font-sm">Copyright &copy; <script>document.write(new Date().getFullYear());</script> Kraftyee Marketplace. All rights reserved.</span></div>
-            <div class="col-lg-6 col-md-12 text-center text-lg-end">
-              {{-- <ul class="menu-bottom">
-                <li><a class="font-sm color-gray-900" href="page-term.html">Conditions of Use</a></li>
-                <li><a class="font-sm color-gray-900" href="page-term.html">Privacy Notice</a></li>
-                <li><a class="font-sm color-gray-900" href="page-careers.html">Interest-Based Ads</a></li>
-              </ul> --}}
+                </div>
             </div>
-          </div>
         </div>
-      </div>
     </div>
-  </footer>
+</footer>
+<!-- footer end -->

@@ -49,100 +49,72 @@
 
 @extends('front.layouts.master')
 @section('content')
-<main class="main">
-    <section class="section-box shop-template mt-60">
-      <div class="container">
-        <div class="row mb-100">
-          <div class="col-lg-1"></div>
-          <div class="col-lg-5">
-            <h3>Member Login</h3>
-            <p class="font-md color-gray-500">Welcome back!</p>
-            <form method="POST" action="{{ route('login') }}">
-            @csrf
-            <div class="form-register mt-30 mb-30">
-              <div class="form-group">
-                <label class="mb-5 font-sm color-gray-700">Email *</label>
-                <input type="email" class="form-control @error('email') is-invalid @enderror " name="email" id="email"   value="{{ old('email') }}" required autocomplete="email" autofocus >
-                @error('email')
-                <span class="invalid-feedback" role="alert" style="color: red">
-                    <strong>{{ $message }}</strong>
-                </span>
-                @enderror
-              </div>
-              <div class="form-group">
-                <label class="mb-5 font-sm color-gray-700">Password *</label>
-                <input type="password" class="form-control @error('password') is-invalid @enderror " name="password" id="password"  required autocomplete="current-password">
-                @error('password')
-                <span class="invalid-feedback" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-                @enderror
-              </div>
-              <div class="row">
-                <div class="col-lg-6">
-                  <div class="form-group">
-                    <label class="color-gray-500 font-xs">
-                        <input type="checkbox" class="custom-checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }} > Remember Me
-                    </label>
-                  </div>
-                </div>
-                @if (Route::has('password.request'))
-                <div class="col-lg-6 text-end">
-                    <div class="form-group"><a class="font-xs color-gray-500" href="{{ route('password.request') }}">Forgot your password?</a></div>
-                  </div>
-                 @endif
-                <div class="form-group mb-0">
-                    {!! NoCaptcha::renderJs() !!}
-                    {!! NoCaptcha::display() !!}
-                    @error('g-recaptcha-response')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
-                </div>
-                {{-- <div class="col-lg-6 text-end">
-                  <div class="form-group">
-                    @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}">Forget your password?</a>
-                    @endif
-                  </div>
-                </div> --}}
-              </div>
-              <br>
-              <div class="form-group">
-                <input class="font-md-bold btn btn-buy" type="submit" value="Sign In">
-              </div>
-              <div class="mt-20"><span class="font-xs color-gray-500 font-medium">Dont have an account?</span><a class="font-xs color-brand-3 font-medium" href="{{ route('register') }}">Sign Up</a></div>
-            </div>
-            </form>
-          </div>
-          <div class="col-lg-5">
-            <div class="box-login-social pt-65 pl-50">
-              <h5 class="text-center">Use Social Network Account</h5>
-              <div class="box-button-login mt-25">
-                <a href="{{ url('authorized/google') }}" class="btn btn-login font-md-bold color-brand-3 mb-15">Sign in with<img src="{{ asset('front/assets/imgs/page/account/google.svg') }}" alt="Ecom"></a>
-                {{-- <a href="{{ url('redirect') }}" class="btn btn-login font-md-bold color-brand-3 mb-15">Sign in with<span class="color-blue font-md-bold">Facebook</span></a> --}}
-                <a href="{{ route('auth.github') }}" class="btn btn-login font-md-bold color-brand-3 mb-15">Sign in with Github<img src="{{ asset('front/assets/imgs/page/account/github.svg') }}" alt="Ecom"></a>
-            </div>
-              <div class="mt-10 text-center"><span class="font-xs color-gray-900">Buying for work?</span><a class="color-brand-1 font-xs" href="#">Create a free business account</a></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    {{-- <section class="section-box box-newsletter">
-      <div class="container">
+ <!-- breadcrumb start -->
+ <div class="breadcrumb-section">
+    <div class="container">
         <div class="row">
-          <div class="col-lg-6 col-md-7 col-sm-12">
-            <h3 class="color-white">Subscrible &amp; Get <span class="color-warning">10%</span> Discount</h3>
-            <p class="font-lg color-white">Get E-mail updates about our latest shop and <span class="font-lg-bold">special offers.</span></p>
-          </div>
-          <div class="col-lg-4 col-md-5 col-sm-12">
-            <div class="box-form-newsletter mt-15">
-              <form class="form-newsletter">
-                <input class="input-newsletter font-xs" value="" placeholder="Your email Address">
-                <button class="btn btn-brand-2">Sign Up</button>
-              </form>
+            <div class="col-sm-6">
+                <div class="page-title">
+                    <h2>customer's login</h2>
+                </div>
             </div>
-          </div>
+            <div class="col-sm-6">
+                <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item active">login</li>
+                    </ol>
+                </nav>
+            </div>
         </div>
-      </div>
-    </section> --}}
-  </main>
+    </div>
+</div>
+<!-- breadcrumb End -->
+
+
+<!-- section start -->
+<section class="login-page section-b-space">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <h3>Login</h3>
+                <div class="theme-card">
+                    <form method="POST" action="{{ route('login') }}" class="theme-form">
+                        @csrf
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" placeholder="Email" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                            @error('email')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" placeholder="Enter your password" name="password" required autocomplete="current-password">
+                            @error('password')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <button type="submit" class="btn btn-solid">Login</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-6 right-login">
+                <h3>New Customer</h3>
+                <div class="theme-card authentication-right">
+                    <h6 class="title-font">Create A Account</h6>
+                    <p>Sign up for a free account at our store. Registration is quick and easy. It allows you to be
+                        able to order from our shop. To start shopping click register.</p>
+                    <a href="{{ route('register') }}" class="btn btn-solid">Create an Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Section ends -->
+
 @endsection

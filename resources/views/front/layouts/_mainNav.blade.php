@@ -1,94 +1,240 @@
-
-<header class="header sticky-bar">
-    <div class="container">
-      <div class="main-header">
-        <div class="header-left">
-            <?php
-                $header_contents = DB::table('header_contents')->first();
-            ?>
-            @if (isset($header_contents->logo))
-                <div class="header-logo"><a class="d-flex" href="{{ route('home') }}"><img alt="Ecom" src="{{asset($header_contents->logo)}}" style="height: 80px;"></a></div>
-            @endif
-          <div class="header-search">
-            <div class="box-header-search">
-                <form class="form-search" method="post" action="{{ route('front.product.search') }}" id="searchForm">
-                  @csrf <!-- Include CSRF token for security -->
-                  <div class="box-keysearch">
-                    <input class="form-control font-xs" type="text" name="product_search" id="product_search" value="{{ request('product_search') }}" placeholder="Search for items">
-                  </div>
-                </form>
-              </div>
-          </div>
-          <div class="header-nav">
-            <nav class="nav-main-menu d-none d-xl-block">
-              <ul class="main-menu">
-                <li class=""><a class="active" href="{{ route('home') }}">Home</a>
-                </li>
-                <li class=""><a href="{{ route('front.shop') }}">Shop</a>
-                </li>
-                <li class=""><a href="{{route('seller.create')}}">Become an Seller</a>
-                </li>
-                <li class=""><a href="{{ route('all.vendors') }}">All Supplier</a>
-                </li>
-                <li class=""><a href="{{ route('front.rfq.create') }}">RFQ</a>
-                </li>
-              </ul>
-            </nav>
-            <div class="burger-icon burger-icon-white"><span class="burger-icon-top"></span><span class="burger-icon-mid"></span><span class="burger-icon-bottom"></span></div>
-          </div>
-            @if (Route::has('login'))
-            @auth()
-            <div class="header-shop">
-                <div class="d-inline-block box-dropdown-cart" ><span class="font-lg icon-list icon-account"style="padding-left: 30px">{{ Str::limit(auth()->user()->name,8) }}</span>
-                <div class="dropdown-account">
-                    <ul>
-                    @if (auth()->user()->role_as == 'admin')
-                    <li><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                    @elseif (auth()->user()->role_as == 'vendor')
-                    <li><a href="{{ route('seller.dashboard') }}">Dashboard</a></li>
-                    @else
-                    <li><a href="{{ route('front.orders') }}">Dashboard</a></li>
-                    @endif
-                    <li><a href="{{ route('front.order.request') }}">Order Request</a></li>
-                    <li><a href="{{ route('front.orders') }}">My Orders</a></li>
-                    <li><a href="{{ route('front.rfq') }}">My RFQ</a></li>
-                    <li><a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}">Setting</a></li>
-                    <li>
-                        <a class="" href="{{ route('logout') }}"
-                           onclick="event.preventDefault();
-                                                         document.getElementById('logout-form').submit();">
-                            <em class="icon ni ni-signout"></em><span></span>Sign out
-                        </a>
-
-                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                            @csrf
-                        </form>
-                    </li>
+<!-- header start -->
+<header class="header-style-5 color-style style-classic" id="sticky-header">
+    <div class="mobile-fix-option"></div>
+    <div class="top-header top-header-theme">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="header-contact">
+                        <ul>
+                            <li>Welcome to Our store Multikart</li>
+                            <li><i class="fa fa-phone" aria-hidden="true"></i>Call Us: 123 - 456 - 7890</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-end">
+                    <ul class="header-dropdown">
+                        <li class="mobile-wishlist"><a href="#"><i class="fa fa-heart" aria-hidden="true"></i></a>
+                        </li>
+                        <li class="onhover-dropdown mobile-account"> <i class="fa fa-user" aria-hidden="true"></i>
+                            My Account
+                            <ul class="onhover-show-div">
+                                <li><a href="login.html">Login</a></li>
+                                <li><a href="register.html">register</a></li>
+                            </ul>
+                        </li>
                     </ul>
                 </div>
-                </div>
-                {{-- <div class="d-inline-block box-dropdown-cart"><span class="font-lg icon-list"></span> --}}
-
-                {{-- </div><a class="font-lg icon-list "><span></span></a> --}}
             </div>
-            @else
-            <a href="{{ route('login') }}" class="" style="margin-right: 40px;"><i
-                class="w-icon-account"></i>Sign In
-            </a>
-            @endauth
-            @endif
-
-
-            @if(auth()->check())
-            @if(Route::has('login'))
-                @if(auth()->user()->role_as == 'admin')
-                    {{-- <a href="{{route('admin.dashboard')}}"><span>Dashboard</span></a> --}}
-                @elseif(auth()->user()->role_as == 'vendor')
-                    {{-- <a href="{{route('vendor.dashboard')}}"><em class="icon ni ni-signout"></em><span>Dashboard</span></a> --}}
-                @endif
-            @endif
-            @endif
         </div>
-      </div>
     </div>
-  </header>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="main-menu">
+                    <div class="menu-left">
+                        <div class="navbar d-block d-xl-none">
+                            <a href="javascript:void(0)">
+                                <div class="bar-style" id="toggle-sidebar-res"><i class="fa fa-bars sidebar-bar"
+                                        aria-hidden="true"></i>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="brand-logo">
+                            <a href="index.html"><img src="../assets/images/icon/logo/f11.png"
+                                    class="img-fluid blur-up lazyload" alt=""></a>
+                        </div>
+                    </div>
+                    <div>
+                        <form class="form_search" role="form">
+                            <input id="query search-autocomplete" type="search"
+                                placeholder="Search any Device or Gadgets..." class="nav-search nav-search-field"
+                                aria-expanded="true">
+                            <button type="submit" name="nav-submit-button" class="btn-search">
+                                <i class="ti-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="menu-right pull-right">
+                        <nav class="text-start">
+                            <div class="toggle-nav"><i class="fa fa-bars sidebar-bar"></i></div>
+                        </nav>
+                        <div>
+                            <div class="icon-nav">
+                                <ul>
+                                    <li class="onhover-div mobile-search d-xl-none d-inline-block">
+                                        <div><img src="../assets/images/icon/search.png" onclick="openSearch()"
+                                                class="img-fluid blur-up lazyload" alt=""> <i class="ti-search"
+                                                onclick="openSearch()"></i></div>
+                                        <div id="search-overlay" class="search-overlay">
+                                            <div> <span class="closebtn" onclick="closeSearch()"
+                                                    title="Close Overlay">×</span>
+                                                <div class="overlay-content">
+                                                    <div class="container">
+                                                        <div class="row">
+                                                            <div class="col-xl-12">
+                                                                <form>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            id="exampleInputPassword1"
+                                                                            placeholder="Search a Product">
+                                                                    </div>
+                                                                    <button type="submit" class="btn btn-primary"><i
+                                                                            class="fa fa-search"></i></button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="onhover-div d-sm-inline-block d-none">
+                                        <a href="compare.html"><img src="../assets/images/icon/rotate.png"
+                                                class="img-fluid blur-up lazyload" title="compare" alt=""></a>
+                                    </li>
+                                    <li class="onhover-div mobile-setting">
+                                        <div><img src="../assets/images/icon/setting.png"
+                                                class="img-fluid blur-up lazyload" alt=""> <i
+                                                class="ti-settings"></i></div>
+                                        <div class="show-div setting">
+                                            <h6>language</h6>
+                                            <ul>
+                                                <li><a href="#">english</a></li>
+                                                <li><a href="#">french</a></li>
+                                            </ul>
+                                            <h6>currency</h6>
+                                            <ul class="list-inline">
+                                                <li><a href="#">euro</a></li>
+                                                <li><a href="#">rupees</a></li>
+                                                <li><a href="#">pound</a></li>
+                                                <li><a href="#">doller</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li class="onhover-div mobile-cart">
+                                        <div><img src="../assets/images/icon/cart.png"
+                                                class="img-fluid blur-up lazyload" alt=""> <i
+                                                class="ti-shopping-cart"></i></div>
+                                        <span class="cart_qty_cls">2</span>
+                                        <ul class="show-div shopping-cart">
+                                            <li>
+                                                <div class="media">
+                                                    <a href="#"><img alt="" class="me-3"
+                                                            src="../assets/images/fashion/product/1.jpg"></a>
+                                                    <div class="media-body">
+                                                        <a href="#">
+                                                            <h4>item name</h4>
+                                                        </a>
+                                                        <h4><span>1 x $ 299.00</span></h4>
+                                                    </div>
+                                                </div>
+                                                <div class="close-circle"><a href="#"><i class="fa fa-times"
+                                                            aria-hidden="true"></i></a></div>
+                                            </li>
+                                            <li>
+                                                <div class="media">
+                                                    <a href="#"><img alt="" class="me-3"
+                                                            src="../assets/images/fashion/product/2.jpg"></a>
+                                                    <div class="media-body">
+                                                        <a href="#">
+                                                            <h4>item name</h4>
+                                                        </a>
+                                                        <h4><span>1 x $ 299.00</span></h4>
+                                                    </div>
+                                                </div>
+                                                <div class="close-circle"><a href="#"><i class="fa fa-times"
+                                                            aria-hidden="true"></i></a></div>
+                                            </li>
+                                            <li>
+                                                <div class="total">
+                                                    <h5>subtotal : <span>$299.00</span></h5>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="buttons"><a href="cart.html" class="view-cart">view
+                                                        cart</a> <a href="#" class="checkout">checkout</a></div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bottom-part">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-3">
+                    <div class="category-menu d-none d-xl-block h-100">
+                        <div id="toggle-sidebar" class="toggle-sidebar">
+                            <i class="fa fa-bars sidebar-bar"></i>
+                            <h5 class="mb-0">shop by category</h5>
+                        </div>
+                    </div>
+                    <div class="sidenav fixed-sidebar marketplace-sidebar">
+                        <nav>
+                            <div>
+                                <div class="sidebar-back text-start d-xl-none d-block"><i
+                                        class="fa fa-angle-left pe-2" aria-hidden="true"></i> Back</div>
+                            </div>
+                            @php
+                                $categories = DB::table('categories')->get();
+                            @endphp
+
+                            <ul @if(count($categories) > 0)id="sub-menu"@endif class="sm pixelstrap sm-vertical">
+                                @foreach($categories as $category)
+                                    <li>
+                                        <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}">{{ $category->category_name }}</a>
+                                        @php
+                                            $sub_cat = DB::table('parent_sub_categories')->where('parent_category_id', $category->id)->get();
+                                        @endphp
+                                        @if(count($sub_cat) > 0)
+                                            <ul>
+                                                @foreach($sub_cat as $each_cat)
+                                                    <li><a href="{{ route('sub-category.product', ['categoryName' => str_replace(' ', '-', $category->category_name), 'subCategoryName' => str_replace(' ', '-', $each_cat->sub_cat_name)]) }}">{{ $each_cat->sub_cat_name }}</a></li>
+                                                @endforeach
+                                            </ul>
+                                        @endif
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                <div class="col-xl-9">
+                    <div class="main-nav-center">
+                        <nav class="text-start">
+                            <!-- Sample menu definition -->
+                            <ul id="main-menu" class="sm pixelstrap sm-horizontal">
+                                <li>
+                                    <div class="mobile-back text-end">Back<i class="fa fa-angle-right ps-2"
+                                            aria-hidden="true"></i></div>
+                                </li>
+                                <li><a href="index.html">Home</a></li>
+                                <li class="mega" id="hover-cls">
+                                    <a href="#">feature</a>
+                                </li>
+                                <li>
+                                    <a href="#">shop</a>
+                                </li>
+                                <li>
+                                    <a href="#">product</a>
+                                </li>
+                                <li><a href="#">pages</a>
+                                </li>
+                                <li>
+                                    <a href="#">blog</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- header end -->
