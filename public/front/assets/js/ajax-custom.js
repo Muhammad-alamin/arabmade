@@ -17,7 +17,7 @@ var states = new Bloodhound({
         datumTokenizer: Bloodhound.tokenizers.obj.whitespace('name'),
         queryTokenizer: Bloodhound.tokenizers.whitespace,
         local: [
-            {'name':'WOMEN PINK SHIRT', 'image': '../assets/images/fashion/product/1.jpg', 'price':'$250'}, 
+            {'name':'WOMEN PINK SHIRT', 'image': '../assets/images/fashion/product/1.jpg', 'price':'$250'},
             {'name':'Apple Phones', 'image': '../assets/images/fashion/product/55.jpg', 'price':'$250'},
             {'name':'Body Lotion', 'image': '../assets/images/fashion/product/56.jpg', 'price':'$250'},
             {'name':'Car Accessories', 'image': '../assets/images/fashion/product/57.jpg', 'price':'$250'},

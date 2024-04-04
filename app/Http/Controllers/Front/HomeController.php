@@ -389,28 +389,80 @@ class HomeController extends Controller
 
     }
 
-    public function search(Request $request){
+//     public function search(Request $request){
 
-        $append = [];
+//         $append = [];
 
-//        $products = Product::where('product_name', 'LIKE','%'.$searchingData.'%');
-        $products = Product::orderBy('id', 'desc');
+// //        $products = Product::where('product_name', 'LIKE','%'.$searchingData.'%');
+//         $products = Product::orderBy('id', 'desc');
 
-        if ($request->product_search != null) {
-            $products = $products->where(function($query) use($request) {
-                return $query->where('product_name', 'like', '%' . $request->product_search . '%');
-            });
-            $append['product_search'] = $request->product_search;
-        }
-//       $searchingData = $request->input('product_search');
-       $products = $products->paginate(9)->appends($append);
-//        echo "<pre>";print_r($data);die;
-        $categories = Category::orderBy('id', 'desc')->get();
-        // $services = Category::where('types','=','service')->orderBy('id', 'desc')->get();
-        $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
-        return view('front.product', compact('products', 'categories', 'brand'));
-//        return view('front.product_search.view')->with('products',$products);
+//         if ($request->product_search != null) {
+//             $products = $products->where(function($query) use($request) {
+//                 return $query->where('product_name', 'like', '%' . $request->product_search . '%');
+//             });
+//             $append['product_search'] = $request->product_search;
+//         }
+// //       $searchingData = $request->input('product_search');
+//        $products = $products->paginate(9)->appends($append);
+// //        echo "<pre>";print_r($data);die;
+//         $categories = Category::orderBy('id', 'desc')->get();
+//         // $services = Category::where('types','=','service')->orderBy('id', 'desc')->get();
+//         $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
+//         return view('front.product', compact('products', 'categories', 'brand'));
+// //        return view('front.product_search.view')->with('products',$products);
+//     }
+
+public function search(Request $request){
+    $products = Product::orderBy('id', 'desc');
+
+    if ($request->has('product_search')) {
+        $products = $products->where('product_name', 'like', '%' . $request->product_search . '%');
     }
+
+    $products = $products->get();
+
+    return view('front.search_results')->with('products', $products);
+}
+
+
+public function autocompleteSearch(Request $request){
+
+    if($request->ajax()){
+
+        $data = DB::table('products')
+            ->select('products.*')
+            ->where('product_name','like','%'.$request->search.'%')
+            ->get();
+
+        $output='';
+        if(count($data)>0){
+            foreach($data as $row){
+                $d_id = encrypt($row->id);
+                $output .='
+                    <a href="front/product/details/'.$d_id.'" class="man-section tt-suggestion tt-selectable" style="padding:10px;" >
+                        <div class="image-section">
+                            <!-- You may want to replace this with the actual image URL -->
+                            <img src="'.asset('images/products/'. $row->product_thumbnail_image).'">
+                        </div>
+                        <div class="description-section">
+                            <h6 class="product-name">'.$row->product_name.'</h6>
+                            <!-- You may want to replace this with the actual product price -->
+                            <span>$'.$row->product_regular_price.'</span>
+                        </div>
+                    </a>';
+            }
+        } else {
+            $output = '<div class="tt-menu" style="position: absolute; top: 100%; left: 0px; z-index: 100; display: none;">
+                            <div class="tt-dataset tt-dataset-states" id="search_list">
+                                <p>No results found.</p>
+                            </div>
+                        </div>';
+        }
+
+        return $output;
+    }
+}
+
 
     public function orderRequest()
     {

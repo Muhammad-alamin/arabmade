@@ -1,3 +1,31 @@
+<style>
+    .tt-menu {
+        position: fixed;
+        z-index: 9999; /* Ensure the dropdown menu appears above all other elements */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto; /* Allow scrolling if the dropdown menu content exceeds viewport height */
+    }
+    /* Hide scrollbar for all elements */
+    ::-webkit-scrollbar {
+        display: none; /* Safari and Chrome */
+    }
+
+    /* Hide scrollbar for Firefox */
+    * {
+        scrollbar-width: none;
+    }
+
+    .product-name {
+    color: #666; /* Change this to the desired lighter color */
+    font-size: 14px; /* Change this to the desired smaller font size */
+}
+
+
+</style>
+
 <!-- header start -->
 <header class="header-style-5 color-style style-classic" id="sticky-header">
     <div class="mobile-fix-option"></div>
@@ -28,6 +56,7 @@
             </div>
         </div>
     </div>
+
     <div class="container">
         <div class="row">
             <div class="col-sm-12">
@@ -45,11 +74,41 @@
                                     class="img-fluid blur-up lazyload" alt=""></a>
                         </div>
                     </div>
-                    <div>
-                        <form class="form_search" role="form">
-                            <input id="query search-autocomplete" type="search"
-                                placeholder="Search any Device or Gadgets..." class="nav-search nav-search-field"
-                                aria-expanded="true">
+                    {{-- <div class="search-container">
+                        <form class="form_search ajax-search the-basics" role="form">
+                            <span class="twitter-typeahead" style="position: relative; display: inline-block;">
+                                <input type="search" placeholder="Search any Device or Gadgets..." class="nav-search nav-search-field typeahead tt-input" aria-expanded="true" autocomplete="off" spellcheck="false" dir="auto" style="position: relative; vertical-align: top; background-color: transparent;">
+                                <pre aria-hidden="true" style="position: absolute; visibility: hidden; white-space: pre; font-family: Lato, sans-serif; font-size: 18px; font-style: normal; font-variant: normal; font-weight: 400; word-spacing: 0px; letter-spacing: 0px; text-indent: 0px; text-rendering: auto; text-transform: none;">a</pre>
+                                <div class="tt-menu" style="position: absolute; top: 100%; left: 0px; z-index: 100; display: none;">
+                                    <div class="tt-dataset tt-dataset-states">
+                                        <a href="product-page.html" class="man-section tt-suggestion tt-selectable">
+                                            <div class="image-section">
+                                                <img src="../assets/images/fashion/product/55.jpg">
+                                            </div>
+                                            <div class="description-section">
+                                                <h4>Apple Phones</h4>
+                                                <span>$250</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </span>
+                            <button type="submit" name="nav-submit-button" class="btn-search">
+                                <i class="ti-search"></i>
+                            </button>
+                        </form>
+                    </div> --}}
+                    <div class="search-container">
+                        <form class="form_search ajax-search the-basics" role="form">
+                            <span class="twitter-typeahead" style="position: relative; display: inline-block;">
+                                <input type="search" name="search" id="search" onfocus="this.value=''" placeholder="Search any Device or Gadgets..." class="nav-search nav-search-field typeahead tt-input" aria-expanded="true" autocomplete="off" spellcheck="false" dir="auto" style="position: relative; vertical-align: top; background-color: transparent;">
+                                <pre aria-hidden="true" style="position: absolute; visibility: hidden; white-space: pre; font-family: Lato, sans-serif; font-size: 18px; font-style: normal; font-variant: normal; font-weight: 400; word-spacing: 0px; letter-spacing: 0px; text-indent: 0px; text-rendering: auto; text-transform: none;">a</pre>
+                                <div class="tt-menu" style="position: absolute; top: 100%; left: 0px; z-index: 100; display: none; height: 500px;">
+                                    <div class="tt-dataset tt-dataset-states" id="search_list">
+                                        <!-- Search results will be appended here -->
+                                    </div>
+                                </div>
+                            </span>
                             <button type="submit" name="nav-submit-button" class="btn-search">
                                 <i class="ti-search"></i>
                             </button>

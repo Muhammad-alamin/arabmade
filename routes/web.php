@@ -468,6 +468,8 @@ Route::get('sub-category-product/bulk/{categoryName}/{subCategoryName}',[HomeCon
 Route::match(['get','post'],'/search',[HomeController::class,'search'])->name('front.product.search');
 Route::get('vendor-details/{id}',[HomeController::class,'vendorDetails'])->name('vendor.details');
 Route::get('front/vendor/review/{id}',[HomeController::class,'vendorReview'])->name('front.vendor.review');
+Route::get('/autoSearch',[HomeController::class,'autocompleteSearch'])->name('search');
+
 
 Route::get('all-suppliers',[HomeController::class,'allVendors'])->name('all.vendors');
 Route::get('category-vendor/{id}',[HomeController::class,'vendorsByCategory'])->name('category.vendor');

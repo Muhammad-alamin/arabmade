@@ -8,6 +8,11 @@
 <!-- lazyload js-->
 <script src="{{ asset('front/assets/js/lazysizes.min.js') }}"></script>
 
+ {{-- <!-- ajax search js -->
+ <script src="{{ asset('front/assets/js/typeahead.bundle.min.js') }}"></script>
+ <script src="{{ asset('front/assets/js/typeahead.jquery.min.js') }}"></script>
+ <script src="{{ asset('front/assets/js/ajax-custom.js') }}"></script> --}}
+
 <!-- slick js-->
 <script src="{{ asset('front/assets/js/slick.js') }}"></script>
 
@@ -30,12 +35,35 @@
 <script src="{{ asset('front/assets/js/theme-setting.js') }}"></script>
 <script src="{{ asset('front/assets/js/script.js') }}"></script>
 <script src="{{ asset('front/assets/js/color-setting.js') }}"></script>
+<script src="{{ asset('front/assets/js/custom-slick-animated.js') }}"></script>
 {{-- <script src="https://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
 <script src="https://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script> --}}
 
 
+<script>
+    $(document).ready(function(){
+        $('#search').on('keyup',function(){
+            var query = $(this).val();
+            $.ajax({
+                url: "/autoSearch",
+                type: "GET",
+                data: {'search': query},
+                success: function(data){
+                    if (data.trim() === "") {
+                        $('.tt-menu').hide(); // Hide the menu if no results
+                    } else {
+                        $('#search_list').html(data);
+                        $('.tt-menu').show(); // Show the menu if there are results
+                    }
+                }
+            });
+        });
+    });
+</script>
 
-    <script>
+
+
+<script>
         var csrfToken = $('meta[name="csrf-token"]').attr('content');
         var isAuthenticated = @json(auth()->check());
 
