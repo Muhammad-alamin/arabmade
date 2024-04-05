@@ -1,213 +1,271 @@
 @extends('front.layouts.master')
 @section('content')
 
-<style>
-    .input-group {
-    margin-bottom: 10px; /* Adjust the value as needed */
-}
-
-.input-group input,
-.input-group button {
-    margin-right: 5px; /* Adjust the value as needed */
-}
-
-/* CSS styles for custom scrollbar */
-.widget-body.myclass {
-    scrollbar-width: thin;
-    scrollbar-color: #a0a0a0 #f4f4f4; /* You can customize the scrollbar colors */
-}
-
-.widget-body.myclass::-webkit-scrollbar {
-    width: 6px; /* Adjust the width of the scrollbar */
-}
-
-.widget-body.myclass::-webkit-scrollbar-thumb {
-    background-color: #a0a0a0; /* Adjust the color of the scrollbar thumb */
-}
-
-.widget-body.myclass::-webkit-scrollbar-track {
-    background-color: #f4f4f4; /* Adjust the color of the scrollbar track */
-}
-
-
-</style>
-<main class="main">
-    <div class="section-box">
-      <div class="breadcrumbs-div">
-        <div class="container">
-          <ul class="breadcrumb">
-            <li><a class="font-xs color-gray-1000" href="{{ 'home' }}">Home</a></li>
-            <li><a class="font-xs color-gray-500" href="jaavascript:void(0)">Shop</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="section-box shop-template mt-30">
-      <div class="container">
+<!-- breadcrumb start -->
+<div class="breadcrumb-section">
+    <div class="container">
         <div class="row">
-          <div class="col-lg-9 order-first order-lg-last">
-            {{-- <div class="banner-ads-top mb-30"><a href="shop-single-product-3.html"><img src="assets/imgs/page/shop/banner.png" alt="Ecom"></a></div> --}}
-            <div class="box-filters mt-0 pb-5 border-bottom">
-              <div class="row">
-                <div class="col-xl-2 col-lg-3 mb-10 text-lg-start text-center"></div>
-                <div class="col-xl-10 col-lg-9 mb-10 text-lg-end text-center"><span class="font-sm color-gray-900 font-medium border-1-right span"></span>
-                  <div class="d-inline-block"><span class="font-sm color-gray-500 font-medium">Sort by:</span>
-                    <div class="dropdown dropdown-sort border-1-right">
-                        <button class="btn dropdown-toggle font-sm color-gray-900 font-medium" id="dropdownSort" type="button" data-bs-toggle="dropdown" aria-expanded="false">Deafult</button>
-                        <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="dropdownSort" style="margin: 0px;">
-                            <a class="dropdown-item @if(!isset($_GET['sort']) || $_GET['sort'] == 'popularity') active @endif" href="{{ route('front.shop', ['sort' => 'popularity']) }}">Popular products</a>
-                            <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'latest') active @endif" href="{{ route('front.shop', ['sort' => 'latest']) }}">Latest products</a>
-                            <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_asc') active @endif" href="{{ route('front.shop', ['sort' => 'price_asc']) }}">Sort by price: low to high</a>
-                            <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_desc') active @endif" href="{{ route('front.shop', ['sort' => 'price_desc']) }}">Sort by price: high to low</a>
-                        </ul>
-                    </div>
-                  </div>
-                  <div class="d-inline-block"><a class="view-type-grid mr-5 active" href="shop-grid.html"></a></div>
+            <div class="col-sm-6">
+                <div class="page-title">
+                    <h2>Shop</h2>
                 </div>
-              </div>
             </div>
-            <div class="row mt-20">
-                @foreach ($products as $product)
-                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 col-12">
-                    <div class="card-grid-style-3">
-                        <div class="card-grid-inner">
-                            <div class="image-box"><a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}" alt="Ecom"></a></div>
-                            <div class="info-right"><a class="font-xs color-gray-500" href="{{ encrypt($product->category_id) }}">{{ $product->category_name }}</a><br><a class="color-brand-3 font-sm-bold" href="{{ route('front.product.details',encrypt($product->id)) }}">{{$product->product_name}}</a>
-                                @if(App\Models\Rating::where('rating_approval','=', 'Approved')
-                                ->where('product_id',$product->id)->sum('rating'))
-                                <?php
-                                $relatedRatingSum = App\Models\Rating::where('rating_approval','=', 'Approved')
-                                    ->where('product_id',$product->id)->sum('rating');
-                                $relatedRatingCount = App\Models\Rating::where('rating_approval','=', 'Approved')
-                                    ->where('product_id',$product->id)->count();
+            <div class="col-sm-6">
+                <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Shop</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- breadcrumb end -->
 
-                                if ($relatedRatingCount>0){
-                                    $relatedAvarageRating = round($relatedRatingSum/$relatedRatingCount,2);
-                                    $relatedAvarageStarRating = round($relatedRatingSum/$relatedRatingCount);
-                                }else{
-                                    $relatedAvarageStarRating = 0;
-                                    $relatedAvarageRating = 0;
-                                }
-                                ?>
-                                <div class="rating">
 
-                                    @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
-
-                                        <i class="fas fa-star" style="color: darkorange; font-size: 10px;"></i>
-                                    @endfor
-
-                                    @for ($j = $relatedAvarageStarRating+1; $j <= 5; $j++)
-
-                                        <i class="fas fa-star" style="color: lightgrey; font-size: 10px;"></i>
-                                    @endfor
-
-                                    <a href="product-default.html" class="font-xs color-gray-500">({{$relatedRatingCount}})</a>
+<!-- section start -->
+<section class="section-b-space ratio_asos">
+    <div class="collection-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-3 collection-filter">
+                    <!-- side-bar colleps block stat -->
+                    <div class="collection-filter-block">
+                        <!-- brand filter start -->
+                        <div class="collection-mobile-back"><span class="filter-back"><i class="fa fa-angle-left"
+                                    aria-hidden="true"></i> back</span></div>
+                        <div class="collection-collapse-block open">
+                            <h3 class="collapse-block-title">brand</h3>
+                            <div class="collection-collapse-block-content">
+                                <div class="collection-brand-filter">
+                                    <div class="form-check collection-filter-checkbox">
+                                        <input type="checkbox" class="form-check-input" id="zara">
+                                        <label class="form-check-label" for="zara">zara</label>
+                                    </div>
+                                    <div class="form-check collection-filter-checkbox">
+                                        <input type="checkbox" class="form-check-input" id="vera-moda">
+                                        <label class="form-check-label" for="vera-moda">vera-moda</label>
+                                    </div>
+                                    <div class="form-check collection-filter-checkbox">
+                                        <input type="checkbox" class="form-check-input" id="forever-21">
+                                        <label class="form-check-label" for="forever-21">forever-21</label>
+                                    </div>
+                                    <div class="form-check collection-filter-checkbox">
+                                        <input type="checkbox" class="form-check-input" id="roadster">
+                                        <label class="form-check-label" for="roadster">roadster</label>
+                                    </div>
+                                    <div class="form-check collection-filter-checkbox">
+                                        <input type="checkbox" class="form-check-input" id="only">
+                                        <label class="form-check-label" for="only">only</label>
+                                    </div>
                                 </div>
-                                @else
-                                <br>
-                                <div>
-                                    <span href="#" class="rating-reviews">No Review</span>
+                            </div>
+                        </div>
+                        <!-- color filter start here -->
+                        <div class="collection-collapse-block open">
+                            <h3 class="collapse-block-title">colors</h3>
+                            <div class="collection-collapse-block-content">
+                                <div class="color-selector">
+                                    <ul>
+                                        <li class="color-1 active"></li>
+                                        <li class="color-2"></li>
+                                        <li class="color-3"></li>
+                                        <li class="color-4"></li>
+                                        <li class="color-5"></li>
+                                        <li class="color-6"></li>
+                                        <li class="color-7"></li>
+                                    </ul>
                                 </div>
-                                @endif
-                            <div class="price-info"><strong class="font-lg-bold color-brand-3 price-main">$ {{number_format($product->product_regular_price,2)}}</strong></div>
-                            <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="{{ route('front.product.details',encrypt($product->id)) }}">Details</a></div>
+                            </div>
+                        </div>
+                        <!-- size filter start here -->
+                        <div class="collection-collapse-block border-0 open">
+                            <h3 class="collapse-block-title">size</h3>
+                            <div class="collection-collapse-block-content">
+                                <div class="collection-brand-filter">
+                                    <div class="form-check collection-filter-checkbox">
+                                        <input type="checkbox" class="form-check-input" id="hundred">
+                                        <label class="form-check-label" for="hundred">s</label>
+                                    </div>
+                                    <div class="form-check collection-filter-checkbox">
+                                        <input type="checkbox" class="form-check-input" id="twohundred">
+                                        <label class="form-check-label" for="twohundred">m</label>
+                                    </div>
+                                    <div class="form-check collection-filter-checkbox">
+                                        <input type="checkbox" class="form-check-input" id="threehundred">
+                                        <label class="form-check-label" for="threehundred">l</label>
+                                    </div>
+                                    <div class="form-check collection-filter-checkbox">
+                                        <input type="checkbox" class="form-check-input" id="fourhundred">
+                                        <label class="form-check-label" for="fourhundred">xl</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- price filter start here -->
+                        <div class="collection-collapse-block border-0 open">
+                            <h3 class="collapse-block-title">price</h3>
+                            <div class="collection-collapse-block-content">
+                                <div class="wrapper mt-3">
+                                    <div class="range-slider">
+                                        <input type="text" class="js-range-slider" value="" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- silde-bar colleps block end here -->
+                    
+                    <!-- side-bar banner start here -->
+                    <div class="collection-sidebar-banner">
+                        <a href="#"><img src="../assets/images/side-banner.png" class="img-fluid blur-up lazyload"
+                                alt=""></a>
+                    </div>
+                    <!-- side-bar banner end here -->
+                </div>
+                <div class="collection-content col">
+                    <div class="page-main-content">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="collection-product-wrapper">
+                                    <div class="product-top-filter">
+                                        <div class="row">
+                                            <div class="col-xl-12">
+                                                <div class="filter-main-btn"><span
+                                                        class="filter-btn btn btn-theme"><i class="fa fa-filter"
+                                                            aria-hidden="true"></i> Filter</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="product-filter-content">
+                                                    <div class="search-count">
+                                                        <h5>Showing Products 1-24 of 10 Result</h5>
+                                                    </div>
+                                                    <div class="collection-view">
+                                                        <ul>
+                                                            <li><i class="fa fa-th grid-layout-view"></i></li>
+                                                            <li><i class="fa fa-list-ul list-layout-view"></i></li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="collection-grid-view">
+                                                        <ul>
+                                                            <li><img src="../assets/images/icon/2.png" alt=""
+                                                                    class="product-2-layout-view"></li>
+                                                            <li><img src="../assets/images/icon/3.png" alt=""
+                                                                    class="product-3-layout-view"></li>
+                                                            <li><img src="../assets/images/icon/4.png" alt=""
+                                                                    class="product-4-layout-view"></li>
+                                                            <li><img src="../assets/images/icon/6.png" alt=""
+                                                                    class="product-6-layout-view"></li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="product-page-filter">
+                                                        <select>
+                                                            <option value="High to low">Sorting items</option>
+                                                            <option value="Low to High">50 Products</option>
+                                                            <option value="Low to High">100 Products</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="product-wrapper-grid">
+                                        <div class="row margin-res">
+                                            <div class="col-xl-3 col-6 col-grid-box">
+                                                <div class="product-box">
+                                                    <div class="img-wrapper">
+                                                        <div class="front">
+                                                            <a href="#"><img src="../assets/images/pro3/35.jpg"
+                                                                    class="img-fluid blur-up lazyload bg-img"
+                                                                    alt=""></a>
+                                                        </div>
+                                                        <div class="back">
+                                                            <a href="#"><img src="../assets/images/pro3/36.jpg"
+                                                                    class="img-fluid blur-up lazyload bg-img"
+                                                                    alt=""></a>
+                                                        </div>
+                                                        <div class="cart-info cart-wrap">
+                                                            <button data-bs-toggle="modal"
+                                                                data-bs-target="#addtocart" title="Add to cart"><i
+                                                                    class="ti-shopping-cart"></i></button> <a
+                                                                href="javascript:void(0)" title="Add to Wishlist"><i
+                                                                    class="ti-heart" aria-hidden="true"></i></a> <a
+                                                                href="#" data-bs-toggle="modal"
+                                                                data-bs-target="#quick-view" title="Quick View"><i
+                                                                    class="ti-search" aria-hidden="true"></i></a> <a
+                                                                href="compare.html" title="Compare"><i
+                                                                    class="ti-reload" aria-hidden="true"></i></a>
+                                                        </div>
+                                                    </div>
+                                                    <div class="product-detail">
+                                                        <div>
+                                                            <div class="rating"><i class="fa fa-star"></i> <i
+                                                                    class="fa fa-star"></i> <i
+                                                                    class="fa fa-star"></i> <i
+                                                                    class="fa fa-star"></i> <i
+                                                                    class="fa fa-star"></i></div>
+                                                            <a href="product-page(no-sidebar).html">
+                                                                <h6>Candy red solid tshirt</h6>
+                                                            </a>
+                                                            <p>Lorem Ipsum is simply dummy text of the printing and
+                                                                typesetting industry. Lorem Ipsum has been the
+                                                                industry's standard dummy text ever since the 1500s,
+                                                                when an unknown printer took a galley
+                                                                of type and scrambled it to make a type specimen
+                                                                book</p>
+                                                            <h4>$45.00</h4>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="product-pagination">
+                                        <div class="theme-paggination-block">
+                                            <div class="row">
+                                                <div class="col-xl-6 col-md-6 col-sm-12">
+                                                    <nav aria-label="Page navigation">
+                                                        <ul class="pagination">
+                                                            <li class="page-item"><a class="page-link" href="#"
+                                                                    aria-label="Previous"><span
+                                                                        aria-hidden="true"><i
+                                                                            class="fa fa-chevron-left"
+                                                                            aria-hidden="true"></i></span> <span
+                                                                        class="sr-only">Previous</span></a></li>
+                                                            <li class="page-item active"><a class="page-link"
+                                                                    href="#">1</a></li>
+                                                            <li class="page-item"><a class="page-link"
+                                                                    href="#">2</a></li>
+                                                            <li class="page-item"><a class="page-link"
+                                                                    href="#">3</a></li>
+                                                            <li class="page-item"><a class="page-link" href="#"
+                                                                    aria-label="Next"><span aria-hidden="true"><i
+                                                                            class="fa fa-chevron-right"
+                                                                            aria-hidden="true"></i></span> <span
+                                                                        class="sr-only">Next</span></a></li>
+                                                        </ul>
+                                                    </nav>
+                                                </div>
+                                                <div class="col-xl-6 col-md-6 col-sm-12">
+                                                    <div class="product-search-count-bottom">
+                                                        <h5>Showing Products 1-24 of 10 Result</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-              @endforeach
             </div>
-            <nav>
-                <span>
-                    {{ $products->appends(request()->query())->links('front.pagination.custom') }}
-                </span>
-            </nav>
-          </div>
-          <div class="col-lg-3 order-last order-lg-first">
-            <div class="sidebar-border mb-0">
-              <div class="sidebar-head">
-                <h6 class="color-gray-900">Product Categories</h6>
-              </div>
-              <div class="sidebar-content">
-                <ul class="list-nav-arrow">
-                    @php $limit = 8; @endphp
-                    @foreach($categories->take($limit) as $category)
-                        <li><a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}">{{ $category->category_name }}<span class="number">{{ $category->products()->count() }}</span></a></li>
-                    @endforeach
-                </ul>
-
-                <div>
-                    <div class="collapse" id="moreMenu">
-                        <ul class="list-nav-arrow">
-                            @foreach($categories->slice($limit) as $category)
-                                <li><a href="{{ route('category.product', encrypt($category->id)) }}">{{ $category->category_name }}<span class="number">{{ $category->products()->count() }}</span></a></li>
-                            @endforeach
-                        </ul>
-                    </div>
-                    <a class="link-see-more mt-5" data-bs-toggle="collapse" href="#moreMenu" role="button" aria-expanded="false" aria-controls="moreMenu">See More</a>
-                </div>
-            </div>
-
-            </div>
-            <div class="sidebar-border mb-40">
-              <div class="sidebar-head">
-                <h6 class="color-gray-900">Price Filter</h6>
-              </div>
-              <div class="sidebar-content">
-                <h6 class="color-gray-900 mt-10 mb-10">Price range</h6>
-                <div class="box-slider-range mt-20 mb-15">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <form class="price-range" action="{{ route('front.shop') }}" method="GET">
-                                <div class="input-group flex">
-                                    <input type="text" name="min_price" class="form-control min_price" placeholder="Min">
-                                    {{-- <span class="delimiter">-</span> --}}
-                                    <input type="text" name="max_price" class="form-control max_price" placeholder="Max">
-                                    <button type="submit" class="btn btn-primary btn-rounded">Go</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-              </div>
-            </div>
-            <div class="sidebar-border mb-40">
-                <div class="sidebar-head">
-                  <h6 class="color-gray-900">Filter By Company</h6>
-                </div>
-                <div class="sidebar-content">
-                  <!-- Start of Collapsible Widget -->
-                  <form action="{{route('front.shop')}}" method="GET" enctype="multipart/form-data">
-                    <div class="widget widget-collapsible ">
-                        <div class="widget-body">
-                            <span>Filter: </span>
-                            <button type="submit" class="btn btn-sm btn-primary" style="margin-left: 70px"> Filter </button>
-                        </div>
-                        <br>
-                        <ul class="list-checkbox">
-                            @foreach($brand as $eachbrand)
-                                @php
-                                    $checked = [];
-                                    if (isset($_GET['brandFilter']))
-                                    {
-                                        $checked = $_GET['brandFilter'];
-                                    }
-                                @endphp
-                                <li>
-                                    <label class="cb-container">
-                                      <input type="checkbox"><span class="text-small" name="brandFilter[]" value="{{$eachbrand->id}}" @if(in_array($eachbrand->id,$checked)) checked @endif >{{$eachbrand->name}}</span><span class="checkmark"></span>
-                                    </label>
-                                  </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </form>
-                <!-- End of Collapsible Widget -->
-                </div>
-              </div>
-          </div>
         </div>
-      </div>
     </div>
-  </main>
+</section>
+<!-- section End -->
+
 @endsection

@@ -440,14 +440,9 @@ public function autocompleteSearch(Request $request){
                 $d_id = encrypt($row->id);
                 $output .='
                     <a href="front/product/details/'.$d_id.'" class="man-section tt-suggestion tt-selectable" style="padding:10px;" >
-                        <div class="image-section">
-                            <!-- You may want to replace this with the actual image URL -->
-                            <img src="'.asset('images/products/'. $row->product_thumbnail_image).'">
-                        </div>
+
                         <div class="description-section">
-                            <h6 class="product-name">'.$row->product_name.'</h6>
-                            <!-- You may want to replace this with the actual product price -->
-                            <span>$'.$row->product_regular_price.'</span>
+                            <h6 class="product-name" style="text-align:none!important">'.$row->product_name.'</h6>
                         </div>
                     </a>';
             }

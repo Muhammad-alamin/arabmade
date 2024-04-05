@@ -41,24 +41,32 @@
 
 
 <script>
-    $(document).ready(function(){
-        $('#search').on('keyup',function(){
-            var query = $(this).val();
-            $.ajax({
-                url: "/autoSearch",
-                type: "GET",
-                data: {'search': query},
-                success: function(data){
-                    if (data.trim() === "") {
-                        $('.tt-menu').hide(); // Hide the menu if no results
-                    } else {
-                        $('#search_list').html(data);
-                        $('.tt-menu').show(); // Show the menu if there are results
-                    }
+   $(document).ready(function(){
+    $('#search').on('keyup', function(){
+        var query = $(this).val();
+        $.ajax({
+            url: "/autoSearch",
+            type: "GET",
+            data: {'search': query},
+            success: function(data){
+                if (data.trim() === "") {
+                    $('.tt-menu').hide(); // Hide the menu if no results
+                } else {
+                    $('#search_list').html(data);
+                    $('.tt-menu').show(); // Show the menu if there are results
                 }
-            });
+            }
         });
     });
+
+    // Hide search results when clicking outside the search box
+    $(document).on('click', function(event) {
+        if (!$(event.target).closest('.search-container').length) {
+            $('.tt-menu').hide();
+        }
+    });
+});
+
 </script>
 
 
