@@ -34,89 +34,96 @@
                     <div class="collection-filter-block">
                         <!-- brand filter start -->
                         <div class="collection-mobile-back"><span class="filter-back"><i class="fa fa-angle-left"
-                                    aria-hidden="true"></i> back</span></div>
-                        <div class="collection-collapse-block open">
-                            <h3 class="collapse-block-title">brand</h3>
-                            <div class="collection-collapse-block-content">
-                                <div class="collection-brand-filter">
-                                    <div class="form-check collection-filter-checkbox">
-                                        <input type="checkbox" class="form-check-input" id="zara">
-                                        <label class="form-check-label" for="zara">zara</label>
-                                    </div>
-                                    <div class="form-check collection-filter-checkbox">
-                                        <input type="checkbox" class="form-check-input" id="vera-moda">
-                                        <label class="form-check-label" for="vera-moda">vera-moda</label>
-                                    </div>
-                                    <div class="form-check collection-filter-checkbox">
-                                        <input type="checkbox" class="form-check-input" id="forever-21">
-                                        <label class="form-check-label" for="forever-21">forever-21</label>
-                                    </div>
-                                    <div class="form-check collection-filter-checkbox">
-                                        <input type="checkbox" class="form-check-input" id="roadster">
-                                        <label class="form-check-label" for="roadster">roadster</label>
-                                    </div>
-                                    <div class="form-check collection-filter-checkbox">
-                                        <input type="checkbox" class="form-check-input" id="only">
-                                        <label class="form-check-label" for="only">only</label>
+                            aria-hidden="true"></i> back</span></div>
+                            <div class="collection-collapse-block open">
+                                <h3 class="collapse-block-title">Category</h3>
+                                <br>
+                                <div class="collection-collapse-block-content">
+                                    <ul class="list-nav-arrow">
+                                        @php $limit = 8; @endphp
+                                        @foreach($categories->take($limit) as $category)
+                                            <li style="padding: 10px;">
+                                                <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}" style="font-size: medium; color: grey;">
+                                                    {{ $category->category_name }}
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+
+                                    <div>
+                                        <div class="collapse" id="moreMenu">
+                                            <ul class="list-nav-arrow">
+                                                @foreach($categories->slice($limit) as $category)
+                                                    <li style="padding: 10px;">
+                                                        <a href="{{ route('category.product', encrypt($category->id)) }}" style="font-size: medium; color: grey;">
+                                                            {{ $category->category_name }}
+                                                        </a>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                        <a class="link-see-more mt-5" data-bs-toggle="collapse" href="#moreMenu" role="button" aria-expanded="false" aria-controls="moreMenu" style="font-size: medium; color: orange;">See More</a>
                                     </div>
                                 </div>
                             </div>
-                        </div>
                         <!-- color filter start here -->
                         <div class="collection-collapse-block open">
-                            <h3 class="collapse-block-title">colors</h3>
+                            <h3 class="collapse-block-title">Price range</h3>
+                            <br>
                             <div class="collection-collapse-block-content">
-                                <div class="color-selector">
-                                    <ul>
-                                        <li class="color-1 active"></li>
-                                        <li class="color-2"></li>
-                                        <li class="color-3"></li>
-                                        <li class="color-4"></li>
-                                        <li class="color-5"></li>
-                                        <li class="color-6"></li>
-                                        <li class="color-7"></li>
-                                    </ul>
+                                <div class="box-slider-range">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <form class="price-range" action="{{ route('front.shop') }}" method="GET">
+                                                <div class="input-group flex">
+                                                    <input type="text" name="min_price" class="form-control min_price" placeholder="Min">
+                                                    <input type="text" name="max_price" class="form-control max_price" placeholder="Max">
+                                                    <button type="submit" class="btn btn-primary btn-rounded">Go</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <!-- size filter start here -->
                         <div class="collection-collapse-block border-0 open">
-                            <h3 class="collapse-block-title">size</h3>
+                            <h3 class="collapse-block-title">Filter By Company</h3>
+                            <br>
                             <div class="collection-collapse-block-content">
                                 <div class="collection-brand-filter">
-                                    <div class="form-check collection-filter-checkbox">
-                                        <input type="checkbox" class="form-check-input" id="hundred">
-                                        <label class="form-check-label" for="hundred">s</label>
-                                    </div>
-                                    <div class="form-check collection-filter-checkbox">
-                                        <input type="checkbox" class="form-check-input" id="twohundred">
-                                        <label class="form-check-label" for="twohundred">m</label>
-                                    </div>
-                                    <div class="form-check collection-filter-checkbox">
-                                        <input type="checkbox" class="form-check-input" id="threehundred">
-                                        <label class="form-check-label" for="threehundred">l</label>
-                                    </div>
-                                    <div class="form-check collection-filter-checkbox">
-                                        <input type="checkbox" class="form-check-input" id="fourhundred">
-                                        <label class="form-check-label" for="fourhundred">xl</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- price filter start here -->
-                        <div class="collection-collapse-block border-0 open">
-                            <h3 class="collapse-block-title">price</h3>
-                            <div class="collection-collapse-block-content">
-                                <div class="wrapper mt-3">
-                                    <div class="range-slider">
-                                        <input type="text" class="js-range-slider" value="" />
-                                    </div>
+                                    <form action="{{ route('front.shop') }}" method="GET" enctype="multipart/form-data">
+                                        <div class="widget widget-collapsible">
+                                            <div class="widget-body">
+                                                <span>Filter: </span>
+                                                <button type="submit" class="btn btn-sm btn-primary" style="margin-left: 70px"> Filter </button>
+                                            </div>
+                                            <br>
+                                            <ul class="list-checkbox">
+                                                @foreach($brand as $eachbrand)
+                                                @php
+                                                $checked = [];
+                                                if (isset($_GET['brandFilter']))
+                                                {
+                                                $checked = $_GET['brandFilter'];
+                                                }
+                                                @endphp
+                                                <li style="margin-bottom: 5px;">
+                                                    <label class="cb-container" style="color: grey;">
+                                                        <input type="checkbox" name="brandFilter[]" value="{{$eachbrand->id}}" @if(in_array($eachbrand->id,$checked)) checked @endif >
+                                                        <span class="text-small" style="margin-left: 5px;">{{$eachbrand->name}}</span><span class="checkmark"></span>
+                                                    </label>
+                                                </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    </form>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <!-- silde-bar colleps block end here -->
-                    
+
                     <!-- side-bar banner start here -->
                     <div class="collection-sidebar-banner">
                         <a href="#"><img src="../assets/images/side-banner.png" class="img-fluid blur-up lazyload"
@@ -141,7 +148,7 @@
                                             <div class="col-12">
                                                 <div class="product-filter-content">
                                                     <div class="search-count">
-                                                        <h5>Showing Products 1-24 of 10 Result</h5>
+                                                        <h5>Showing Products 1-8 of {{ $products->total() }} Result</h5>
                                                     </div>
                                                     <div class="collection-view">
                                                         <ul>
@@ -150,7 +157,7 @@
                                                         </ul>
                                                     </div>
                                                     <div class="collection-grid-view">
-                                                        <ul>
+                                                        {{-- <ul>
                                                             <li><img src="../assets/images/icon/2.png" alt=""
                                                                     class="product-2-layout-view"></li>
                                                             <li><img src="../assets/images/icon/3.png" alt=""
@@ -159,14 +166,20 @@
                                                                     class="product-4-layout-view"></li>
                                                             <li><img src="../assets/images/icon/6.png" alt=""
                                                                     class="product-6-layout-view"></li>
-                                                        </ul>
+                                                        </ul> --}}
                                                     </div>
                                                     <div class="product-page-filter">
-                                                        <select>
-                                                            <option value="High to low">Sorting items</option>
-                                                            <option value="Low to High">50 Products</option>
-                                                            <option value="Low to High">100 Products</option>
-                                                        </select>
+                                                        <div class="d-inline-block">
+                                                            <div class="dropdown dropdown-sort border-1-right">
+                                                                <button class="btn dropdown-toggle font-sm color-gray-900 font-medium" id="dropdownSort" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="margin-top: 10px;">Shorting items</button>
+                                                                <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="dropdownSort" style="margin: 0px;">
+                                                                    <a class="dropdown-item @if(!isset($_GET['sort']) || $_GET['sort'] == 'popularity') active @endif" href="{{ route('front.shop', ['sort' => 'popularity']) }}">Popular products</a>
+                                                                    <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'latest') active @endif" href="{{ route('front.shop', ['sort' => 'latest']) }}">Latest products</a>
+                                                                    <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_asc') active @endif" href="{{ route('front.shop', ['sort' => 'price_asc']) }}">Sort by price: low to high</a>
+                                                                    <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_desc') active @endif" href="{{ route('front.shop', ['sort' => 'price_desc']) }}">Sort by price: high to low</a>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -174,53 +187,75 @@
                                     </div>
                                     <div class="product-wrapper-grid">
                                         <div class="row margin-res">
+                                            @foreach ($products as $product)
                                             <div class="col-xl-3 col-6 col-grid-box">
                                                 <div class="product-box">
                                                     <div class="img-wrapper">
                                                         <div class="front">
-                                                            <a href="#"><img src="../assets/images/pro3/35.jpg"
+                                                            <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
                                                                     class="img-fluid blur-up lazyload bg-img"
                                                                     alt=""></a>
                                                         </div>
                                                         <div class="back">
-                                                            <a href="#"><img src="../assets/images/pro3/36.jpg"
+                                                            <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
                                                                     class="img-fluid blur-up lazyload bg-img"
                                                                     alt=""></a>
                                                         </div>
                                                         <div class="cart-info cart-wrap">
-                                                            <button data-bs-toggle="modal"
-                                                                data-bs-target="#addtocart" title="Add to cart"><i
-                                                                    class="ti-shopping-cart"></i></button> <a
+                                                            <a
                                                                 href="javascript:void(0)" title="Add to Wishlist"><i
-                                                                    class="ti-heart" aria-hidden="true"></i></a> <a
-                                                                href="#" data-bs-toggle="modal"
-                                                                data-bs-target="#quick-view" title="Quick View"><i
-                                                                    class="ti-search" aria-hidden="true"></i></a> <a
-                                                                href="compare.html" title="Compare"><i
-                                                                    class="ti-reload" aria-hidden="true"></i></a>
+                                                                    class="ti-heart" aria-hidden="true"></i>
+                                                            </a>
                                                         </div>
                                                     </div>
                                                     <div class="product-detail">
                                                         <div>
-                                                            <div class="rating"><i class="fa fa-star"></i> <i
-                                                                    class="fa fa-star"></i> <i
-                                                                    class="fa fa-star"></i> <i
-                                                                    class="fa fa-star"></i> <i
-                                                                    class="fa fa-star"></i></div>
+                                                            @if(App\Models\Rating::where('rating_approval','=', 'Approved')
+                                                                ->where('product_id',$product->id)->sum('rating'))
+                                                                <?php
+                                                                $relatedRatingSum = App\Models\Rating::where('rating_approval','=', 'Approved')
+                                                                    ->where('product_id',$product->id)->sum('rating');
+                                                                $relatedRatingCount = App\Models\Rating::where('rating_approval','=', 'Approved')
+                                                                    ->where('product_id',$product->id)->count();
+
+                                                                if ($relatedRatingCount>0){
+                                                                    $relatedAvarageRating = round($relatedRatingSum/$relatedRatingCount,2);
+                                                                    $relatedAvarageStarRating = round($relatedRatingSum/$relatedRatingCount);
+                                                                }else{
+                                                                    $relatedAvarageStarRating = 0;
+                                                                    $relatedAvarageRating = 0;
+                                                                }
+                                                                ?>
+                                                            <div class="rating">
+
+                                                                @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
+
+                                                                    <i class="fa fa-star" style="color: darkorange; font-size: 10px;"></i>
+                                                                @endfor
+
+                                                                @for ($j = $relatedAvarageStarRating+1; $j <= 5; $j++)
+
+                                                                    <i class="fa fa-star" style="color: lightgrey; font-size: 10px;"></i>
+                                                                @endfor
+
+                                                                <a href="product-default.html" class="font-xs color-gray-500">({{$relatedRatingCount}})</a>
+                                                            </div>
+                                                            @else
+                                                            <br>
+                                                            <div>
+                                                                <span href="#" class="rating-reviews">No Review</span>
+                                                            </div>
+                                                            @endif
                                                             <a href="product-page(no-sidebar).html">
-                                                                <h6>Candy red solid tshirt</h6>
+                                                                <h6>{{$product->product_name}}</h6>
                                                             </a>
-                                                            <p>Lorem Ipsum is simply dummy text of the printing and
-                                                                typesetting industry. Lorem Ipsum has been the
-                                                                industry's standard dummy text ever since the 1500s,
-                                                                when an unknown printer took a galley
-                                                                of type and scrambled it to make a type specimen
-                                                                book</p>
-                                                            <h4>$45.00</h4>
+                                                            <p>{!! \Illuminate\Support\Str::limit(strip_tags($product->product_description), 1500) !!}</p>
+                                                            <h4>$ {{number_format($product->product_regular_price,2)}}</h4>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
+                                            @endforeach
                                         </div>
                                     </div>
                                     <div class="product-pagination">
@@ -229,29 +264,30 @@
                                                 <div class="col-xl-6 col-md-6 col-sm-12">
                                                     <nav aria-label="Page navigation">
                                                         <ul class="pagination">
-                                                            <li class="page-item"><a class="page-link" href="#"
-                                                                    aria-label="Previous"><span
-                                                                        aria-hidden="true"><i
-                                                                            class="fa fa-chevron-left"
-                                                                            aria-hidden="true"></i></span> <span
-                                                                        class="sr-only">Previous</span></a></li>
-                                                            <li class="page-item active"><a class="page-link"
-                                                                    href="#">1</a></li>
-                                                            <li class="page-item"><a class="page-link"
-                                                                    href="#">2</a></li>
-                                                            <li class="page-item"><a class="page-link"
-                                                                    href="#">3</a></li>
-                                                            <li class="page-item"><a class="page-link" href="#"
-                                                                    aria-label="Next"><span aria-hidden="true"><i
-                                                                            class="fa fa-chevron-right"
-                                                                            aria-hidden="true"></i></span> <span
-                                                                        class="sr-only">Next</span></a></li>
+                                                            <!-- Previous Page Link -->
+                                                            @if ($products->previousPageUrl())
+                                                                <li class="page-item"><a class="page-link" href="{{ $products->previousPageUrl() }}" aria-label="Previous">&laquo;</a></li>
+                                                            @else
+                                                                <li class="page-item disabled"><a class="page-link" aria-hidden="true">&laquo;</a></li>
+                                                            @endif
+
+                                                            <!-- Pagination Elements -->
+                                                            @for ($i = 1; $i <= $products->lastPage(); $i++)
+                                                                <li class="page-item {{ $products->currentPage() === $i ? 'active' : '' }}"><a class="page-link" href="{{ $products->url($i) }}">{{ $i }}</a></li>
+                                                            @endfor
+
+                                                            <!-- Next Page Link -->
+                                                            @if ($products->nextPageUrl())
+                                                                <li class="page-item"><a class="page-link" href="{{ $products->nextPageUrl() }}" aria-label="Next">&raquo;</a></li>
+                                                            @else
+                                                                <li class="page-item disabled"><a class="page-link" aria-hidden="true">&raquo;</a></li>
+                                                            @endif
                                                         </ul>
                                                     </nav>
                                                 </div>
                                                 <div class="col-xl-6 col-md-6 col-sm-12">
                                                     <div class="product-search-count-bottom">
-                                                        <h5>Showing Products 1-24 of 10 Result</h5>
+                                                        <h5>Showing Products {{ $products->firstItem() }}-{{ $products->lastItem() }} of {{ $products->total() }} Result</h5>
                                                     </div>
                                                 </div>
                                             </div>

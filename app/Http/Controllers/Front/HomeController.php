@@ -203,7 +203,7 @@ class HomeController extends Controller
                 ->join('parent_sub_categories','products.sub_category_id','parent_sub_categories.id')
                 ->join('users','products.vendor_id', 'users.id')
                 ->select('categories.*','parent_sub_categories.sub_cat_name','users.*','products.*')
-                ->paginate(9);
+                ->paginate(8);
 
 
         //       $category_id = Crypt::decryptString($id);
@@ -213,14 +213,14 @@ class HomeController extends Controller
 //         $data['sliders'] = Slider::all();
         if ($request->get('sort')=='price_asc'){
             $products = Product::orderBy('product_regular_price','asc')
-            ->paginate(9);
+            ->paginate(8);
 
         }
         elseif ($request->get('brandFilter')){
             $checked = $_GET['brandFilter'];
 
             $products =  Product::whereIn('vendor_id',$checked)
-            ->paginate(9);
+            ->paginate(8);
 
 //               //filter with name
 //               $singleBrand = Brand::where('brand_name',$checked)->get();
@@ -236,17 +236,17 @@ class HomeController extends Controller
         }
         elseif ($request->get('sort')=='price_desc'){
             $products = Product::orderBy('product_regular_price','desc')
-            ->paginate(9);
+            ->paginate(8);
         }
         elseif ($request->get('sort')=='latest'){
             $products = Product::orderBy('created_at','desc')
-            ->paginate(9);
+            ->paginate(8);
         }
         elseif( $request->min_price && $request->max_price){
             $min_price = $request->min_price;
             $max_price = $request->max_price;
             $products = Product::whereBetween('product_regular_price', [$min_price,$max_price])
-                ->orderBy('product_regular_price','ASC')->paginate(9);
+                ->orderBy('product_regular_price','ASC')->paginate(8);
         }
         else{
             $products = DB::table('products')
@@ -254,7 +254,7 @@ class HomeController extends Controller
                 ->join('parent_sub_categories','products.sub_category_id','parent_sub_categories.id')
                 ->join('users','products.vendor_id', 'users.id')
                 ->select('categories.*','parent_sub_categories.*','users.name','products.*')
-                ->paginate(9);
+                ->paginate(8);
         }
 //        $products = $products->paginate(12);
 //             $categories = Category::where('types','=','product')->orderBy('id', 'desc')->get();
@@ -279,13 +279,13 @@ class HomeController extends Controller
 
            if ($request->get('sort')=='price_asc'){
                $products = Product::where('category_id',$category->id)
-                    ->orderBy('product_regular_price','asc')->paginate(9);
+                    ->orderBy('product_regular_price','asc')->paginate(8);
 
            }
            elseif ($request->get('brandFilter')){
                $checked = $_GET['brandFilter'];
 
-               $products =  Product::whereIn('vendor_id',$checked)->paginate(9);
+               $products =  Product::whereIn('vendor_id',$checked)->paginate(8);
 
 //               //filter with name
 //               $singleBrand = Brand::where('brand_name',$checked)->get();
@@ -302,17 +302,17 @@ class HomeController extends Controller
 
            elseif ($request->get('sort')=='price_desc'){
                $products = Product::where('category_id',$category->id)
-                   ->orderBy('product_regular_price','desc')->paginate(9);
+                   ->orderBy('product_regular_price','desc')->paginate(8);
            }
            elseif ($request->get('sort')=='latest'){
                $products = Product::where('category_id',$category->id)
-                   ->orderBy('created_at','desc')->paginate(9);
+                   ->orderBy('created_at','desc')->paginate(8);
            }
            elseif( $request->min_price && $request->max_price){
                    $min_price = $request->min_price;
                    $max_price = $request->max_price;
                    $products = Product::where('category_id',$category->id)->whereBetween('product_regular_price', [$min_price,$max_price])
-                       ->orderBy('product_regular_price','ASC')->paginate(9);
+                       ->orderBy('product_regular_price','ASC')->paginate(8);
            }
            else{
             $products = DB::table('products')
@@ -321,7 +321,7 @@ class HomeController extends Controller
                 ->join('users','products.vendor_id', 'users.id')
                 ->select('categories.*','parent_sub_categories.*','users.name','products.*')
                 ->where('products.category_id',$category->id)
-                ->paginate(9);
+                ->paginate(8);
 
            }
         //    $products = $products->paginate(12);
@@ -346,29 +346,29 @@ class HomeController extends Controller
 
             if ($request->get('sort')=='price_asc'){
                 $products = Product::where('sub_category_id',$category->id)
-                    ->orderBy('product_regular_price','asc')->paginate(9);
+                    ->orderBy('product_regular_price','asc')->paginate(8);
 
             }
             elseif ($request->get('brandFilter')){
                 $checked = $_GET['brandFilter'];
 
-                $products =  Product::whereIn('vendor_id',$checked)->paginate(9);
+                $products =  Product::whereIn('vendor_id',$checked)->paginate(8);
 
             }
 
             elseif ($request->get('sort')=='price_desc'){
                 $products = Product::where('sub_category_id',$category->id)
-                    ->orderBy('product_regular_price','desc')->paginate(9);
+                    ->orderBy('product_regular_price','desc')->paginate(8);
             }
             elseif ($request->get('sort')=='latest'){
                 $products = Product::where('sub_category_id',$category->id)
-                    ->orderBy('created_at','desc')->paginate(9);
+                    ->orderBy('created_at','desc')->paginate(8);
             }
             elseif( $request->min_price && $request->max_price){
                     $min_price = $request->min_price;
                     $max_price = $request->max_price;
                     $products = Product::where('sub_category_id',$category->id)->whereBetween('product_regular_price', [$min_price,$max_price])
-                        ->orderBy('product_regular_price','ASC')->paginate(9);
+                        ->orderBy('product_regular_price','ASC')->paginate(8);
             }
             else{
             $products = DB::table('products')
@@ -377,7 +377,7 @@ class HomeController extends Controller
                 ->join('users','products.vendor_id', 'users.id')
                 ->select('categories.*','parent_sub_categories.*','users.name','products.*')
                 ->where('products.sub_category_id',$subCategory->id)
-                ->paginate(9);
+                ->paginate(8);
 
             }
 
