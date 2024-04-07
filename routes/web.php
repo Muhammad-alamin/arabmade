@@ -20,6 +20,7 @@ use App\Http\Controllers\Front\HomeController;
 use App\Http\Controllers\Front\OrderController;
 use App\Http\Controllers\Front\ProductController;
 use App\Http\Controllers\Front\RatingController;
+use App\Http\Controllers\Front\WishlistController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginWithGoogleController;
@@ -470,6 +471,9 @@ Route::get('vendor-details/{id}',[HomeController::class,'vendorDetails'])->name(
 Route::get('front/vendor/review/{id}',[HomeController::class,'vendorReview'])->name('front.vendor.review');
 Route::get('/autoSearch',[HomeController::class,'autocompleteSearch'])->name('search');
 
+Route::post('/update-wish-list',[HomeController::class,'updateWishlist']);
+Route::get('/wishlist',[WishlistController::class,'index'])->name('wishlist');
+Route::post( 'delete-wishlist-product/{id}',[WishlistController::class,'delete'])->name('delete.wishlist.product');
 
 Route::get('all-suppliers',[HomeController::class,'allVendors'])->name('all.vendors');
 Route::get('category-vendor/{id}',[HomeController::class,'vendorsByCategory'])->name('category.vendor');

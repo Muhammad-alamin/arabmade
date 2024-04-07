@@ -29,7 +29,7 @@
 <script src="{{ asset('front/assets/js/jquery.vide.min.js') }}"></script>
 
 <!-- Bootstrap Notification js-->
-<script src="{{ asset('front/assets/js/bootstrap-notify.min.js') }}"></script>
+{{-- <script src="{{ asset('front/assets/js/bootstrap-notify.min.js') }}"></script> --}}
 
 <!-- Theme js-->
 <script src="{{ asset('front/assets/js/theme-setting.js') }}"></script>
@@ -41,6 +41,89 @@
 
 
 <script>
+
+
+$(".userLogin").click(function () {
+        Command: toastr["warning"]("Login to add products in your Wishlist")
+
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "3000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    });
+
+$(".updateWishlist").click(function () {
+        var product_id = $(this).data('pro_id');
+        $.ajax({
+            type: 'post',
+            url:'/update-wish-list',
+            data:{
+                "_token": "{{ csrf_token() }}",
+                'product_id':product_id
+                },
+            success:function (resp) {
+               if(resp.action== 'add'){
+                    $('a[data-pro_id='+product_id+']').html('<i class="fa-solid fa-heart"></i>');
+                   Command: toastr["success"]("Product added wishlist")
+
+                   toastr.options = {
+                       "closeButton": false,
+                       "debug": false,
+                       "newestOnTop": false,
+                       "progressBar": true,
+                       "positionClass": "toast-top-right",
+                       "preventDuplicates": false,
+                       "onclick": null,
+                       "showDuration": "300",
+                       "hideDuration": "1000",
+                       "timeOut": "3000",
+                       "extendedTimeOut": "1000",
+                       "showEasing": "swing",
+                       "hideEasing": "linear",
+                       "showMethod": "fadeIn",
+                       "hideMethod": "fadeOut"
+                   }
+               }else if (resp.action== 'remove'){
+                   $('a[data-pro_id='+product_id+']').html('<i class="fa-regular fa-heart"></i>');
+                   Command: toastr["error"]("Product remove from wishlist")
+
+                   toastr.options = {
+                       "closeButton": false,
+                       "debug": false,
+                       "newestOnTop": false,
+                       "progressBar": true,
+                       "positionClass": "toast-top-right",
+                       "preventDuplicates": false,
+                       "onclick": null,
+                       "showDuration": "300",
+                       "hideDuration": "1000",
+                       "timeOut": "3000",
+                       "extendedTimeOut": "1000",
+                       "showEasing": "swing",
+                       "hideEasing": "linear",
+                       "showMethod": "fadeIn",
+                       "hideMethod": "fadeOut"
+                   }
+               }
+            },error:function () {
+                alert('error');
+            }
+        })
+    });
+
    $(document).ready(function(){
     $('#search').on('keyup', function(){
         var query = $(this).val();

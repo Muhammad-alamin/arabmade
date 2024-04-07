@@ -22,8 +22,10 @@ use App\Models\Slider;
 use App\Models\User;
 use App\Models\VendoRating;
 use App\Models\VendorProfit;
+use App\Models\Wishlist;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -195,7 +197,28 @@ class HomeController extends Controller
     }
 
 
+    public function updateWishlist(Request $request){
+        if ($request->ajax()){
+            $data = $request->all();
+//            echo "<pre>";print_r($data);die;
+          $countWishlist = Wishlist::where(['user_id'=> Auth::user()->id, 'w_product_id' => $data['product_id']])->count();
+            if ($countWishlist == 0 ){
+                //Add product in Wishlist
+                $wishList = new Wishlist();
+                $wishList->user_id = Auth::user()->id;
+                $wishList->w_product_id = $data['product_id'];
+                $wishList->save();
+                return response()->json(['status'=>true,'action'=>'add']);
+            }
+            else{
+                //delete product in Wishlist
+                $wishList = Wishlist::where(['user_id'=> Auth::user()->id,'w_product_id'=> $data['product_id']])
+                    ->delete();
+                return response()->json(['status'=>true,'action'=>'remove']);
+            }
+        }
 
+    }
     public function fetch_all_product(Request $request){
 
         $products = DB::table('products')

@@ -201,12 +201,24 @@
                                                                     class="img-fluid blur-up lazyload bg-img"
                                                                     alt=""></a>
                                                         </div>
+                                                        @if(\Illuminate\Support\Facades\Auth::check())
+                                                        @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
                                                         <div class="cart-info cart-wrap">
                                                             <a
-                                                                href="javascript:void(0)" title="Add to Wishlist"><i
-                                                                    class="ti-heart" aria-hidden="true"></i>
+                                                                href="javascript:void(0)" title="Add to Wishlist" data-pro_id="{{$product->id}}" class="updateWishlist">
+                                                                <i class=" @if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif ">
+                                                                </i>
                                                             </a>
                                                         </div>
+                                                        @else
+                                                        <div class="cart-info cart-wrap">
+                                                            <a
+                                                                href="javascript:void(0)" class="userLogin" title="Add to Wishlist">
+                                                                <i class="fa-regular fa-heart"></i>
+                                                            </a>
+                                                        </div>
+
+                                                        @endif
                                                     </div>
                                                     <div class="product-detail">
                                                         <div>

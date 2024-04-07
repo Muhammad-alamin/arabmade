@@ -52,6 +52,29 @@
     }
 </style>
 
+<style>
+    .star-rating {
+    display: flex;
+    flex-direction: row-reverse; /* Reverses the order of the stars */
+}
+
+.star-rating input[type="radio"] {
+    display: none;
+}
+
+.star-rating label.star {
+    font-size: 24px;
+    color: #ccc;
+    cursor: pointer;
+    margin-right: 5px; /* Adjust spacing between stars if necessary */
+}
+
+.star-rating input[type="radio"]:checked ~ label.star,
+.star-rating label.star:hover {
+    color: orange;
+}
+</style>
+
  <!-- breadcrumb start -->
  <div class="breadcrumb-section">
     <div class="container">
@@ -494,8 +517,13 @@
                             <div class="buy-product mt-25">
                                 <div class="box-quantity">
                                     <div class="button-buy">
-                                        <a class="btn btn-solid hover-solid btn-animation btn-request" style="margin-right: 10px;">Request an Order</a>
-                                        <a href="#" class="btn btn-solid"><i class="fa fa-bookmark fz-16 me-2" aria-hidden="true"></i>wishlist</a>
+                                        <a class="btn btn-solid hover-solid btn-animation btn-request" style="margin-right: 10px; padding: 8px">Request an Order</a>
+                                        @if(\Illuminate\Support\Facades\Auth::check())
+                                        @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
+                                        <a href="javascript:void(0)" data-pro_id="{{$product->id}}"  class="btn btn-outline-dark updateWishlist"><i class="@if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif" aria-hidden="true"></i></a>
+                                        @else
+                                        <a href="javascript:void(0)" class="btn btn-outline-dark userLogin"><i class="fa-regular fa-heart" aria-hidden="true"></i> </a>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -612,16 +640,6 @@
                                 class="icofont icofont-ui-home"></i>Details</a>
                         <div class="material-border"></div>
                     </li>
-                    <li class="nav-item"><a class="nav-link" id="profile-top-tab" data-bs-toggle="tab"
-                            href="#top-profile" role="tab" aria-selected="false"><i
-                                class="icofont icofont-man-in-glasses"></i>Specification</a>
-                        <div class="material-border"></div>
-                    </li>
-                    <li class="nav-item"><a class="nav-link" id="contact-top-tab" data-bs-toggle="tab"
-                            href="#top-contact" role="tab" aria-selected="false"><i
-                                class="icofont icofont-contacts"></i>Video</a>
-                        <div class="material-border"></div>
-                    </li>
                     <li class="nav-item"><a class="nav-link" id="review-top-tab" data-bs-toggle="tab"
                             href="#top-review" role="tab" aria-selected="false"><i
                                 class="icofont icofont-contacts"></i>Write Review</a>
@@ -633,106 +651,142 @@
                         aria-labelledby="top-home-tab">
                         <div class="product-tab-discription">
                             <div class="part">
-                                <p>The Model is wearing a white blouse from our stylist's collection, see the image
-                                    for a mock-up of what the actual blouse would look like.it has text written on
-                                    it in a black cursive language which looks great on a white color.</p>
+                                <p>{!! $product->product_description !!}</p>
                             </div>
-                            <div class="part">
-                                <h5 class="inner-title">fabric:</h5>
-                                <p>Art silk is manufactured by synthetic fibres like rayon. It's light in weight and
-                                    is soft on the skin for comfort in summers.Art silk is manufactured by synthetic
-                                    fibres like rayon. It's light in weight and is soft on the skin for comfort in
-                                    summers.</p>
-                            </div>
-                            <div class="part">
-                                <h5 class="inner-title">size & fit:</h5>
-                                <p>The model (height 5'8") is wearing a size S</p>
-                            </div>
-                            <div class="part">
-                                <h5 class="inner-title">Material & Care:</h5>
-                                <p>Top fabric: pure cotton</p>
-                                <p>Bottom fabric: pure cotton</p>
-                                <p>Hand-wash</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tab-pane fade" id="top-profile" role="tabpanel" aria-labelledby="profile-top-tab">
-                        <p>The Model is wearing a white blouse from our stylist's collection, see the image for a
-                            mock-up of what the actual blouse would look like.it has text written on it in a black
-                            cursive language which looks great on a white color.</p>
-                        <div class="single-product-tables">
-                            <table>
-                                <tbody>
-                                    <tr>
-                                        <td>Sleeve Length</td>
-                                        <td>Sleevless</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Neck</td>
-                                        <td>Round Neck</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Occasion</td>
-                                        <td>Sports</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <table>
-                                <tbody>
-                                    <tr>
-                                        <td>Fabric</td>
-                                        <td>Polyester</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Fit</td>
-                                        <td>Regular Fit</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="tab-pane fade" id="top-contact" role="tabpanel" aria-labelledby="contact-top-tab">
-                        <div class="">
-                            <iframe width="560" height="315" src="https://www.youtube.com/embed/BUWzX78Ye_8"
-                                allow="autoplay; encrypted-media" allowfullscreen></iframe>
                         </div>
                     </div>
                     <div class="tab-pane fade" id="top-review" role="tabpanel" aria-labelledby="review-top-tab">
                         <form class="theme-form">
                             <div class="form-row row">
-                                <div class="col-md-12">
-                                    <div class="media">
-                                        <label>Rating</label>
-                                        <div class="media-body ms-3">
-                                            <div class="rating three-star"><i class="fa fa-star"></i> <i
-                                                    class="fa fa-star"></i> <i class="fa fa-star"></i> <i
-                                                    class="fa fa-star"></i> <i class="fa fa-star"></i></div>
+                                <div class="col-lg-6">
+                                    <h4 class="mb-30 title-question">Submit Your Review</h4>
+                                    <div class="review-form-wrapper">
+                                        <p class="mb-3">Your email address will not be published. Required
+                                            fields are marked *</p>
+                                        <form action="{{route('rating.store')}}" method="post" class="review-form" enctype="multipart/form-data">
+                                            @csrf
+                                            <input type="hidden" value="{{$product->id}}" name="pro_id">
+                                            <div class="rating-container">
+                                                <label for="5-stars" class="star rating-label">Rate this product :</label>
+                                                <div class="star-rating">
+                                                    <input type="radio" id="1-star" name="rating" value="1" />
+                                                    <label for="1-star" class="star">&#9733;</label>
+                                                    <input type="radio" id="2-stars" name="rating" value="2" />
+                                                    <label for="2-stars" class="star">&#9733;</label>
+                                                    <input type="radio" id="3-stars" name="rating" value="3" />
+                                                    <label for="3-stars" class="star">&#9733;</label>
+                                                    <input type="radio" id="4-stars" name="rating" value="4" />
+                                                    <label for="4-stars" class="star">&#9733;</label>
+                                                    <input type="radio" id="5-stars" name="rating" value="5" />
+                                                    <label for="5-stars" class="star">&#9733;</label>
+                                                </div>
+                                            </div>
+                                            @error('rating')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
+                                            <br>
+                                            <div>
+                                                <label class="form-label" for="rating">Select Image</label>
+                                                <input type="file" multiple name="image[]" class="form-control" id="customFile" />
+                                            </div>
+                                            <br>
+                                            <textarea cols="30" rows="6" placeholder="Write Your Review Here..."  class="form-control" id="review" name="review" required></textarea>
+                                            @error('review')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
+                                            <br>
+                                            <button type="submit" class="btn btn-dark">Submit
+                                                Review</button>
+                                        </form>
+                                    </div>
+                                  </div>
+                                  <div class="col-lg-6">
+                                    <h4 class="mb-30 title-question">Customer reviews</h4>
+                                    @if(count($ratings) > 0)
+                                        @foreach($ratings as $rating)
+                                            <div class="comment-list">
+                                                <div class="single-comment justify-content-between d-flex mb-30 hover-up">
+                                                    <div class="user justify-content-between d-flex">
+                                                        <div class="thumb text-center"><a class="font-heading text-brand" href="javascript:void(0)" style="margin-right: 10px">{{$rating['users']['name']}}</a></div>
+                                                        <div class="desc">
+                                                            <div class="d-flex justify-content-between mb-10">
+                                                                <div class="d-flex align-items-center"><span class="font-xs color-gray-700">{{date("d-m-Y H:i:s", strtotime($rating['created_at']))}}</span></div>
+                                                                <div class="d-inline-block" style="margin-left: 10px">
+                                                                    @for($star = 1; $star <= $rating['rating']; $star++)
+                                                                        <i class="fa fa-star" style="color: darkorange"></i>
+                                                                    @endfor
+                                                                    @for ($j = $avarageStarRating + 1; $j <= 5; $j++)
+                                                                        <i class="fa fa-star" style="color: lightgrey"></i>
+                                                                    @endfor
+                                                                </div>
+                                                            </div>
+                                                            <p class="mb-10 font-sm color-gray-900">{{$rating['review']}}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    @else
+                                        <br>
+                                        <div class="text-center">
+                                            <h4 class="alert-title text-danger"><i class="fa fa-comments"></i> Reviews not found!</h4>
+                                        </div>
+                                    @endif
+                                    <div class="tab tab-nav-boxed tab-nav-outline tab-nav-center">
+                                        <!-- Modal HTML embedded directly into document -->
+                                        <div id="ex1" class="modal" style="margin-top: 100px;">
+                                            <div class="tab-content">
+                                                @if(count($AllRatings)>0)
+                                                    @foreach($AllRatings as $rating)
+                                                    <div class="comment-list">
+                                                        <div class="single-comment justify-content-between d-flex mb-30 hover-up">
+                                                          <div class="user justify-content-between d-flex">
+                                                            <div class="thumb text-center"><a class="font-heading text-brand" href="javascript:void(0)">{{$rating['users'] ['name']}}</a></div>
+                                                            <div class="desc">
+                                                              <div class="d-flex justify-content-between mb-10">
+                                                                <div class="d-flex align-items-center" style="margin-left: 10px"><span class="font-xs color-gray-700">{{date("d-m-Y H:i:s", strtotime($rating ['created_at']))}}</span></div>
+                                                                <div class=" d-inline-block" style="margin-left: 10px">
+                                                                  @for($star = 1; $star <= $rating['rating']; $star++)
+
+                                                                  <i class="fas fa-star" style="color: darkorange"></i>
+                                                                  @endfor
+
+                                                                  @for ($j = $avarageStarRating+1; $j <= 5; $j++)
+
+                                                                  <i class="fas fa-star" style="color: lightgrey"></i>
+                                                                  @endfor
+                                                                </div>
+                                                              </div>
+                                                              <p class="mb-10 font-sm color-gray-900">{{$rating['review']}}</p>
+                                                              <div class="profile-ud-item">
+                                                                @if($rating->rating_image)
+                                                                    <div class="profile-ud wider">
+                                                                        @php($images = json_decode($rating->rating_image))
+                                                                        @foreach($images as $eachimage)
+                                                                            <img src="{{asset('images/rating/images/'.$eachimage)}}" class="img-fluid " alt="" style="height: 80px; width: 80px;"
+                                                                                 data-zoom-image="{{asset('images/rating/images/'.$eachimage)}}" width="400" height="400">
+                                                                        @endforeach
+                                                                    </div>
+                                                                @endif
+                                                            </div>
+                                                            </div>
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                    @endforeach
+                                                        <hr>
+                                                @else
+                                                    <br>
+                                                    <h4 class="alert-title text-center text-danger">
+                                                        <i class="fas fa-comments"></i> Reviews not found!</h4>
+                                                @endif
+                                            </div>
+                                            <a href="#" rel="modal:close">Close</a>
+                                        </div>
+
+                                        <br>
+                                        <!-- Link to open the modal -->
+                                        <div class="text-center">
+                                            <a href="#ex1"  class="btn btn-small btn-success btn-outline btn-ellipse"  rel="modal:open">All Reviews</a>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="name">Name</label>
-                                    <input type="text" class="form-control" id="name" placeholder="Enter Your name"
-                                        required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="email">Email</label>
-                                    <input type="text" class="form-control" id="email" placeholder="Email" required>
-                                </div>
-                                <div class="col-md-12">
-                                    <label for="review">Review Title</label>
-                                    <input type="text" class="form-control" id="review"
-                                        placeholder="Enter your Review Subjects" required>
-                                </div>
-                                <div class="col-md-12">
-                                    <label for="review">Review Title</label>
-                                    <textarea class="form-control" placeholder="Wrire Your Testimonial Here"
-                                        id="exampleFormControlTextarea1" rows="6"></textarea>
-                                </div>
-                                <div class="col-md-12">
-                                    <button class="btn btn-solid" type="submit">Submit YOur
-                                        Review</button>
-                                </div>
+                                  </div>
                             </div>
                         </form>
                     </div>
@@ -753,222 +807,74 @@
             </div>
         </div>
         <div class="row search-product">
-            <div class="col-xl-2 col-md-4 col-6">
+            @foreach ($related_products  as $product)
+            <div class="col-xl-3 col-6 col-grid-box">
                 <div class="product-box">
                     <div class="img-wrapper">
                         <div class="front">
-                            <a href="#"><img src="../assets/images/pro3/33.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
+                            <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
+                                    class="img-fluid blur-up lazyload bg-img"
+                                    alt=""></a>
                         </div>
                         <div class="back">
-                            <a href="#"><img src="../assets/images/pro3/34.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
+                            <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
+                                    class="img-fluid blur-up lazyload bg-img"
+                                    alt=""></a>
                         </div>
                         <div class="cart-info cart-wrap">
-                            <button data-bs-toggle="modal" data-bs-target="#addtocart" title="Add to cart"><i
-                                    class="ti-shopping-cart"></i></button> <a href="javascript:void(0)"
-                                title="Add to Wishlist"><i class="ti-heart" aria-hidden="true"></i></a> <a href="#"
-                                data-bs-toggle="modal" data-bs-target="#quick-view" title="Quick View"><i
-                                    class="ti-search" aria-hidden="true"></i></a> <a href="compare.html"
-                                title="Compare"><i class="ti-reload" aria-hidden="true"></i></a>
+                            <a
+                                href="javascript:void(0)" title="Add to Wishlist"><i
+                                    class="ti-heart" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </div>
                     <div class="product-detail">
-                        <div class="rating"><i class="fa fa-star"></i> <i class="fa fa-star"></i> <i
-                                class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i>
+                        <div>
+                            @if(App\Models\Rating::where('rating_approval','=', 'Approved')
+                                ->where('product_id',$product->id)->sum('rating'))
+                                <?php
+                                $relatedRatingSum = App\Models\Rating::where('rating_approval','=', 'Approved')
+                                    ->where('product_id',$product->id)->sum('rating');
+                                $relatedRatingCount = App\Models\Rating::where('rating_approval','=', 'Approved')
+                                    ->where('product_id',$product->id)->count();
+
+                                if ($relatedRatingCount>0){
+                                    $relatedAvarageRating = round($relatedRatingSum/$relatedRatingCount,2);
+                                    $relatedAvarageStarRating = round($relatedRatingSum/$relatedRatingCount);
+                                }else{
+                                    $relatedAvarageStarRating = 0;
+                                    $relatedAvarageRating = 0;
+                                }
+                                ?>
+                            <div class="rating">
+
+                                @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
+
+                                    <i class="fa fa-star" style="color: darkorange; font-size: 10px;"></i>
+                                @endfor
+
+                                @for ($j = $relatedAvarageStarRating+1; $j <= 5; $j++)
+
+                                    <i class="fa fa-star" style="color: lightgrey; font-size: 10px;"></i>
+                                @endfor
+
+                                <a href="product-default.html" class="font-xs color-gray-500">({{$relatedRatingCount}})</a>
+                            </div>
+                            @else
+                            <br>
+                            <div>
+                                <span href="#" class="rating-reviews">No Review</span>
+                            </div>
+                            @endif
+                            <a href="product-page(no-sidebar).html">
+                                <h6>{{$product->product_name}}</h6>
+                            </a>
+                            <h4>$ {{number_format($product->product_regular_price,2)}}</h4>
                         </div>
-                        <a href="product-page(no-sidebar).html">
-                            <h6>Slim Fit Cotton Shirt</h6>
-                        </a>
-                        <h4>$500.00</h4>
-                        <ul class="color-variant">
-                            <li class="bg-light0"></li>
-                            <li class="bg-light1"></li>
-                            <li class="bg-light2"></li>
-                        </ul>
                     </div>
                 </div>
             </div>
-            <div class="col-xl-2 col-md-4 col-6">
-                <div class="product-box">
-                    <div class="img-wrapper">
-                        <div class="front">
-                            <a href="#"><img src="../assets/images/pro3/1.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
-                        </div>
-                        <div class="back">
-                            <a href="#"><img src="../assets/images/pro3/2.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
-                        </div>
-                        <div class="cart-info cart-wrap">
-                            <button data-bs-toggle="modal" data-bs-target="#addtocart" title="Add to cart"><i
-                                    class="ti-shopping-cart"></i></button> <a href="javascript:void(0)"
-                                title="Add to Wishlist"><i class="ti-heart" aria-hidden="true"></i></a> <a href="#"
-                                data-bs-toggle="modal" data-bs-target="#quick-view" title="Quick View"><i
-                                    class="ti-search" aria-hidden="true"></i></a> <a href="compare.html"
-                                title="Compare"><i class="ti-reload" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                    <div class="product-detail">
-                        <div class="rating"><i class="fa fa-star"></i> <i class="fa fa-star"></i> <i
-                                class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i>
-                        </div>
-                        <a href="product-page(no-sidebar).html">
-                            <h6>Slim Fit Cotton Shirt</h6>
-                        </a>
-                        <h4>$500.00</h4>
-                        <ul class="color-variant">
-                            <li class="bg-light0"></li>
-                            <li class="bg-light1"></li>
-                            <li class="bg-light2"></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-2 col-md-4 col-6">
-                <div class="product-box">
-                    <div class="img-wrapper">
-                        <div class="front">
-                            <a href="#"><img src="../assets/images/pro3/27.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
-                        </div>
-                        <div class="back">
-                            <a href="#"><img src="../assets/images/pro3/28.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
-                        </div>
-                        <div class="cart-info cart-wrap">
-                            <button data-bs-toggle="modal" data-bs-target="#addtocart" title="Add to cart"><i
-                                    class="ti-shopping-cart"></i></button> <a href="javascript:void(0)"
-                                title="Add to Wishlist"><i class="ti-heart" aria-hidden="true"></i></a> <a href="#"
-                                data-bs-toggle="modal" data-bs-target="#quick-view" title="Quick View"><i
-                                    class="ti-search" aria-hidden="true"></i></a> <a href="compare.html"
-                                title="Compare"><i class="ti-reload" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                    <div class="product-detail">
-                        <div class="rating"><i class="fa fa-star"></i> <i class="fa fa-star"></i> <i
-                                class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i>
-                        </div>
-                        <a href="product-page(no-sidebar).html">
-                            <h6>Slim Fit Cotton Shirt</h6>
-                        </a>
-                        <h4>$500.00</h4>
-                        <ul class="color-variant">
-                            <li class="bg-light0"></li>
-                            <li class="bg-light1"></li>
-                            <li class="bg-light2"></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-2 col-md-4 col-6">
-                <div class="product-box">
-                    <div class="img-wrapper">
-                        <div class="front">
-                            <a href="#"><img src="../assets/images/pro3/35.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
-                        </div>
-                        <div class="back">
-                            <a href="#"><img src="../assets/images/pro3/36.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
-                        </div>
-                        <div class="cart-info cart-wrap">
-                            <button data-bs-toggle="modal" data-bs-target="#addtocart" title="Add to cart"><i
-                                    class="ti-shopping-cart"></i></button> <a href="javascript:void(0)"
-                                title="Add to Wishlist"><i class="ti-heart" aria-hidden="true"></i></a> <a href="#"
-                                data-bs-toggle="modal" data-bs-target="#quick-view" title="Quick View"><i
-                                    class="ti-search" aria-hidden="true"></i></a> <a href="compare.html"
-                                title="Compare"><i class="ti-reload" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                    <div class="product-detail">
-                        <div class="rating"><i class="fa fa-star"></i> <i class="fa fa-star"></i> <i
-                                class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i>
-                        </div>
-                        <a href="product-page(no-sidebar).html">
-                            <h6>Slim Fit Cotton Shirt</h6>
-                        </a>
-                        <h4>$500.00</h4>
-                        <ul class="color-variant">
-                            <li class="bg-light0"></li>
-                            <li class="bg-light1"></li>
-                            <li class="bg-light2"></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-2 col-md-4 col-6">
-                <div class="product-box">
-                    <div class="img-wrapper">
-                        <div class="front">
-                            <a href="#"><img src="../assets/images/pro3/2.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
-                        </div>
-                        <div class="back">
-                            <a href="#"><img src="../assets/images/pro3/1.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
-                        </div>
-                        <div class="cart-info cart-wrap">
-                            <button data-bs-toggle="modal" data-bs-target="#addtocart" title="Add to cart"><i
-                                    class="ti-shopping-cart"></i></button> <a href="javascript:void(0)"
-                                title="Add to Wishlist"><i class="ti-heart" aria-hidden="true"></i></a> <a href="#"
-                                data-bs-toggle="modal" data-bs-target="#quick-view" title="Quick View"><i
-                                    class="ti-search" aria-hidden="true"></i></a> <a href="compare.html"
-                                title="Compare"><i class="ti-reload" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                    <div class="product-detail">
-                        <div class="rating"><i class="fa fa-star"></i> <i class="fa fa-star"></i> <i
-                                class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i>
-                        </div>
-                        <a href="product-page(no-sidebar).html">
-                            <h6>Slim Fit Cotton Shirt</h6>
-                        </a>
-                        <h4>$500.00</h4>
-                        <ul class="color-variant">
-                            <li class="bg-light0"></li>
-                            <li class="bg-light1"></li>
-                            <li class="bg-light2"></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-2 col-md-4 col-6">
-                <div class="product-box">
-                    <div class="img-wrapper">
-                        <div class="front">
-                            <a href="#"><img src="../assets/images/pro3/28.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
-                        </div>
-                        <div class="back">
-                            <a href="#"><img src="../assets/images/pro3/27.jpg"
-                                    class="img-fluid blur-up lazyload bg-img" alt=""></a>
-                        </div>
-                        <div class="cart-info cart-wrap">
-                            <button data-bs-toggle="modal" data-bs-target="#addtocart" title="Add to cart"><i
-                                    class="ti-shopping-cart"></i></button> <a href="javascript:void(0)"
-                                title="Add to Wishlist"><i class="ti-heart" aria-hidden="true"></i></a> <a href="#"
-                                data-bs-toggle="modal" data-bs-target="#quick-view" title="Quick View"><i
-                                    class="ti-search" aria-hidden="true"></i></a> <a href="compare.html"
-                                title="Compare"><i class="ti-reload" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                    <div class="product-detail">
-                        <div class="rating"><i class="fa fa-star"></i> <i class="fa fa-star"></i> <i
-                                class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i>
-                        </div>
-                        <a href="product-page(no-sidebar).html">
-                            <h6>Slim Fit Cotton Shirt</h6>
-                        </a>
-                        <h4>$500.00</h4>
-                        <ul class="color-variant">
-                            <li class="bg-light0"></li>
-                            <li class="bg-light1"></li>
-                            <li class="bg-light2"></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            @endforeach
         </div>
     </div>
 </section>
