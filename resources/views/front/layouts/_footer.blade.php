@@ -7,10 +7,31 @@
                     <div class="footer-title footer-mobile-title">
                         <h4>about</h4>
                     </div>
+                    <?php
+                        $header_contents = DB::table('header_contents')->first();
+                    ?>
                     <div class="footer-contant">
-                        <div class="footer-logo"><img src="../assets/images/icon/logo/32.png" alt=""></div>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                            ut labore et dolore magna aliqua. Ut enim ad minim veniam,</p>
+                        <div class="col">
+                            <div class="sub-title">
+                                <div class="footer-title">
+                                    <h4>store information</h4>
+                                </div>
+                                <div class="footer-contant">
+                                    <ul class="contact-list">
+                                        @if (isset($header_contents->address))
+                                        <li><i class="fa fa-map-marker"></i>{{ $header_contents->address }}
+                                        </li>
+                                        @endif
+                                        @if (isset($header_contents->phone))
+                                        <li><i class="fa fa-phone"></i>Call Us: {{ $header_contents->phone }}</li>
+                                        @endif
+                                        @if (isset($header_contents->email))
+                                        <li><i class="fa fa-envelope"></i>Email Us: {{ $header_contents->email }}</li>
+                                        @endif
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
                         <div class="footer-social">
                             <ul>
                                 <li><a href="#"><i class="fa fa-facebook-f"></i></a></li>
@@ -22,54 +43,32 @@
                         </div>
                     </div>
                 </div>
-                <div class="col offset-xl-1">
-                    <div class="sub-title">
-                        <div class="footer-title">
-                            <h4>my account</h4>
+                <?php
+                    $parentCategories = DB::table('parent_footers')->limit(3)->get();
+                ?>
+                 @if (!empty($parentCategories))
+                    @foreach ($parentCategories as $parentCategory)
+                        <div class="col offset-xl-1">
+                            <div class="sub-title">
+                                <div class="footer-title">
+                                    <h4>{{ $parentCategory->parent_footer_name }}</h4>
+                                </div>
+                                <?php
+                                    $childCategories = DB::table('child_footers')->where('parent_footer_id',$parentCategory->id)->get();
+                                ?>
+                                <div class="footer-contant">
+                                    <ul>
+                                        @if (!empty($childCategories))
+                                            @foreach ($childCategories as $childCategory)
+                                            <li><a href="{{ route('information', encrypt($childCategory->id)) }}">{{ $childCategory->child_footer_name }}</a></li>
+                                            @endforeach
+                                        @endif
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
-                        <div class="footer-contant">
-                            <ul>
-                                <li><a href="#">mens</a></li>
-                                <li><a href="#">womens</a></li>
-                                <li><a href="#">clothing</a></li>
-                                <li><a href="#">accessories</a></li>
-                                <li><a href="#">featured</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="sub-title">
-                        <div class="footer-title">
-                            <h4>why we choose</h4>
-                        </div>
-                        <div class="footer-contant">
-                            <ul>
-                                <li><a href="#">shipping & return</a></li>
-                                <li><a href="#">secure shopping</a></li>
-                                <li><a href="#">gallary</a></li>
-                                <li><a href="#">affiliates</a></li>
-                                <li><a href="#">contacts</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="sub-title">
-                        <div class="footer-title">
-                            <h4>store information</h4>
-                        </div>
-                        <div class="footer-contant">
-                            <ul class="contact-list">
-                                <li><i class="fa fa-map-marker"></i>Multikart Demo Store, Demo store India
-                                    345-659</li>
-                                <li><i class="fa fa-phone"></i>Call Us: 123-456-7898</li>
-                                <li><i class="fa fa-envelope"></i>Email Us: Support@Multikart.com</li>
-                                <li><i class="fa fa-fax"></i>Fax: 123456</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                    @endforeach
+                @endif
             </div>
         </div>
     </section>

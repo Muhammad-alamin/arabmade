@@ -14,6 +14,8 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ParentSubcategoryController;
 use App\Http\Controllers\Admin\PrentFooterController;
 use App\Http\Controllers\Admin\SliderController;
+use App\Http\Controllers\Admin\TradeAssuranceCategory;
+use App\Http\Controllers\Admin\TradeAssuranceContentController;
 use App\Http\Controllers\Admin\UserManageController;
 use App\Http\Controllers\Admin\WithdrawController as AdminWithdrawController;
 use App\Http\Controllers\Front\HomeController;
@@ -113,6 +115,22 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
     Route::get('admin/slider/edit/{id}',[SliderController::class,'edit'] )->name('admin.slider.edit');
     Route::put('admin/slider/update/{id}',[SliderController::class,'update'])->name('admin.slider.update');
     Route::get('admin/slider/delete/{id}',[SliderController::class,'deleteSlider'])->name('admin.slider.delete');
+
+    //Trade Assurance
+    Route::get('admin/TradeAssurance/category/create',[TradeAssuranceCategory::class,'create'])->name('admin.trade.category.create');
+    Route::post('admin/TradeAssurance/category/store',[TradeAssuranceCategory::class,'store'])->name('admin.trade.category.store');
+    Route::get('admin/TradeAssurance/category/list', [TradeAssuranceCategory::class,'index'])->name('admin.trade.category.index');
+    Route::get('admin/TradeAssurance/category/edit/{id}',[TradeAssuranceCategory::class,'edit'] )->name('admin.trade.category.edit');
+    Route::put('admin/TradeAssurance/category/update/{id}',[TradeAssuranceCategory::class,'update'])->name('admin.trade.category.update');
+    Route::get('admin/TradeAssurance/category/delete/{id}',[TradeAssuranceCategory::class,'deleteSlider'])->name('admin.trade.category.delete');
+
+    //Trade Assurance content-store
+    Route::get('admin/tradeAssurance_footer_content/create',[TradeAssuranceContentController::class,'create'])->name('admin.trade_assurance_content.create');
+    Route::post('admin/tradeAssurance_footer_content/store', [TradeAssuranceContentController::class,'store'])->name('admin.trade_assurance_content.store');
+    Route::get('admin/tradeAssurance_footer_content/list',[TradeAssuranceContentController::class,'index'])->name('admin.trade_assurance_content.index');
+    Route::get('admin/tradeAssurance_footer_content/edit/{id}', [TradeAssuranceContentController::class,'edit'])->name('admin.trade_assurance_content.edit');
+    Route::put('admin/tradeAssurance_footer_content/update/{id}',[TradeAssuranceContentController::class,'update'])->name('admin.trade_assurance_content.update');
+    Route::get('admin/tradeAssurance_footer_content/delete/{id}',[TradeAssuranceContentController::class,'delete'])->name('admin.trade_assurance_content.delete');
 
     //Category
     Route::get('admin/category/create',[CategoryController::class,'create'])->name('admin.category.create');
@@ -492,6 +510,9 @@ Route::get('cancel',[HomeController::class,'cancel'])->name('cancel');
 
 //footer content
 Route::get('Information/{id}',[HomeController::class,'footerContent'])->name('information');
+
+//Trade Assurance content
+Route::get('front/trade_assurance/{id}',[HomeController::class,'TradeAssuranceContent'])->name('front.trade_assurance.content');
 
 //contact-us
 Route::get('contact/us',[HomeController::class,'contactPage'])->name('contact');

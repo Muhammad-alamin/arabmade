@@ -168,66 +168,50 @@
                                         <li>
                                             <div class="container">
                                                 <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="animated-tab-content">
+                                                    <div class="col-md-5"> <!-- Adjusted to col-md-5 -->
+                                                        <div class="animated-tab-content" style="height: 240px;">
                                                             <div data-name="Trade Assurance" class="tab-content">
                                                                 <div class="animated-tab-content-children" data-tnh-auto-exp="Trade Assurance-children">
                                                                     <div class="ta-content">
-                                                                        <div class="info" style="text-align: left;">
+                                                                        <div class="info">
                                                                             <div class="img">
                                                                                 <img src="https://s.alicdn.com/@img/imgextra/i2/O1CN01d18R1Z1H1GuiHHzpS_!!6000000000697-55-tps-212-32.svg" alt="" loading="lazy">
                                                                             </div>
                                                                             <h3>Enjoy protection from payment to delivery.</h3>
-                                                                            <a target="_blank" href="https://tradeassurance.alibaba.com/?tracelog=PC_header_landingpage" class="tnh-button undefined">Learn more</a>
+                                                                            {{-- <a target="_blank" href="https://tradeassurance.alibaba.com/?tracelog=PC_header_landingpage" class="tnh-button undefined">Learn more</a> --}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6">
-                                                        <div class="col-md-3">
-                                                            <div class="cards">
-                                                                <a href="https://tradeassurance.alibaba.com/ta/Payment.htm?tracelog=PC_header_payment" target="_blank" class="ta-card" data-tnhkey="Safe &amp; easy payments">
-                                                                    <img src="https://s.alicdn.com/@img/imgextra/i4/O1CN010KADAP2638vcOIcv4_!!6000000007605-55-tps-70-70.svg" class="img" alt="" loading="lazy">
-                                                                    <div class="text">
-                                                                        <h3>Safe &amp; easy payments</h3>
-                                                                        <svg class="tnh-icon" aria-hidden="true">
-                                                                            <use xlink:href="#icon-right-arrow"></use>
-                                                                        </svg>
+                                                    <div class="col-md-7"> <!-- Adjusted to col-md-7 -->
+                                                        <div class="animated-tab-content" style="height: 240px;">
+                                                            <div data-name="Trade Assurance" class="tab-content">
+                                                                <div class="animated-tab-content-children" data-tnh-auto-exp="Trade Assurance-children">
+                                                                    <div class="ta-content">
+                                                                        <div class="cards">
+                                                                            <div class="row">
+                                                                                <?php
+                                                                                    $tradeAssurances = DB::table('trade_assurances')->get();
+                                                                                ?>
+                                                                                @foreach($tradeAssurances as $tradeAssurance)
+                                                                                    <div class="col-md-6 mb-3"> <!-- Added mb-3 class for margin bottom -->
+                                                                                        <a href="{{ route('front.trade_assurance.content', encrypt($tradeAssurance->id)) }}" target="_blank" class="ta-card" data-tnhkey="{{ $tradeAssurance->tradeAssuranceCategory_title }}">
+                                                                                            <img src="{{ $tradeAssurance->tradeAssuranceCategory_image }}" class="img" alt="" loading="lazy" style="width: 55px; height: 55px;">
+                                                                                            <div class="text" style="font-size: 14px;">
+                                                                                                <h3 style="font-size: 14px;">{{ $tradeAssurance->tradeAssuranceCategory_title }}</h3>
+                                                                                                <svg class="tnh-icon" aria-hidden="true" style="width: 12px; height: 12px;">
+                                                                                                    <use xlink:href="#icon-right-arrow"></use>
+                                                                                                </svg>
+                                                                                            </div>
+                                                                                        </a>
+                                                                                    </div>
+                                                                                @endforeach
+                                                                            </div>
+                                                                        </div>
                                                                     </div>
-                                                                </a>
-                                                                <a href="https://tradeassurance.alibaba.com/ta/MoneyBackPolicy.htm?tracelog=PC_header_mb" target="_blank" class="ta-card" data-tnhkey="Money-back policy">
-                                                                    <img src="https://s.alicdn.com/@img/imgextra/i3/O1CN01viHX2926YHrS5jYvf_!!6000000007673-55-tps-70-70.svg" class="img" alt="" loading="lazy">
-                                                                    <div class="text">
-                                                                        <h3>Money-back policy</h3>
-                                                                        <svg class="tnh-icon" aria-hidden="true">
-                                                                            <use xlink:href="#icon-right-arrow"></use>
-                                                                        </svg>
-                                                                    </div>
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <div class="cards">
-                                                                <a href="https://tradeassurance.alibaba.com/ta/ShippingAndLogistics.htm?tracelog=PC_header_shipping" target="_blank" class="ta-card" data-tnhkey="Shipping &amp; logistics services">
-                                                                    <img src="https://s.alicdn.com/@img/imgextra/i2/O1CN01Zsnn5f28yyAQPbYyz_!!6000000008002-55-tps-70-70.svg" class="img" alt="" loading="lazy">
-                                                                    <div class="text">
-                                                                        <h3>Shipping &amp; logistics services</h3>
-                                                                        <svg class="tnh-icon" aria-hidden="true">
-                                                                            <use xlink:href="#icon-right-arrow"></use>
-                                                                        </svg>
-                                                                    </div>
-                                                                </a>
-                                                                <a href="https://tradeassurance.alibaba.com/ta/AfterSales.htm?tracelog=PC_header_Aftersales" target="_blank" class="ta-card" data-tnhkey="After-sales protections">
-                                                                    <img src="https://s.alicdn.com/@img/imgextra/i4/O1CN01hoxDoj1HV2eSjAU58_!!6000000000762-55-tps-70-70.svg" class="img" alt="" loading="lazy">
-                                                                    <div class="text">
-                                                                        <h3>After-sales protections</h3>
-                                                                        <svg class="tnh-icon" aria-hidden="true">
-                                                                            <use xlink:href="#icon-right-arrow"></use>
-                                                                        </svg>
-                                                                    </div>
-                                                                </a>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -236,7 +220,6 @@
                                         </li>
                                     </ul>
                                 </li>
-
                         </ul>
                     </nav>
                 </div>

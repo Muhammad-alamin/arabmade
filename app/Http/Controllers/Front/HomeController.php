@@ -19,6 +19,7 @@ use App\Models\ParentSubCategory;
 use App\Models\Product;
 use App\Models\Rfq;
 use App\Models\Slider;
+use App\Models\TradeAssuranceContent;
 use App\Models\User;
 use App\Models\VendoRating;
 use App\Models\VendorProfit;
@@ -940,6 +941,14 @@ public function autocompleteSearch(Request $request){
         //     $data['paragraphs'] = $paragraphs;
         // }
         return view('front.footerContent', $data);
+    }
+
+    public function TradeAssuranceContent($id)
+    {
+        $d_id = decrypt($id);
+        $data['content'] = TradeAssuranceContent::where('trade_assurance_category_id', $d_id)->first();
+
+        return view('front.TradeAssuranceContent', $data);
     }
 
     public function contactPage()
