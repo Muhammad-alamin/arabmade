@@ -208,6 +208,19 @@
                     </li><!-- .nk-menu-item -->
                     <li class="nk-menu-item has-sub">
                         <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
+                            <span class="nk-menu-icon"><em class="ni ni-menu-squared"></em></span>
+                            <span class="nk-menu-text">SEO</span>
+                        </a>
+                        <ul class="nk-menu-sub">
+                            <li class="nk-menu-item">
+                                <a href="{{route('admin.mainPage_seo.create')}}" class="nk-menu-link @if(request()->routeIs('admin.mainPage_seo.create'))  active @endif">
+                                    <span class="nk-menu-text">Main Page Seo</span>
+                                </a>
+                            </li>
+                        </ul><!-- .nk-menu-sub -->
+                    </li><!-- .nk-menu-item -->
+                    <li class="nk-menu-item has-sub">
+                        <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-wallet"></em></span>
                             <span class="nk-menu-text">Withdraw</span>
                         </a>

@@ -1,15 +1,25 @@
 <head>
+    <?php
+        $mainPageSeo = DB::table('home_page_seos')->first();
+    ?>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="multikart">
-    <meta name="keywords" content="multikart">
+    @if (isset($mainPageSeo->mainpage_seo_description))
+        <meta name="description" content="{{$mainPageSeo->mainpage_seo_description}} @yield('description')">
+    @endif
+    @if (isset($mainPageSeo->mainpage_seo_keywords))
+        <meta name="keywords" content="{{$mainPageSeo->mainpage_seo_keywords}} @yield('keywords')">
+    @endif
     <meta name="author" content="multikart">
     <meta name="csrf-token" content="{{csrf_token()}}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ asset('front/assets/images/favicon/22.png') }}" type="image/x-icon">
     <link rel="shortcut icon" href="{{ asset('front/assets/images/favicon/22.png') }}" type="image/x-icon">
-    <title>Multikart - Multi-purpose E-commerce Html Template</title>
+    @if (isset($mainPageSeo->mainpage_seo_title))
+        <title>{{$mainPageSeo->mainpage_seo_title}}. @yield('title')</title>
+    @endif
+
 
     <!--Google font-->
     <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">

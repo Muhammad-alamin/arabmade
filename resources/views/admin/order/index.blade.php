@@ -10,8 +10,14 @@
                     <div class="components-preview wide-md mx-auto">
                         <div class="nk-block nk-block-lg">
                             <div class="nk-block-head">
-                                <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Order List</h4>
+                                <div class="nk-block-between">
+                                    <div class="nk-block-head-content">
+                                        <h3 class="nk-block-title page-title">Orders</h3>
+                                    </div><!-- .nk-block-head-content -->
+                                    <a href="#" id="exportBtn" class="btn btn-primary d-none d-md-inline-flex">
+                                        <em class="icon ni ni-download"></em>
+                                        <span>Export</span>
+                                    </a>
                                 </div>
                             </div>
                             @if(Session::has('success'))

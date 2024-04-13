@@ -11,6 +11,37 @@
 <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
 
+<script>
+    // jQuery code to handle export button click
+    $(document).ready(function() {
+        $('#exportBtn').click(function(event) {
+            event.preventDefault(); // Prevent the default action of the anchor element
+
+            // Make AJAX request to the export endpoint
+            $.ajax({
+                url: '/admin/export-orders', // Replace '/export-orders' with your actual export endpoint
+                method: 'GET',
+                xhrFields: {
+                    responseType: 'blob' // Expecting a binary response (e.g., file)
+                },
+                success: function(data) {
+                    // Create a temporary anchor element to trigger the download
+                    var blob = new Blob([data], { type: 'text/csv' }); // Assuming CSV format
+                    var url = window.URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'orders.csv'; // Specify the filename
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+            });
+        });
+    });
+</script>
+
+
+
 <script type="text/javascript">
 
     $(document).ready(function() {

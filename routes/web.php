@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\CustomerMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FooterContentController;
 use App\Http\Controllers\Admin\HeaderContentController;
+use App\Http\Controllers\Admin\MainPageSeoController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ParentSubcategoryController;
 use App\Http\Controllers\Admin\PrentFooterController;
@@ -84,7 +85,8 @@ Route::post('seller/store',[RegisterSellerController::class,'store'])->name('sel
 
 
 //admin route
-Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
+Route::middleware(['auth', 'admin'])->group(function (){
+
 
     //backup Controller
     Route::resource('backups','Admin\BackupController');
@@ -274,6 +276,9 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
     Route::get('admin/order-list',[AdminOrderController::class,'index'])->name('order.index');
     Route::get('admin/order/details/{id}',[AdminOrderController::class,'showDetails'])->name('admin.order.showDetails');
 
+    // Server-side route or controller method for exporting orders
+    Route::get('/admin/export-orders', [AdminOrderController::class,'exportOrders']);
+
     //Invoice
     Route::get('invoice/{id}', 'Admin\OrderController@invoice')->name('invoice');
 
@@ -317,6 +322,11 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
     Route::get('admin/header_content/create', [HeaderContentController::class,'create'])->name('admin.header_content.create');
     Route::post('admin/header_content/store',[HeaderContentController::class,'store'] )->name('admin.header_content.store');
     Route::put('admin/header_content/update/{id}',[HeaderContentController::class,'update'])->name('admin.header_content.update');
+
+        //main page seo
+        Route::get('admin/mainPage_seo/create', [MainPageSeoController::class,'create'])->name('admin.mainPage_seo.create');
+        Route::post('admin/mainPage_seo/store',[MainPageSeoController::class,'store'] )->name('admin.mainPage_seo.store');
+        Route::put('admin/mainPage_seo/update/{id}',[MainPageSeoController::class,'update'])->name('admin.mainPage_seo.update');
 
     //Withdraw
     Route::get('admin/withdraw',[AdminWithdrawController::class,'index'])->name('withdraw.index');
@@ -541,6 +551,7 @@ Route::middleware(['auth','prevent-back-history'])->group(function (){
 
     Route::get('front/edit/account/{id}',[HomeController::class,'editAccount'])->name('front.account.edit');
     Route::post('front/update/account/{id}',[HomeController::class,'updateAccount'])->name('front.account.update');
+
 
     });
 

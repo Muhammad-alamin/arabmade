@@ -1,4 +1,21 @@
 @extends('front.layouts.master')
+
+@section('title')
+    @if (isset($product->seo_title))
+        {{$product->seo_title}}
+    @endif
+@endsection
+@section('keywords')
+    @if (isset($product->seo_keywords))
+        {{$product->seo_keywords}}
+    @endif
+@endsection
+@section('description')
+    @if (isset($product->seo_description))
+        {{$product->seo_description}}
+    @endif
+@endsection
+
 @section('content')
 <style>
     .list-attributes {
@@ -234,7 +251,13 @@
                                     <div class="col-lg-12 col-md-12 mb-20">
                                         @foreach ($product->attributes as $attribute)
                                             <ul class="list-attributes">
-                                                <li class="active"><img src="{{ asset('front/assets/images/fashion/pro/m-002.jpg') }}" alt="" class="img-fluid blur-up lazyloaded" style="border: 1px solid grey;"></li>
+                                                <li class="active">
+                                                    @if (isset($attribute->attributes_image))
+                                                        <img src="{{asset('images/attributes/images/'. $attribute->attributes_image)}}" alt="" class="img-fluid blur-up lazyloaded" style="border: 1px solid grey; width: 50px;">
+                                                    @else
+                                                        <img src="{{asset('images/attributes/images/no_image.png')}}" alt="" class="img-fluid blur-up lazyloaded" style="border: 1px solid grey; width: 30px;">
+                                                    @endif
+                                                </li>
                                                 <li class="attribute-item" title="Color">{{ $attribute->attributes_colour }}</li>
                                                 <li class="attribute-item" title="Size">{{ $attribute->attributes_size }}</li>
                                                 <li class="attribute-item" title="Price">$ {{ $attribute->attributes_price }}</li>

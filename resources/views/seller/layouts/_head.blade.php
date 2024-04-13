@@ -31,5 +31,6 @@
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/jquery.modal/0.9.1/jquery.modal.min.css" />
 
-
+    
 </head>
+

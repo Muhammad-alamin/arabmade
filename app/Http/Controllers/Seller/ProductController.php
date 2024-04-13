@@ -92,6 +92,14 @@ class ProductController extends Controller
             $data->stock = $request->stock;
             $data->order_min_quantity = $request->order_min_quantity;
             $data->product_status = $request->product_status;
+            // Set SEO attributes
+            $data->seo_title = $request->seo_title;
+            $data->seo_description = $request->seo_description;
+            // Handle keywords if stored as an array
+            if ($request->has('seo_keywords')) {
+                $seoKeywords = json_encode($request->seo_keywords);
+                $data->seo_keywords = $seoKeywords;
+            }
 
             if ($request->has('featured_product'))
             {
@@ -166,6 +174,23 @@ class ProductController extends Controller
                         $attribute->attributes_size = $d['product_size'][$key];
                         $attribute->attributes_price = $d['product_price'][$key];
                         $attribute->attributes_stock = $d['product_stock'][$key];
+
+                        // Check if image is uploaded for this attribute
+                        if ($request->hasFile('attributes_image') && isset($d['attributes_image'][$key])) {
+                            $path = 'images/attributes/images';
+                            $file = $request->file('attributes_image')[$key];
+
+                            if ($file->isValid()) {
+                                $file_name = rand(0000, 9999) . '-' . $file->getClientOriginalName();
+                                $file->move($path, $file_name);
+
+                                // Update the image field
+                                $attribute->attributes_image = $file_name;
+                            } else {
+                                // Handle invalid file
+                                // Maybe log an error or return a response to the user
+                            }
+                        }
                         $attribute->save();
                     }
                 }
@@ -260,6 +285,17 @@ class ProductController extends Controller
             $data->order_min_quantity = $request->order_min_quantity;
             $data->product_status = $request->product_status;
 
+            // Update SEO attributes
+            $data->seo_title = $request->seo_title;
+            $data->seo_description = $request->seo_description;
+            // Handle keywords if stored as an array
+            if ($request->has('seo_keywords')) {
+                $seoKeywords = json_encode($request->seo_keywords);
+                $data->seo_keywords = $seoKeywords;
+            } else {
+                $data->seo_keywords = null; // Set to null if not provided
+            }
+
             if ($request->has('featured_product'))
             {
                 $data->featured_products = $request->featured_product;
@@ -347,10 +383,40 @@ class ProductController extends Controller
                         $sku->attributes_size = $d['product_size'][$key];
                         $sku->attributes_price = $d['product_price'][$key];
                         $sku->attributes_stock = $d['product_stock'][$key];
+
+                        // Check if image is uploaded for this attribute
+                        if ($request->hasFile('attributes_image') && isset($d['attributes_image'][$key])) {
+                            $path = 'images/attributes/images';
+                            $file = $request->file('attributes_image')[$key];
+
+                            if ($file->isValid()) {
+                                $file_name = rand(0000, 9999) . '-' . $file->getClientOriginalName();
+                                $file->move($path, $file_name);
+
+                                // Delete old image if exists
+                                if ($sku->attributes_image) {
+                                    $oldImagePath = public_path($path . '/' . $sku->attributes_image);
+                                    if (file_exists($oldImagePath)) {
+                                        unlink($oldImagePath);
+                                    }
+                                }
+
+                                // Update the image field
+                                $sku->attributes_image = $file_name;
+                            } else {
+                                // Handle invalid file
+                                // Maybe log an error or return a response to the user
+                            }
+                        }
+
                         $sku->save();
                     }
                 }
             }
+
+
+
+
 
            // Update product price ranges
             $priceRanges = ProductPriceRange::where('product_id', $d_id)->get();
@@ -378,7 +444,7 @@ class ProductController extends Controller
             }
 
 
-            session()->flash('success', 'Product Created Successfully');
+            session()->flash('success', 'Product Updated Successfully');
             return redirect()->route('seller.products.index');
         }
     }

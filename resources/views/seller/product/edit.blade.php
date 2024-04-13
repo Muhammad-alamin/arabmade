@@ -245,6 +245,127 @@
                                         </div>
                                     </div><!-- card -->
                                 </div>
+                                <div class="">
+                                    <div class="card-inner">
+                                        <div class="card-head">
+                                            <h3 class="nk-block-title page-title">Product SEO</h3>
+                                        </div>
+                                        <br>
+                                            <div class="row g-4">
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="seo_title" class="form-label">SEO Title</label>
+                                                            <input type="text" class="form-control" name="seo_title" id="seo_title" value="" placeholder="Enter SEO title">
+                                                            @error('seo_title')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <?php
+                                                    $seoKeywords = old('seo_keywords', $product->seo_keywords);
+                                                    if (is_string($seoKeywords)) {
+                                                        $seoKeywords = json_decode($seoKeywords);
+                                                    }
+                                                ?>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="seo_keywords" class="form-label">SEO Keywords</label>
+                                                            <div id="keywords-container">
+                                                                <input type="text" class="keyword-input" name="seo_keywords" id="seo_keywords" placeholder="Enter SEO Keywords" value="{{ implode(',', (array) old('seo_keywords', json_decode($product->seo_keywords, true) ?? [])) }}">
+                                                            </div>
+                                                            @error('seo_keywords')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <style>
+                                                    .keyword-input {
+                                                        border: 1px solid #ccc; /* add border */
+                                                        border-radius: 5px; /* add border radius */
+                                                        outline: none;
+                                                        background: #ffffff;
+                                                        width: calc(100% - 20px);
+                                                        padding: 5px;
+                                                        margin-bottom: 10px;
+                                                    }
+
+                                                    .keyword-item {
+                                                        display: inline-block;
+                                                        background-color: #f0f0f0;
+                                                        padding: 5px 10px;
+                                                        margin-right: 5px;
+                                                        margin-bottom: 5px;
+                                                        border-radius: 5px;
+                                                    }
+
+                                                    .keyword-remove {
+                                                        cursor: pointer;
+                                                        margin-left: 5px;
+                                                    }
+
+                                                    .keyword-container {
+                                                        display: flex;
+                                                        flex-wrap: wrap;
+                                                        align-items: center;
+                                                    }
+                                                    </style>
+
+                                                    <script>
+                                                        // Function to add keyword
+                                                        function addKeyword(keyword) {
+                                                            if (keyword.trim() !== '') {
+                                                                var keywordContainer = document.getElementById('keywords-container');
+                                                                var keywordItem = document.createElement('div');
+                                                                keywordItem.classList.add('keyword-item');
+                                                                keywordItem.textContent = keyword;
+
+                                                                var hiddenInput = document.createElement('input');
+                                                                hiddenInput.type = 'hidden';
+                                                                hiddenInput.name = 'seo_keywords[]'; // Use array notation for multiple keywords
+                                                                hiddenInput.value = keyword; // Set the value of hidden input to the keyword
+
+                                                                var keywordRemove = document.createElement('span');
+                                                                keywordRemove.classList.add('keyword-remove');
+                                                                keywordRemove.textContent = 'x';
+                                                                keywordRemove.addEventListener('click', function() {
+                                                                    keywordItem.remove();
+                                                                });
+
+                                                                keywordItem.appendChild(hiddenInput);
+                                                                keywordItem.appendChild(keywordRemove);
+                                                                keywordContainer.appendChild(keywordItem);
+                                                            }
+                                                        }
+
+                                                        // Add event listener to input for adding keywords
+                                                        document.getElementById('seo_keywords').addEventListener('keypress', function(event) {
+                                                            if (event.key === 'Enter') {
+                                                                event.preventDefault();
+                                                                addKeyword(event.target.value);
+                                                                event.target.value = '';
+                                                            }
+                                                        });
+
+                                                        // Populate existing keywords when page loads
+                                                        window.addEventListener('DOMContentLoaded', function() {
+                                                            var existingKeywords = {!! json_encode(old('seo_keywords', [])) !!};
+                                                            existingKeywords.forEach(function(keyword) {
+                                                                addKeyword(keyword);
+                                                            });
+                                                        });
+                                                    </script>
+
+                                                <div class="col-lg-12">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="seo_description" class="form-label">SEO Description</label>
+                                                            <textarea class="form-control no-resize" name="seo_description" id="" placeholder="Enter SEO Description"></textarea>
+                                                            @error('seo_description')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                    </div>
+                                </div><!-- card -->
                                 <br>
                                 <br>
                                 <div class="col-lg-12">
@@ -267,6 +388,12 @@
                                                                 <input type="text" name="product_size[]" value="{{ old('product_size', $attributes->attributes_size) }}" class="form-control" placeholder="Size" style="width: 120px; margin-right: 5px;"/>
                                                                 <input type="text" name="product_price[]" value="{{ old('product_price', $attributes->attributes_price) }}" class="form-control" placeholder="Price" style="width: 120px; margin-right: 5px;"/>
                                                                 <input type="text" name="product_stock[]" value="{{ old('product_stock', $attributes->attributes_stock) }}" class="form-control" placeholder="Stock" style="width: 120px; margin-right: 5px;"/>
+                                                                <div class="custom-file">
+                                                                    <input type="file" name="attributes_image[]" id="images" multiple class="custom-file-input" style="width: 100px; margin-top: 5px; margin-right: 5px;" >
+                                                                </div>
+                                                                @if (isset($attributes))
+                                                                    <img src="{{asset('images/attributes/images'. $attributes->attributes_image)}}" width="20px;">
+                                                                @endif
                                                                 <a href="javascript:void(0);" class="add_button btn btn-success btn-sm" title="Add field">Add</a>
                                                             </div>
                                                     @endforeach
@@ -277,6 +404,9 @@
                                                         <input type="text" name="product_size[]"  value="" class="form-control" placeholder="Size" style="width: 120px; margin-right: 5px;"/>
                                                         <input type="text" name="product_price[]"  value="" class="form-control" placeholder="price" style="width: 120px; margin-right: 5px;"/>
                                                         <input type="text" name="product_stock[]"  value="" class="form-control" placeholder="Stock" style="width: 120px; margin-right: 5px;"/>
+                                                        <div class="custom-file">
+                                                            <input type="file" name="attributes_image[]" class="custom-file-input" multiple >
+                                                        </div>
                                                         <a href="javascript:void(0);" class="add_button btn btn-success btn-sm" title="Add field">Add</a>
                                                     </div>
                                                 @endif
@@ -365,7 +495,7 @@
         var maxField = 10; //Input fields increment limitation
         var addButton = $('.add_button'); //Add button selector
         var wrapper = $('.field_wrapper'); //Input field wrapper
-        var fieldHTML = '<div style="display: flex"><input type="text" name="product_sku[]"  value="" class="form-control" placeholder="SKU" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_colour[]"  value="" class="form-control" placeholder="Colour" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_size[]"  value="" class="form-control" placeholder="Size" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_price[]"  value="" class="form-control" placeholder="price" style="width: 120px; margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_stock[]"  value="" class="form-control" placeholder="Stock" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><a href="javascript:void(0);" class="remove_button btn btn-danger btn-sm" style="margin-top: 5px;">Remove</a></div>'; //New input field html
+        var fieldHTML = '<div style="display: flex"><input type="text" name="product_sku[]"  value="" class="form-control" placeholder="SKU" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_colour[]"  value="" class="form-control" placeholder="Colour" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_size[]"  value="" class="form-control" placeholder="Size" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_price[]"  value="" class="form-control" placeholder="price" style="width: 120px; margin-right: 5px; margin-top: 5px;"/><input type="text" name="product_stock[]"  value="" class="form-control" placeholder="Stock" style="width: 120px;margin-right: 5px; margin-top: 5px;"/><div class="custom-file"><input type="file" name="attributes_image[]" id="images" multiple class="custom-file-input" ></div><a href="javascript:void(0);" class="remove_button btn btn-danger btn-sm" style="margin-top: 5px;">Remove</a></div>'; //New input field html
         var x = 1; //Initial field counter is 1
 
         //Once add button is clicked
