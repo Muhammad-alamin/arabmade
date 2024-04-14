@@ -1,74 +1,126 @@
 @extends('front.layouts.master')
 @section('content')
 
-<main class="main">
-    <section class="section-box shop-template mt-30">
-      <div class="container box-account-template">
-        <h3>{{ auth()->user()->name }}</h3>
-        <p class="font-md color-gray-500">From your account dashboard. you can easily check & view your recent orders,<br class="d-none d-lg-block">manage everything and edit your password and account details.</p>
-        <div class="box-tabs mb-100">
-            <ul class="nav nav-tabs nav-tabs-account" role="tablist">
-                <li><a  href="{{ route('front.order.request') }}">Order Request</a></li>
-                <li><a href="{{ route('front.orders') }}">Orders</a></li>
-                <li><a href="{{ Url('/chatify') }}" target="_blank">Chat Box</a></li>
-                <li><a href="{{ route('front.rfq') }}">My RFQ</a></li>
-                <li><a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}">Setting</a></li>
-            </ul>
-          <div class="border-bottom mt-20 mb-40"></div>
-          <div class="tab-content mt-30">
-            <div class="">
-              <div class="row">
-                <div class="col-lg-2" style="margin-bottom: 20px;">
-                    <div class="wishlist-edit"><a class="btn btn-buy" href="{{route('front.rfq.create')}}">Create an RFQ</a></div>
+<!-- breadcrumb start -->
+<div class="breadcrumb-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="page-title">
+                    <h2>dashboard</h2>
                 </div>
-                <div class="col-lg-11">
-                    <div class="box-carts">
-                        <div class="head-wishlist">
-                          <div class="item-wishlist">
-                            <div class="wishlist-product"><span class="font-md-bold color-brand-3">Product Name</span></div>
-                            <div class="wishlist-status"><span class="font-md-bold color-brand-3">Quantity</span></div>
-                            <div class="wishlist-action"><span class="font-md-bold color-brand-3">File</span></div>
-                            <div class="wishlist-remove"><span class="font-md-bold color-brand-3">Edit</span></div>
-                            <div class="wishlist-remove"><span class="font-md-bold color-brand-3">Bid List</span></div> <!-- Add this line -->
-                            <div class="wishlist-remove"><span class="font-md-bold color-brand-3">Remove</span></div>
-                          </div>
+            </div>
+            <div class="col-sm-6">
+                <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">dashboard</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- breadcrumb End -->
+
+
+<!--  dashboard section start -->
+<section class="dashboard-section section-b-space user-dashboard-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="dashboard-sidebar">
+                    <div class="profile-top">
+                        <div class="profile-detail">
+                            <h5>{{ auth()->user()->name }}</h5>
+                            <h6>{{ auth()->user()->email }}</h6>
                         </div>
-                        <div class="content-wishlist mb-20">
-                            @foreach ($rfqs as $rfq)
-                            <div class="item-wishlist">
-                                <div class="wishlist-product">
-                                  <div class="product-wishlist">
-                                    <div class="product-info"><a href="shop-single-product.html">
-                                        <h6 class="color-brand-3">{{ $rfq->product_name_rfq }}</h6></a>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="wishlist-price">
-                                    <h4 class="color-brand-3">{{ $rfq->product_quantity_rfq	}} {{ $rfq->product_form_rfq}}</h4>
-                                </div>
-                                @if ($rfq->product_file_rfq)
-                                <div class="wishlist-action">
-                                    <a href="{{ asset('images/rfq/' . $rfq->product_file_rfq) }}" target="_blank">View File</a>
-                                </div>
-                                @else
-                                N/A
-                                @endif
-                                <div class="wishlist-edit"><a class="btn btn-buy" href="{{route('rfq.edit',encrypt($rfq->id))}}">Edit</a></div>
-                                @if ($rfq->bids->isNotEmpty()) <!-- Add this line -->
-                                    <div class="wishlist-remove"><a class="btn btn-buy" href="{{ route('front.rfq.bid.list', encrypt($rfq->id)) }}">Bid List</a></div> <!-- Add this line -->
-                                @endif <!-- Add this line -->
-                                <div class="wishlist-remove"><a class="btn btn-delete" href="{{route('rfq.destroy',encrypt($rfq->id))}}" onclick="return confirm('Are You Confirm to Delete?')"></a></div>
-                              </div>
-                            @endforeach
-                        </div>
-                      </div>
+                    </div>
+                    <div class="faq-tab">
+                        <ul class="nav nav-tabs" id="top-tab" role="tablist">
+                            <li class="nav-item"><a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}" class="nav-link">Dashboard</a></li>
+                            <li class="nav-item"><a href="{{ route('front.order.request') }}" class="nav-link">Order Request</a></li>
+                            <li class="nav-item"><a href="{{ route('front.orders') }}" class="nav-link">Orders</a></li>
+                            <li class="nav-item"><a href="{{ Url('/chatify') }}" target="_blank" class="nav-link">Chat Box</a></li>
+                            <li class="nav-item"><a href="{{ route('front.rfq') }}" class="nav-link">My RFQ</a></li>
+                            <li class="nav-item"><a href="{{ route('wishlist') }}" class="nav-link">Wishlist</a></li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('logout') }}"
+                                               onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();">
+                                                <em class="icon ni ni-signout"></em><span>Sign out</span>
+                                            </a>
+
+                                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                                @csrf
+                                            </form>
+                            </li>
+                        </ul>
                     </div>
                 </div>
-              </div>
             </div>
-          </div>
+            <div class="col-lg-9">
+                <div class="faq-content">
+                    <div class="">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card dashboard-table mt-0">
+                                    <div class="card-body table-responsive-sm">
+                                        <div class="top-sec">
+                                            <h3>My Rfq List</h3>
+                                        </div>
+                                        <div class="table-responsive-xl">
+                                            <table class="table cart-table order-table">
+                                                <thead>
+                                                    <tr class="table-head">
+                                                        <th scope="col">Product Name</th>
+                                                        <th scope="col">Quantity</th>
+                                                        <th scope="col">File</th>
+                                                        <th scope="col">Edit</th>
+                                                        <th scope="col">Bid List</th>
+                                                        <th scope="col">Remove</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($rfqs as $rfq)
+                                                            <tr>
+                                                                <td>
+                                                                    <span class="mt-0">{{ $rfq->product_name_rfq }}</span>
+                                                                </td>
+                                                                <td>
+                                                                    <span class="mt-0">{{ $rfq->product_quantity_rfq	}} {{ $rfq->product_form_rfq}}</span>
+                                                                </td>
+                                                                @if ($rfq->product_file_rfq)
+                                                                    <td>
+                                                                        <a href="{{ asset('images/rfq/' . $rfq->product_file_rfq) }}" target="_blank">View File</a>
+                                                                    </td>
+                                                                @else
+                                                                    N/A
+                                                                @endif
+                                                                <td>
+                                                                    <a href="{{route('rfq.edit',encrypt($rfq->id))}}" class="btn btn-quickview btn-outline btn-default btn-rounded btn-sm mb-2 mb-lg-0">Edit</a>
+                                                                </td>
+                                                                <td>
+                                                                    <a href="{{ route('front.rfq.bid.list', encrypt($rfq->id)) }}" class="btn btn-quickview btn-outline btn-default btn-rounded btn-sm mb-2 mb-lg-0">Bid List</a>
+                                                                </td>
+                                                                <td>
+                                                                    <a class="btn btn-quickview btn-outline btn-default btn-rounded btn-sm mb-2 mb-lg-0" href="{{route('rfq.destroy',encrypt($rfq->id))}}" onclick="return confirm('Are You Confirm to Delete?')">Delete</a>                                                                </td>
+                                                            </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    </section>
-  </main>
+    </div>
+</section>
+<!--  dashboard section end -->
 @endsection
+
+

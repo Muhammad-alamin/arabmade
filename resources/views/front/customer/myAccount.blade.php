@@ -41,13 +41,23 @@
                     </div>
                     <div class="faq-tab">
                         <ul class="nav nav-tabs" id="top-tab" role="tablist">
+                            <li class="nav-item"><a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}" class="nav-link">Dashboard</a></li>
                             <li class="nav-item"><a href="{{ route('front.order.request') }}" class="nav-link">Order Request</a></li>
                             <li class="nav-item"><a href="{{ route('front.orders') }}" class="nav-link">Orders</a></li>
                             <li class="nav-item"><a href="{{ Url('/chatify') }}" target="_blank" class="nav-link">Chat Box</a></li>
                             <li class="nav-item"><a href="{{ route('front.rfq') }}" class="nav-link">My RFQ</a></li>
                             <li class="nav-item"><a href="{{ route('wishlist') }}" class="nav-link">Wishlist</a></li>
-                            <li class="nav-item"><a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}" class="nav-link">Settings</a></li>
-                            <li class="nav-item"><a href="#" class="nav-link">Log Out</a></li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('logout') }}"
+                                               onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();">
+                                                <em class="icon ni ni-signout"></em><span>Sign out</span>
+                                            </a>
+
+                                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                                @csrf
+                                            </form>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -62,14 +72,21 @@
                                     recent
                                     account activity and update your account information. Select a link below to
                                     view or
-                                    edit information.</p>
+                                    edit information.
+                                </p>
                             </div>
+                            <?php
+                                $countOrder = DB::table('orders')->where('customer_id',auth()->user()->id)->where('status','Paid')->count();
+                                $countOrderRequest = DB::table('order_requests')->where('customer_id',auth()->user()->id)->where('status','Send')->count();
+                                $wishList = DB::table('wishlists')->where('user_id',auth()->user()->id)->count();
+
+                            ?>
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="counter-box">
                                         <img src="{{ asset('front/assets/images/icon/dashboard/sale.png') }}" class="img-fluid">
                                         <div>
-                                            <h3>25</h3>
+                                            <h3>{{ $countOrder }}</h3>
                                             <h5>Total Order</h5>
                                         </div>
                                     </div>
@@ -78,7 +95,7 @@
                                     <div class="counter-box">
                                         <img src="{{ asset('front/assets/images/icon/dashboard/homework.png') }}" class="img-fluid">
                                         <div>
-                                            <h3>5</h3>
+                                            <h3>{{ $countOrderRequest }}</h3>
                                             <h5>Pending Orders</h5>
                                         </div>
                                     </div>
@@ -87,7 +104,7 @@
                                     <div class="counter-box">
                                         <img src="{{ asset('front/assets/images/icon/dashboard/order.png') }}" class="img-fluid">
                                         <div>
-                                            <h3>50</h3>
+                                            <h3>{{ $wishList }}</h3>
                                             <h5>Wishlist</h5>
                                         </div>
                                     </div>
@@ -95,66 +112,51 @@
                             </div>
                             <div class="box-account box-info">
                                 <div class="box-head">
-                                    <h4>Create RFQ</h4>
+                                    <h4>Account Information</h4>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-12">
                                         <div class="box">
                                             <div class="box-content">
-                                                <form action="{{ route('rfq.store') }}" method="POST" enctype="multipart/form-data">
+                                                <form action="{{ route('front.account.update', encrypt($userId->id)) }}" method="POST">
                                                     @csrf
                                                     <div class="form-group">
-                                                        <label for="product_name">Product Name</label>
-                                                        <input type="text" class="form-control" id="product_name" name="product_name_rfq" placeholder="Product name">
-                                                        @error('product_name_rfq')<span class="text-danger">{{ $message }}</span>@enderror
+                                                        <label for="username">Username</label>
+                                                        <input type="text" class="form-control" id="username" name="username" value="{{ $userId->name }}" placeholder="Username">
+                                                        @error('username')<span class="text-danger">{{ $message }}</span>@enderror
                                                     </div>
                                                     <div class="form-group">
-                                                        <label for="product_form">Product Form</label>
-                                                        <select class="form-control" id="product_form" name="product_form_rfq">
-                                                            <option value="Piece">Piece</option>
-                                                            <option value="Pair">Pair</option>
-                                                            <option value="Set">Set</option>
-                                                            <option value="Bundle">Bundle</option>
-                                                            <option value="Box">Box</option>
-                                                            <option value="Kit">Kit</option>
-                                                            <option value="Case">Case</option>
-                                                            <option value="Dozen">Dozen</option>
-                                                            <option value="Pack">Pack</option>
-                                                            <option value="Carton">Carton</option>
-                                                            <option value="Batch">Batch</option>
-                                                            <option value="Barrel">Barrel</option>
-                                                            <option value="Gallon">Gallon</option>
-                                                            <option value="Ream">Ream</option>
-                                                            <option value="Roll">Roll</option>
-                                                            <option value="Case pack">Case pack</option>
-                                                            <option value="Pallet">Pallet</option>
-                                                            <option value="Hundredweight">Hundredweight</option>
-                                                        </select>
-                                                        @error('product_form_rfq')<span class="text-danger">{{ $message }}</span>@enderror
+                                                        <label for="email">Email</label>
+                                                        <input type="email" class="form-control" id="email" name="email" value="{{ $userId->email }}" placeholder="Email">
+                                                        @error('email')<span class="text-danger">{{ $message }}</span>@enderror
                                                     </div>
                                                     <div class="form-group">
-                                                        <label for="product_quantity">Product Quantity</label>
-                                                        <input type="text" class="form-control" id="product_quantity" name="product_quantity_rfq" placeholder="Sourcing quantity">
-                                                        @error('product_quantity_rfq')<span class="text-danger">{{ $message }}</span>@enderror
+                                                        <label for="mobile">Mobile</label>
+                                                        <input type="text" class="form-control" id="mobile" name="mobile" value="{{ $userId->mobile }}" placeholder="Mobile">
+                                                        @error('mobile')<span class="text-danger">{{ $message }}</span>@enderror
                                                     </div>
                                                     <div class="form-group">
-                                                        <label for="product_description">Detailed Requirements</label>
-                                                        <textarea class="form-control" id="product_description" rows="5" name="product_description_rfq" placeholder="Detailed requirements"></textarea>
-                                                        @error('product_description_rfq')<span class="text-danger">{{ $message }}</span>@enderror
+                                                        <label for="cur_password">Current Password</label>
+                                                        <input type="password" class="form-control" id="cur_password" name="cur_password" placeholder="Current Password">
+                                                        @error('cur_password')<span class="text-danger">{{ $message }}</span>@enderror
                                                     </div>
                                                     <div class="form-group">
-                                                        <label for="product_file">Attachment (Optional)</label>
-                                                        <input type="file" class="form-control" id="product_file" name="product_file_rfq">
-                                                        @error('product_file_rfq')<span class="text-danger">{{ $message }}</span>@enderror
+                                                        <label for="new_password">New Password</label>
+                                                        <input type="password" class="form-control" id="new_password" name="new_password" placeholder="New Password">
+                                                        @error('new_password')<span class="text-danger">{{ $message }}</span>@enderror
                                                     </div>
-                                                    <button type="submit" class="btn btn-primary">Submit RFQ</button>
+                                                    <div class="form-group">
+                                                        <label for="conf_password">Confirm Password</label>
+                                                        <input type="password" class="form-control" id="conf_password" name="conf_password" placeholder="Confirm Password">
+                                                        @error('conf_password')<span class="text-danger">{{ $message }}</span>@enderror
+                                                    </div>
+                                                    <button type="submit" class="btn btn-primary">Update Account</button>
                                                 </form>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>

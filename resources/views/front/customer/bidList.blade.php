@@ -1,59 +1,130 @@
 @extends('front.layouts.master')
 @section('content')
 
-<main class="main">
-    <section class="section-box shop-template mt-30">
-      <div class="container box-account-template">
-        <h3>{{ auth()->user()->name }}</h3>
-        <p class="font-md color-gray-500">From your account dashboard. you can easily check & view your recent orders,<br class="d-none d-lg-block">manage everything and edit your password and account details.</p>
-        <div class="box-tabs mb-100">
-            <ul class="nav nav-tabs nav-tabs-account" role="tablist">
-                <li><a  href="{{ route('front.order.request') }}">Order Request</a></li>
-                <li><a href="{{ route('front.orders') }}">Orders</a></li>
-                <li><a href="{{ Url('/chatify') }}" target="_blank">Chat Box</a></li>
-                <li><a href="{{ route('front.rfq') }}">My RFQ</a></li>
-                <li><a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}">Setting</a></li>
-            </ul>
-        </div>
-      </div>
-    </section>
-    <div class="section-box shop-template mt-30">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-12 order-first order-lg-last">
-              <div class="row mt-20">
-                @foreach ($bids as $bid)
-                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12">
-                  <div class="card-grid-style-3">
-                    <div class="card-grid-inner">
-                      <div class="image-box"><a href="{{ route('front.product.details',encrypt($bid->product->id)) }}"><img src="{{ asset('images/products/'. $bid->product->product_thumbnail_image) }}" alt="Ecom"></a></div>
-                      <div class="info-right"><br><a class="color-brand-3 font-sm-bold" href="{{ route('front.product.details',encrypt($bid->product->id)) }}">{{ $bid->product->product_name }}</a>
-                        <div class="rating">{{ $bid->vendor->name }}</div>
-                        <div class="price-info">
-                            @if ($bid->vendor->verified_vendor == 1)
-                            <img src="{{ asset('images/verified.png') }}" style="width: 80px;">
-                            @elseif ($bid->vendor->platinum_vendor == 1)
-                            <img src="{{ asset('images/platinum.png') }}" style="width: 80px;">
-                            @else
-                            <span class="big-deal mb-5" style="width: 80px; padding: 4px; padding-left: 26px;">Seller</span>
-                            @endif
-                        </div>
-                        <div class="mt-20 box-btn-cart"><a class="btn btn-cart" href="{{ URL('/chatify/'.$bid->vendor->id)}}" target="_blank">Contact Seller</a></div>
-                        <div class="mt-20 box-btn-cart"><a class="btn btn-buy" href="{{ route('front.product.details',encrypt($bid->product->id)) }}" target="_blank">See Details</a></div>
-                      </div>
-                    </div>
-                  </div>
+<!-- breadcrumb start -->
+<div class="breadcrumb-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="page-title">
+                    <h2>dashboard</h2>
                 </div>
-                @endforeach
-              </div>
-              <nav>
-                <span>
-                    {{ $bids->appends(request()->query())->links('front.pagination.custom') }}
-                </span>
-              </nav>
             </div>
-          </div>
+            <div class="col-sm-6">
+                <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">dashboard</li>
+                    </ol>
+                </nav>
+            </div>
         </div>
-      </div>
-    </main>
+    </div>
+</div>
+<!-- breadcrumb End -->
+
+
+<!--  dashboard section start -->
+<section class="dashboard-section section-b-space user-dashboard-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="dashboard-sidebar">
+                    <div class="profile-top">
+                        <div class="profile-detail">
+                            <h5>{{ auth()->user()->name }}</h5>
+                            <h6>{{ auth()->user()->email }}</h6>
+                        </div>
+                    </div>
+                    <div class="faq-tab">
+                        <ul class="nav nav-tabs" id="top-tab" role="tablist">
+                            <li class="nav-item"><a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}" class="nav-link">Dashboard</a></li>
+                            <li class="nav-item"><a href="{{ route('front.order.request') }}" class="nav-link">Order Request</a></li>
+                            <li class="nav-item"><a href="{{ route('front.orders') }}" class="nav-link">Orders</a></li>
+                            <li class="nav-item"><a href="{{ Url('/chatify') }}" target="_blank" class="nav-link">Chat Box</a></li>
+                            <li class="nav-item"><a href="{{ route('front.rfq') }}" class="nav-link">My RFQ</a></li>
+                            <li class="nav-item"><a href="{{ route('wishlist') }}" class="nav-link">Wishlist</a></li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('logout') }}"
+                                               onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();">
+                                                <em class="icon ni ni-signout"></em><span>Sign out</span>
+                                            </a>
+
+                                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                                @csrf
+                                            </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="faq-content">
+                    <div class="">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card dashboard-table mt-0">
+                                    <div class="card-body table-responsive-sm">
+                                        <div class="top-sec">
+                                            <h3>Bid List</h3>
+                                        </div>
+                                        <div class="product-wrapper-grid">
+                                            <div class="row margin-res">
+                                                @foreach ($bids as $bid)
+                                                <div class="col-xl-3 col-6 col-grid-box">
+                                                    <div class="card product-card border-0 rounded">
+                                                        <div class="product-box">
+                                                            <div class="img-wrapper">
+                                                                <div class="front text-center">
+                                                                    <a href="{{ route('front.product.details',encrypt($bid->product->id)) }}">
+                                                                        <img src="{{ asset('images/products/'. $bid->product->product_thumbnail_image) }}" class="img-fluid" alt="" style="width: 500px;">
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                            <div class="product-detail text-center p-3">
+                                                                <a href="{{ route('front.product.details',encrypt($bid->product->id)) }}">
+                                                                    <h6>{{ $bid->product->product_name }}</h6>
+                                                                </a>
+                                                                <div class="rating">{{ $bid->vendor->name }}</div>
+                                                                <div class="price-info">
+                                                                    @if ($bid->vendor->verified_vendor == 1)
+                                                                    <img src="{{ asset('images/verified.png') }}" style="width: 80px;">
+                                                                    @elseif ($bid->vendor->platinum_vendor == 1)
+                                                                    <img src="{{ asset('images/platinum.png') }}" style="width: 80px;">
+                                                                    @else
+                                                                    <span class="big-deal mb-5" style="width: 80px; padding: 4px; padding-left: 26px;">Seller</span>
+                                                                    @endif
+                                                                </div>
+                                                                <div class="mt-3">
+                                                                    <a class="btn btn-quickview btn-outline btn-default btn-sm mb-2" href="{{ URL('/chatify/'.$bid->vendor->id)}}" target="_blank">Contact Seller</a>
+                                                                </div>
+                                                                <div>
+                                                                    <a class="btn btn-quickview btn-outline btn-default btn-sm" href="{{ route('front.product.details',encrypt($bid->product->id)) }}" target="_blank">See Details</a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                        <div class="row justify-content-center mt-4">
+                                            <div class="col-auto">
+                                                {{ $bids->links('front.pagination.custom') }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--  dashboard section end -->
 @endsection
+
+

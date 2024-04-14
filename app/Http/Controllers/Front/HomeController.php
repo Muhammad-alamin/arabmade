@@ -761,7 +761,7 @@ public function autocompleteSearch(Request $request){
 
     public function rfq()
     {
-        return view('front.customer.myAccount');
+        return view('front.customer.rfq');
     }
 
     public  function rfq_index(){

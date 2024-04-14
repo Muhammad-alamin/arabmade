@@ -55,7 +55,7 @@
                                             <tbody>
                                                 @if (strpos($invoices->total_product_quantity, 'undefined') !== false)
                                                 <tr>
-                                                    <td>{{ $invoices->products->product_name }}</td>
+                                                    <td><img src="{{ asset('images/products/'. $invoices->products->product_thumbnail_image) }}" style="width: 50px;"> {{ $invoices->products->product_name }}</td>
                                                     <td></td>
                                                     <td></td>
                                                     <td>
@@ -98,6 +98,9 @@
                                                         // Get the product by ID
                                                         $product = \App\Models\Product::find($productId);
 
+                                                       // Check if the product image exists
+                                                        $productImage = $product ? $product->product_thumbnail_image : 'N/A';
+
                                                         // Check if the product exists
                                                         $productName = $product ? $product->product_name : 'N/A';
 
@@ -108,7 +111,11 @@
                                                     @endphp
 
                                                     <tr>
-                                                        <td>{{ $productName }}</td>
+                                                        <td>
+                                                            @if (isset($productImage))
+                                                                <img src="{{ asset('images/products/'. $productImage) }}" style="width: 50px;">
+                                                            @endif
+                                                              {{ $productName }}</td>
                                                         <td></td>
                                                         <td></td>
                                                         <td>{{ $quantity }}</td>
@@ -126,8 +133,13 @@
                                                         ?>
                                                         @if ($attribute && $quantity && $quantity > 0)
                                                             <tr>
-                                                                <td>{{ $invoices->products->product_name }}</td>
-                                                                <td>{{ $attribute->attributes_colour }}</td>
+                                                                <td><img src="{{ asset('images/products/'. $invoices->products->product_thumbnail_image) }}" style="width: 50px;">  {{ $invoices->products->product_name }}</td>
+                                                                <td>
+                                                                    @if (isset($attribute->attributes_image))
+                                                                    <img src="{{ asset('images/attributes/images/'. $attribute->attributes_image) }}" style="width: 50px;">
+                                                                    @endif
+                                                                     {{ $attribute->attributes_colour }}
+                                                                </td>
                                                                 <td>{{ $attribute->attributes_size }}</td>
                                                                 <td>{{ $quantity }}</td>
                                                                 <td>$ {{ $price }}</td>
@@ -153,16 +165,6 @@
                                                     <td colspan="3"></td>
                                                     <td colspan="1"><u>Grand Total</u></td>
                                                     <td style="font-weight: bold; color: red; font-size: 15px"><u>$ {{ number_format($invoices->total_product_price + $invoices->shipping_negotiate_amount) }}</u></td>
-                                                </tr>
-                                                <tr>
-                                                    <td colspan="3"></td>
-                                                    <td colspan="1"><u>Advance Payment</u></td>
-                                                    <td ><u>$ {{ number_format($invoices->advance_payment) }}</u></td>
-                                                </tr>
-                                                <tr>
-                                                    <td colspan="3"></td>
-                                                    <td colspan="1"><u>Due Payment</u></td>
-                                                    <td ><u>$ {{ number_format($invoices->due_payment) }}</u></td>
                                                 </tr>
                                             </tfoot>
                                         </table>

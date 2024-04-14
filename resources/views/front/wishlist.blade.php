@@ -41,14 +41,23 @@
                     </div>
                     <div class="faq-tab">
                         <ul class="nav nav-tabs" id="top-tab" role="tablist">
+                            <li class="nav-item"><a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}" class="nav-link">Dashboard</a></li>
                             <li class="nav-item"><a href="{{ route('front.order.request') }}" class="nav-link">Order Request</a></li>
                             <li class="nav-item"><a href="{{ route('front.orders') }}" class="nav-link">Orders</a></li>
                             <li class="nav-item"><a href="{{ Url('/chatify') }}" target="_blank" class="nav-link">Chat Box</a></li>
                             <li class="nav-item"><a href="{{ route('front.rfq') }}" class="nav-link">My RFQ</a></li>
                             <li class="nav-item"><a href="{{ route('wishlist') }}" class="nav-link">Wishlist</a></li>
-                            <li class="nav-item"><a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}" class="nav-link">Settings</a></li>
-                            <li class="nav-item"><a href="#" class="nav-link">Log Out</a></li>
-                        </ul>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('logout') }}"
+                                               onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();">
+                                                <em class="icon ni ni-signout"></em><span>Sign out</span>
+                                            </a>
+
+                                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                                @csrf
+                                            </form>
+                            </li>                        </ul>
                     </div>
                 </div>
             </div>

@@ -608,6 +608,8 @@
                                                     <img src="{{ asset('images/india_flag_icon.png') }}" style="width: 20px; height: 20px">
                                                 </p>
                                                 <p class="font-16 color-brand-3">Location: <span class=" mb-5">India</span></p>
+                                                <br>
+                                                <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">Visit Store</a>
                                             </div>
                                         </div>
                                     </div>
@@ -623,6 +625,8 @@
                                                     <img src="{{ asset('images/india_flag_icon.png') }}" style="width: 20px; height: 20px">
                                                 </p>
                                                 <p class="font-16 color-brand-3">Location: <span class=" mb-5">India</span></p>
+                                                <br>
+                                                <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">Visit Store</a>
                                             </div>
                                         </div>
                                     </div>
@@ -637,6 +641,8 @@
                                                     <img src="{{ asset('images/india_flag_icon.png') }}" style="width: 20px; height: 20px">
                                                 </p>
                                                 <p class="font-16 color-brand-3">Location: <span class=" mb-5">India</span></p>
+                                                <br>
+                                                <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">Visit Store</a>
                                             </div>
                                         </div>
                                     </div>
