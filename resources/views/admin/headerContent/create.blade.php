@@ -31,6 +31,17 @@
                                                 <div class="col-lg-10">
                                                     <div class="form-group">
                                                         <div class="form-control-wrap">
+                                                            <label for="title" class="form-label">Contact Address arabic</label>
+                                                            <input type="text" class="form-control" name="address_arabic" id="name" value="{{old('address_arabic', isset($header_content)?$header_content->address_arabic:null)}}" placeholder="Enter Your Company Address arabic">
+                                                            @error('address')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
                                                             <label for="content" class="form-label">Contact E-mail</label>
                                                             <input type="text" class="form-control" name="email" id="content" value="{{old('email', isset($header_content)?$header_content->email:null)}}" placeholder="Enter Your Company E-mail">
                                                             @error('email')<i class="text-danger">{{$message}}</i>@enderror

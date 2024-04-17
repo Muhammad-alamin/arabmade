@@ -83,7 +83,9 @@ class ProductController extends Controller
             $data->sub_category_id = $request->parent_sub_cat;
             $data->vendor_id = auth()->user()->id;
             $data->product_name = $request->product_name;
+            $data->product_name_arabic = $request->product_name_arabic;
             $data->product_description = $request->product_description;
+            $data->product_description_arabic = $request->product_description_arabic;
             $data->sku = $request->sku;
             $data->product_code = $request->product_code;
             // $data->product_buying_date = $request->product_buying_date;
@@ -276,6 +278,8 @@ class ProductController extends Controller
             $data->vendor_id = auth()->user()->id;
             $data->product_name = $request->product_name;
             $data->product_description = $request->product_description;
+            $data->product_name_arabic = $request->product_name_arabic;
+            $data->product_description_arabic = $request->product_description_arabic;
             $data->sku = $request->sku;
             $data->product_code = $request->product_code;
             // $data->product_buying_date = $request->product_buying_date;

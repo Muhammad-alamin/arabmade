@@ -245,6 +245,51 @@
                                         </div>
                                     </div><!-- card -->
                                 </div>
+                                <br>
+                                <br>
+                                <div class="col-lg-12">
+                                    <div class="nk-block-head nk-block-head-sm">
+                                        <div class="nk-block-between g-3">
+                                            <div class="nk-block-head-content">
+                                                <h3 class="nk-block-title page-title">Product Details With Arabic/ <strong class="text-primary small">(if you have)</strong></h3>
+                                            </div>
+                                        </div>
+                                        <br>
+                                        @if(session('error'))
+                                            <div class=" alert alert-danger">
+                                                {{session()->get('error')}}
+                                            </div>
+                                        @endif
+
+                                        @if(session('success'))
+                                            <div class=" alert alert-success">
+                                                {{session()->get('success')}}
+                                            </div>
+                                        @endif
+                                    </div><!-- .nk-block-head -->
+                                    <div class="row g-4">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <div class="form-control-wrap">
+                                                    <label for="product_name" class="form-label">Product Name (Arabic)</label>
+                                                    <input type="text" class="form-control" name="product_name_arabic" id="product_name_arabic" value="{{old('product_name_arabic', isset($product)?$product->product_name_arabic:null)}}" placeholder="Enter Product name arabic">
+                                                    @error('product_name_arabic')<i class="text-danger">{{$message}}</i>@enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <div class="form-control-wrap">
+                                                    <label for="product_description" class="form-label">Product Description (Arabic)</label>
+                                                    <textarea class="form-control no-resize summernote-basic" name="product_description_arabic" id="product_description_arabic" placeholder="Enter product Description"> {{old('product_description_arabic', isset($product)?$product->product_description_arabic:null)}} </textarea>
+                                                    @error('product_description_arabic')<i class="text-danger">{{$message}}</i>@enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <br>
                                 <div class="">
                                     <div class="card-inner">
                                         <div class="card-head">

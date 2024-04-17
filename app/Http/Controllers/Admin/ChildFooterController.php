@@ -52,6 +52,8 @@ class ChildFooterController extends Controller
             $parentFooter = new ChildFooter();
             $parentFooter->parent_footer_id = $request->parent_footer_id;
             $parentFooter->child_footer_name = $request->name;
+            $parentFooter->child_footer_name_arabic = $request->name_arabic;
+
 
             $parentFooter->save();
             session()->flash('success', 'Footer Added Successfully');
@@ -102,6 +104,7 @@ class ChildFooterController extends Controller
             $parentFooter = ChildFooter::find($d_id);
             $parentFooter->parent_footer_id = $request->parent_footer_id;
             $parentFooter->child_footer_name = $request->name;
+            $parentFooter->child_footer_name_arabic = $request->name_arabic;
 
             $parentFooter->save();
             session()->flash('success', 'Footer Updated Successfully');

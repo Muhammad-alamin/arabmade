@@ -44,8 +44,30 @@
                                                 <div class="col-lg-10">
                                                     <div class="form-group">
                                                         <div class="form-control-wrap">
+                                                            <label for="title" class="form-label">Title arabic</label>
+                                                            <input type="text" class="form-control" name="title_arabic" id="title" value="" placeholder="Enter Content title arabic">
+                                                            @error('title')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
                                                             <label for="content" class="form-label">Content</label>
                                                             <textarea class="form-control no-resize summernote-basic" name="content" id="" placeholder="Enter Content"> </textarea>
+                                                            @error('content')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="content" class="form-label">Content arabic</label>
+                                                            <textarea class="form-control no-resize summernote-basic" name="content_arabic" id="" placeholder="Enter Content arabic"> </textarea>
                                                             @error('content')<i class="text-danger">{{$message}}</i>@enderror
                                                         </div>
                                                     </div>

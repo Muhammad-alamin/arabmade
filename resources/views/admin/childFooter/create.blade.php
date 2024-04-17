@@ -33,9 +33,20 @@
                                                 <div class="col-lg-10">
                                                     <div class="form-group">
                                                         <div class="form-control-wrap">
-                                                            <label for="title" class="form-label">Prent Footer Name</label>
+                                                            <label for="title" class="form-label">Child Footer Name</label>
                                                             <input type="text" class="form-control" name="name" id="name" value="" placeholder="Enter Child Footer name">
                                                             @error('name')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="title" class="form-label">Child Footer Name arabic</label>
+                                                            <input type="text" class="form-control" name="name_arabic" id="name" value="" placeholder="Enter Child Footer name arabic">
+                                                            @error('name_arabic')<i class="text-danger">{{$message}}</i>@enderror
                                                         </div>
                                                     </div>
                                                 </div>

@@ -54,6 +54,8 @@ class FooterContentController extends Controller
             $parentFooter->child_footer_id = $request->child_footer_id;
             $parentFooter->title = $request->title;
             $parentFooter->content = $request->content;
+            $parentFooter->title_arabic = $request->title_arabic;
+            $parentFooter->content_arabic = $request->content_arabic;
 
             if ($request->hasFile('image')){
 
@@ -120,6 +122,8 @@ class FooterContentController extends Controller
             $parentFooter->child_footer_id = $request->child_footer_id;
             $parentFooter->title = $request->title;
             $parentFooter->content = $request->content;
+            $parentFooter->title_arabic = $request->title_arabic;
+            $parentFooter->content_arabic = $request->content_arabic;
 
             if ($request->hasFile('image')){
 

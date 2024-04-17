@@ -48,6 +48,7 @@ class HeaderContentController extends Controller
             $header_content->address = $request->address;
             $header_content->phone = $request->phone;
             $header_content->email = $request->email;
+            $header_content->address_arabic = $request->address_arabic;
 
             if ($request->hasFile('logo')){
 
@@ -106,6 +107,8 @@ class HeaderContentController extends Controller
             $header_content->address = $request->address;
             $header_content->phone = $request->phone;
             $header_content->email = $request->email;
+            $header_content->address_arabic = $request->address_arabic;
+
 
             if ($request->hasFile('logo')){
 

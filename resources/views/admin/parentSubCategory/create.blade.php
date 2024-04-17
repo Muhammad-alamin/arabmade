@@ -38,6 +38,13 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="form-group">
+                                                <div class="form-control-wrap">
+                                                    <label for="title" class="form-label">Sub Category Arabic Name</label>
+                                                    <input type="text" class="form-control" name="sub_cat_name_arabic" id="sub_cate_name" value="" placeholder="Enter Arabic sub Category name">
+                                                    @error('sub_cate_name')<i class="text-danger">{{$message}}</i>@enderror
+                                                </div>
+                                            </div>
                                             <div class="row g-3">
                                                 <div class="col-lg-10">
                                                     <div class="form-group mt-2">

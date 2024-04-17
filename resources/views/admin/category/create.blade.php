@@ -24,7 +24,17 @@
                                                     </div>
                                                 </div>
                                             </div>
-
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="title" class="form-label">Category Arabic Name</label>
+                                                            <input type="text" class="form-control" name="category_name_arabic" id="name" value="" placeholder="Enter category Arabic name">
+                                                            @error('category_name_arabic')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <div class="row g-3 align-center">
                                                 <div class="col-lg-10">
                                                     <div class="form-group">

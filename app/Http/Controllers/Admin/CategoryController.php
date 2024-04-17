@@ -51,6 +51,7 @@ class CategoryController extends Controller
             $category = new Category();
 
             $category->category_name = $request->name;
+            $category->category_name_arabic = $request->category_name_arabic;
 
             if ($request->has('top_category'))
             {
@@ -128,6 +129,7 @@ class CategoryController extends Controller
 
             $category = Category::find($d_id);
             $category->category_name = $request->category_name;
+            $category->category_name_arabic = $request->category_name_arabic;
 
             if ($request->has('top_category'))
             {

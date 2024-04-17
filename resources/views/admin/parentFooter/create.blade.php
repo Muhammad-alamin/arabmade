@@ -24,6 +24,17 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="title" class="form-label">Prent Footer Name arabic</label>
+                                                            <input type="text" class="form-control" name="name_arabic" id="name_arabic" value="" placeholder="Enter category name arabic">
+                                                            @error('name_arabic')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <div class="row g-3">
                                                 <div class="col-lg-10">
                                                     <div class="form-group mt-2">

@@ -26,6 +26,17 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="name" class="form-label">Arabic Name</label>
+                                                            <input type="text" class="form-control" name="name_arabic" id="title" value="{{old('parent_footer_name_arabic', isset($parent_footer)?$parent_footer->parent_footer_name_arabic:null)}}" placeholder="Enter Parent Footer name arabic">
+                                                            @error('parent_footer_name')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <div class="row g-3">
                                                 <div class="col-lg-10">
                                                     <div class="form-group mt-2">

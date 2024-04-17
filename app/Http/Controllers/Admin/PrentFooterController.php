@@ -44,6 +44,7 @@ class PrentFooterController extends Controller
             $parentFooter = new ParentFooter();
 
             $parentFooter->parent_footer_name = $request->name;
+            $parentFooter->parent_footer_name_arabic = $request->name_arabic;
 
             $parentFooter->save();
             session()->flash('success', 'Footer Added Successfully');
@@ -91,6 +92,7 @@ class PrentFooterController extends Controller
 
             $parentFooter = ParentFooter::find($d_id);
             $parentFooter->parent_footer_name = $request->name;
+            $parentFooter->parent_footer_name_arabic = $request->name_arabic;
 
             $parentFooter->save();
             session()->flash('success', 'Footer Updated Successfully');

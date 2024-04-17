@@ -34,6 +34,8 @@ class ParentSubcategoryController extends Controller
 
          $category->parent_category_id = $request->category_id;
          $category->sub_cat_name = $request->sub_cate_name;
+         $category->sub_cat_name_arabic = $request->sub_cat_name_arabic;
+
          $category->save();
          session()->flash('success', 'Sub Category Created Successfully');
          return redirect()->route('admin.parent-sub-category.list');
@@ -55,6 +57,7 @@ class ParentSubcategoryController extends Controller
         $category = ParentSubCategory::find($d_id);
         $category->parent_category_id = $request->category_id;
          $category->sub_cat_name = $request->sub_cat_name;
+         $category->sub_cat_name_arabic = $request->sub_cat_name_arabic;
 
         $category->save();
         session()->flash('success', 'Sub Category Updated Successfully');

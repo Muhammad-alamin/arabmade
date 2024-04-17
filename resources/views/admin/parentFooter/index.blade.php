@@ -38,6 +38,7 @@
                                         <thead>
                                         <tr class="nk-tb-item nk-tb-head">
                                             <th class="nk-tb-col"><span class="sub-text">Name</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">Arabic Name</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                             </th>
                                         </tr>
@@ -49,6 +50,13 @@
                                                     <div class="user-card">
                                                         <div class="user-info">
                                                             <span class="tb-lead">{{$parent_footer->parent_footer_name}}<span class="dot dot-success d-md-none ml-1"></span></span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="nk-tb-col">
+                                                    <div class="user-card">
+                                                        <div class="user-info">
+                                                            <span class="tb-lead">{{$parent_footer->parent_footer_name_arabic}}<span class="dot dot-success d-md-none ml-1"></span></span>
                                                         </div>
                                                     </div>
                                                 </td>

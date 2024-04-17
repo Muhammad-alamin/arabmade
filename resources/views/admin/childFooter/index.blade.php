@@ -39,6 +39,7 @@
                                         <tr class="nk-tb-item nk-tb-head">
                                             <th class="nk-tb-col"><span class="sub-text">Parent Footer Name</span></th>
                                             <th class="nk-tb-col tb-col-mb"><span class="sub-text">Child Footer name</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Child Footer name arabic</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                             </th>
                                         </tr>
@@ -55,6 +56,9 @@
                                                 </td>
                                                 <td class="nk-tb-col tb-col-mb" data-order="35040.34">
                                                     <span>{{$child_footer->child_footer_name}}</span>
+                                                </td>
+                                                <td class="nk-tb-col tb-col-mb" data-order="35040.34">
+                                                    <span>{{$child_footer->child_footer_name_arabic}}</span>
                                                 </td>
                                                 <td class="nk-tb-col nk-tb-col-tools">
                                                     <ul class="nk-tb-actions gx-1">

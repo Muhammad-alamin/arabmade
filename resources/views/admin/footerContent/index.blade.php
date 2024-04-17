@@ -39,8 +39,10 @@
                                         <tr class="nk-tb-item nk-tb-head">
                                             <th class="nk-tb-col"><span class="sub-text">Child Footer Name</span></th>
                                             <th class="nk-tb-col tb-col-mb"><span class="sub-text">Title</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Title arabic</span></th>
                                             <th class="nk-tb-col tb-col-mb"><span class="sub-text">Image</span></th>
                                             <th class="nk-tb-col tb-col-mb"><span class="sub-text">Content</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Content arabic</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                             </th>
                                         </tr>
@@ -59,10 +61,16 @@
                                                     <span>{{$footer_content->title}}</span>
                                                 </td>
                                                 <td class="nk-tb-col tb-col-mb" data-order="35040.34">
+                                                    <span>{{$footer_content->title_arabic}}</span>
+                                                </td>
+                                                <td class="nk-tb-col tb-col-mb" data-order="35040.34">
                                                     <img src="{{asset($footer_content->image)}}" class="img-fluid" alt="" style="height: 40px; width: 40px;">
                                                 </td>
                                                 <td class="nk-tb-col tb-col-mb" data-order="35040.34">
                                                     <span>{{ Str::limit($footer_content->content, 50) }}</span>
+                                                </td>
+                                                <td class="nk-tb-col tb-col-mb" data-order="35040.34">
+                                                    <span>{{ Str::limit($footer_content->content_arabic, 50) }}</span>
                                                 </td>
                                                 <td class="nk-tb-col nk-tb-col-tools">
                                                     <ul class="nk-tb-actions gx-1">
