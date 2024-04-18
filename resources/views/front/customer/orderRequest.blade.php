@@ -123,7 +123,11 @@
                                                                     </a>
                                                                 </td>
                                                                 <td>
+                                                                    @if (app()->getLocale() == 'arab')
+                                                                    <span class="mt-0">{{ $orderRequest->products->product_name_arabic }}</span>
+                                                                    @else
                                                                     <span class="mt-0">{{ $orderRequest->products->product_name }}</span>
+                                                                    @endif
                                                                 </td>
                                                                 <td>
                                                                     <span class="fs-6">$ {{ $orderRequest->total_product_price + $orderRequest->shipping_negotiate_amount}}</span>

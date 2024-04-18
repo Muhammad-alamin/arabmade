@@ -1,6 +1,24 @@
-
-
 <!-- header start -->
+<style>
+.lngg {
+    position: relative; /* Change from absolute to relative positioning */
+    bottom: auto; /* Remove bottom positioning */
+    left: auto; /* Remove left positioning */
+    display: inline-block; /* Ensure it stays inline */
+    margin-left: 10px; /* Adjust margin as needed */
+}
+
+
+</style>
+
+<script>
+    $(function(){
+    $('.selectpicker').selectpicker();
+});
+  </script>
+
+
+
 <header class="header-2 green-gradient" style="background-color: #222">
     <div class="mobile-fix-option"></div>
     <div class="top-header top-header-dark">
@@ -9,32 +27,37 @@
                 <div class="col-lg-6">
                     <div class="header-contact">
                         <ul>
-                            <li>Welcome to Our store Arab made</li>
-                            <li><i class="fa fa-phone" aria-hidden="true"></i>Call Us: 123 - 456 - 7890</li>
+                            <li>@lang('public.welcome')</li>
+                            <li><i class="fa fa-phone" aria-hidden="true"></i>@lang('public.call_us'): 123 - 456 - 7890</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-lg-6 text-end">
                     <ul class="header-dropdown">
-                        <li class="mobile-wishlist"><a href="{{route('wishlist')}}"><i class="fa fa-heart" aria-hidden="true"></i>
-                                wishlist</a></li>
-                                @if (Route::has('login'))
-                                @auth()
-                                    <li class="onhover-dropdown mobile-account"> <i class="fa fa-user" aria-hidden="true"></i>
-                                        {{ Str::limit(auth()->user()->name,8) }}
-                                    </li>
+                        <li class="mobile-wishlist"><a href="{{ route('wishlist') }}"><i class="fa fa-heart" aria-hidden="true"></i>@lang('public.wishlist')</a></li>
+                        <div class="lngg">
+                            <select onChange="top.location.href=this.options[this.selectedIndex].value;" class="selectpicker" data-width="fit">
+                                @if(app()->getLocale() == 'en')
+                                    <option value="{{ route('set.language', ['lang' => 'en']) }}" selected data-content='<span class="flag-icon flag-icon-de"></span> English'>English</option>
+                                    <option value="{{ route('set.language', ['lang' => 'arab']) }}" data-content='<span class="flag-icon flag-icon-gb"></span> Arabic'>Arabic</option>
                                 @else
-                                    <li class="onhover-dropdown mobile-account"> <i class="fa fa-user" aria-hidden="true"></i>
-                                        <a href="{{ route('login') }}">Sign In</a>
-                                    </li>
-                                @endauth
-                            @endif
+                                    <option value="{{ route('set.language', ['lang' => 'en']) }}" data-content='<span class="flag-icon flag-icon-de"></span> English'>English</option>
+                                    <option value="{{ route('set.language', ['lang' => 'arab']) }}" selected data-content='<span class="flag-icon flag-icon-gb"></span> Arabic'>Arabic</option>
+                                @endif
+                            </select>
+                        </div>
+                        @if (Route::has('login'))
+                        @auth()
+                        <li class="onhover-dropdown mobile-account"> <i class="fa fa-user" aria-hidden="true"></i> {{ Str::limit(auth()->user()->name,8) }}</li>
+                        @else
+                        <li class="onhover-dropdown mobile-account"> <i class="fa fa-user" aria-hidden="true"></i> <a href="{{ route('login') }}">@lang('public.sign_in')</a></li>
+                        @endauth
+                        @endif
                     </ul>
                 </div>
             </div>
         </div>
     </div>
-
     <div class="container">
         <div class="row">
             <div class="col-sm-12">
@@ -49,7 +72,7 @@
                                 <nav>
                                     <a href="javascript:void(0)" onclick="closeNav()">
                                         <div class="sidebar-back text-start">
-                                            <i class="fa fa-angle-left pe-2" aria-hidden="true"></i> Back
+                                            <i class="fa fa-angle-left pe-2" aria-hidden="true"></i> @lang('public.back')
                                         </div>
                                     </a>
                                     <!-- Vertical Menu -->
@@ -60,14 +83,22 @@
                                     <ul @if(count($categories) > 0)id="sub-menu"@endif class="sm pixelstrap sm-vertical">
                                         @foreach($categories as $category)
                                             <li>
+                                                @if (app()->getLocale() == 'arab')
+                                                <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}">{{ $category->category_name_arabic }}</a>
+                                                @else
                                                 <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}">{{ $category->category_name }}</a>
+                                                @endif
                                                 @php
                                                     $sub_cat = DB::table('parent_sub_categories')->where('parent_category_id', $category->id)->get();
                                                 @endphp
                                                 @if(count($sub_cat) > 0)
                                                     <ul>
                                                         @foreach($sub_cat as $each_cat)
-                                                            <li><a href="{{ route('sub-category.product', ['categoryName' => str_replace(' ', '-', $category->category_name), 'subCategoryName' => str_replace(' ', '-', $each_cat->sub_cat_name)]) }}">{{ $each_cat->sub_cat_name }}</a></li>
+                                                        @if (app()->getLocale() == 'arab')
+                                                        <li><a href="{{ route('sub-category.product', ['categoryName' => str_replace(' ', '-', $category->category_name), 'subCategoryName' => str_replace(' ', '-', $each_cat->sub_cat_name)]) }}">{{ $each_cat->sub_cat_name_arabic }}</a></li>
+                                                        @else
+                                                        <li><a href="{{ route('sub-category.product', ['categoryName' => str_replace(' ', '-', $category->category_name), 'subCategoryName' => str_replace(' ', '-', $each_cat->sub_cat_name)]) }}">{{ $each_cat->sub_cat_name }}</a></li>
+                                                        @endif
                                                         @endforeach
                                                     </ul>
                                                 @endif
@@ -80,7 +111,8 @@
                     </div>
                     <div class="brand-logo layout2-logo">
                         <a href="#"><img src="{{ asset('front/assets/images/icon/logo/f8.png') }}" class="img-fluid blur-up lazyload"
-                                alt=""></a>
+                                alt="">
+                        </a>
                     </div>
                     <div class="menu-right pull-right">
                         <div class="icon-nav">
@@ -105,7 +137,7 @@
                                                                 <div class="form-group">
                                                                     <input type="text" class="form-control"
                                                                         id="exampleInputPassword1"
-                                                                        placeholder="Search a Product">
+                                                                        placeholder="@lang('public.search_product')">
                                                                 </div>
                                                                 <button type="submit" class="btn btn-primary"><i
                                                                         class="fa fa-search"></i></button>
@@ -118,7 +150,7 @@
                                     </div>
                                 </li>
                                 @endif
-                                <li class="onhover-div mobile-setting">
+                                {{-- <li class="onhover-div mobile-setting">
                                     <div ><img src="{{ asset('front/assets/images/icon/setting.png') }}"
                                             class="img-fluid blur-up lazyload" alt="" style="background-color: white">
                                         <i class="ti-settings" style="background-color: white"></i>
@@ -130,7 +162,7 @@
                                             <li><a href="#">french</a> </li>
                                         </ul>
                                     </div>
-                                </li>
+                                </li> --}}
                             </ul>
                         </div>
                     </div>
@@ -147,23 +179,23 @@
                         <div class="toggle-nav"><i class="fa fa-bars sidebar-bar"></i></div>
                         <ul id="main-menu" class="sm pixelstrap sm-horizontal">
                             <li>
-                                <div class="mobile-back text-end">Back<i class="fa fa-angle-right ps-2"
+                                <div class="mobile-back text-end">@lang('public.back')<i class="fa fa-angle-right ps-2"
                                         aria-hidden="true"></i></div>
                             </li>
-                            <li><a href="{{ route('home') }}" style="color: white">Home</a></li>
+                            <li><a href="{{ route('home') }}" style="color: white">@lang('public.home')</a></li>
                                 <li class="mega" id="hover-cls">
-                                    <a href="{{ route('front.shop') }}" style="color: white">Shop</a>
+                                    <a href="{{ route('front.shop') }}" style="color: white">@lang('public.shop')</a>
                                 </li>
                                 <li>
-                                    <a href="{{route('seller.create')}}" style="color: white">Become an Seller</a>
+                                    <a href="{{route('seller.create')}}" style="color: white">@lang('public.become_seller')</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('all.vendors') }}" style="color: white">All Supliers</a>
+                                    <a href="{{ route('all.vendors') }}" style="color: white">@lang('public.all_suppliers')</a>
                                 </li>
-                                <li><a href="{{ route('front.rfq.create') }}" style="color: white">RFQ</a>
+                                <li><a href="{{ route('front.rfq.create') }}" style="color: white">@lang('public.rfq')</a>
                                 </li>
                                 <li class="mega" id="hover-cls">
-                                    <a href="javascript:void(0)" style="color: white">Trade Assurance</a>
+                                    <a href="javascript:void(0)" style="color: white">@lang('public.trade_assurance')</a>
                                     <ul class="mega-menu full-mega-menu">
                                         <li>
                                             <div class="container">
@@ -177,7 +209,11 @@
                                                                             <div class="img">
                                                                                 <img src="https://s.alicdn.com/@img/imgextra/i2/O1CN01d18R1Z1H1GuiHHzpS_!!6000000000697-55-tps-212-32.svg" alt="" loading="lazy">
                                                                             </div>
-                                                                            <h3>Enjoy protection from payment to delivery.</h3>
+                                                                            @if (app()->getLocale() == 'arab')
+                                                                            <h3>@lang('public.trade_assurance_info')</h3>
+                                                                            @else
+                                                                            <h3>@lang('public.trade_assurance_info')</h3>
+                                                                            @endif
                                                                             {{-- <a target="_blank" href="https://tradeassurance.alibaba.com/?tracelog=PC_header_landingpage" class="tnh-button undefined">Learn more</a> --}}
                                                                         </div>
                                                                     </div>
@@ -200,7 +236,11 @@
                                                                                         <a href="{{ route('front.trade_assurance.content', encrypt($tradeAssurance->id)) }}" target="_blank" class="ta-card" data-tnhkey="{{ $tradeAssurance->tradeAssuranceCategory_title }}">
                                                                                             <img src="{{ $tradeAssurance->tradeAssuranceCategory_image }}" class="img" alt="" loading="lazy" style="width: 55px; height: 55px;">
                                                                                             <div class="text" style="font-size: 14px;">
+                                                                                                @if (app()->getLocale() == 'arab')
+                                                                                                <h3 style="font-size: 14px;">{{ $tradeAssurance->tradeAssuranceCategory_arabic_title }}</h3>
+                                                                                                @else
                                                                                                 <h3 style="font-size: 14px;">{{ $tradeAssurance->tradeAssuranceCategory_title }}</h3>
+                                                                                                @endif
                                                                                                 <svg class="tnh-icon" aria-hidden="true" style="width: 12px; height: 12px;">
                                                                                                     <use xlink:href="#icon-right-arrow"></use>
                                                                                                 </svg>
@@ -228,3 +268,6 @@
     </div>
 </header>
 <!-- header end -->
+
+
+

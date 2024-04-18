@@ -84,9 +84,17 @@
                                                             </div>
                                                             <div class="product-detail text-center p-3">
                                                                 <a href="{{ route('front.product.details',encrypt($bid->product->id)) }}">
+                                                                    @if (app()->getLocale() == 'arab')
+                                                                    <h6>{{ $bid->product->product_name_arabic }}</h6>
+                                                                    @else
                                                                     <h6>{{ $bid->product->product_name }}</h6>
+                                                                    @endif
                                                                 </a>
+                                                                @if (app()->getLocale() == 'arab')
+                                                                <div class="rating">{{ $bid->vendor->company_name_arabic }}</div>
+                                                                @else
                                                                 <div class="rating">{{ $bid->vendor->name }}</div>
+                                                                @endif
                                                                 <div class="price-info">
                                                                     @if ($bid->vendor->verified_vendor == 1)
                                                                     <img src="{{ asset('images/verified.png') }}" style="width: 80px;">

@@ -19,8 +19,11 @@
                                 <div class="footer-contant">
                                     <ul class="contact-list">
                                         @if (isset($header_contents->address))
-                                        <li><i class="fa fa-map-marker"></i>{{ $header_contents->address }}
-                                        </li>
+                                            @if (app()->getLocale() == 'arab')
+                                            <li><i class="fa fa-map-marker"></i>{{ $header_contents->address_arabic }}</li>
+                                            @else
+                                            <li><i class="fa fa-map-marker"></i>{{ $header_contents->address }}</li>
+                                            @endif
                                         @endif
                                         @if (isset($header_contents->phone))
                                         <li><i class="fa fa-phone"></i>Call Us: {{ $header_contents->phone }}</li>
@@ -51,7 +54,11 @@
                         <div class="col offset-xl-1">
                             <div class="sub-title">
                                 <div class="footer-title">
+                                    @if (app()->getLocale() == 'arab')
+                                    <h4>{{ $parentCategory->parent_footer_name_arabic }}</h4>
+                                    @else
                                     <h4>{{ $parentCategory->parent_footer_name }}</h4>
+                                    @endif
                                 </div>
                                 <?php
                                     $childCategories = DB::table('child_footers')->where('parent_footer_id',$parentCategory->id)->get();
@@ -60,7 +67,11 @@
                                     <ul>
                                         @if (!empty($childCategories))
                                             @foreach ($childCategories as $childCategory)
-                                            <li><a href="{{ route('information', encrypt($childCategory->id)) }}">{{ $childCategory->child_footer_name }}</a></li>
+                                                @if (app()->getLocale() == 'arab')
+                                                <li><a href="{{ route('information', encrypt($childCategory->id)) }}">{{ $childCategory->child_footer_name_arabic }}</a></li>
+                                                @else
+                                                <li><a href="{{ route('information', encrypt($childCategory->id)) }}">{{ $childCategory->child_footer_name }}</a></li>
+                                                @endif
                                             @endforeach
                                         @endif
                                     </ul>

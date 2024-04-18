@@ -25,8 +25,13 @@
                                             {{-- @method('put') --}}
                                             <div class="form-group">
                                                 <label for="name" class="form-label">Company Name</label>
-                                                <input type="text" name="name" class="form-control form-control-lg" id="name" value="{{old('name', isset($user)?$user->name:null)}}" placeholder="Enter User Name">
+                                                <input type="text" name="name" class="form-control form-control-lg" id="name" value="{{old('name', isset($user)?$user->name:null)}}" placeholder="Enter Company Name">
                                                 @error('name')<i class="text-danger">{{$message}}</i>@enderror
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="name" class="form-label">Company Name Arabic</label>
+                                                <input type="text" name="company_name_arabic" class="form-control form-control-lg" id="company_name_arabic" value="{{old('company_name_arabic', isset($user)?$user->company_name_arabic:null)}}" placeholder="Enter Company Name Arabic">
+                                                @error('company_name_arabic')<i class="text-danger">{{$message}}</i>@enderror
                                             </div>
                                             <div class="form-group">
                                                 <label for="email" class="form-label">Email</label>
@@ -48,6 +53,11 @@
                                                 <label for="name" class="form-label">Address</label>
                                                 <input type="text" name="address" class="form-control form-control-lg" id="address" value="{{old('address', isset($user)?$user->address:null)}}" placeholder="Enter Your Address">
                                                 @error('address')<i class="text-danger">{{$message}}</i>@enderror
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="name" class="form-label">Address Arabic</label>
+                                                <input type="text" name="address_arabic" class="form-control form-control-lg" id="address" value="{{old('address_arabic', isset($user)?$user->address_arabic:null)}}" placeholder="Enter Your Address Arabic">
+                                                @error('address_arabic')<i class="text-danger">{{$message}}</i>@enderror
                                             </div>
                                             <div class="form-group">
                                                 <label class="form-label" for="default-06">Select Country</label>
@@ -87,6 +97,11 @@
                                                 <label for="name" class="form-label">About Your Company</label>
                                                 <textarea type="text" name="description" class="form-control form-control-lg" id="description" value="" placeholder="Tell Something About Your Company">{{old('description', isset($user)?$user->description:null)}}</textarea>
                                                 @error('member_since')<i class="text-danger">{{$message}}</i>@enderror
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="name" class="form-label">About Your Company Arabic</label>
+                                                <textarea type="text" name="description_arabic" class="form-control form-control-lg" id="description_arabic" value="" placeholder="Tell Something About Your Company Arabic">{{old('description_arabic', isset($user)?$user->description_arabic:null)}}</textarea>
+                                                @error('description_arabic')<i class="text-danger">{{$message}}</i>@enderror
                                             </div>
                                             <div class="form-group">
                                                 <label class="form-label" for="default-06">Upload Logo</label>

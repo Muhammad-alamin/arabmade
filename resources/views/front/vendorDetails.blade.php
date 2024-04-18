@@ -27,7 +27,11 @@
                             @else
                             <img src="{{ asset('front/assets/imgs/No_Image_profile.jpg') }}" class="img-fluid" alt="Ecom">
                             @endif
-                            <h3>{{ $vendor->name }}</h3>
+                                @if (app()->getLocale() == 'arab')
+                                <h3>{{ $vendor->company_name_arabic }}</h3>
+                                @else
+                                <h3>{{ $vendor->name }}</h3>
+                                @endif
                             @if(App\Models\VendoRating::where('rating_approval','=', 'Approved')
                             ->where('vendor_id',$vendor->id)->sum('rating'))
                             <?php
@@ -70,7 +74,11 @@
                     </div>
                     <div class="profile-detail">
                         <div>
+                            @if (app()->getLocale() == 'arab')
+                            <p>{{ $vendor->description_arabic }}</p>
+                            @else
                             <p>{{ $vendor->description }}</p>
+                            @endif
                         </div>
                     </div>
                     <div class="vendor-contact">

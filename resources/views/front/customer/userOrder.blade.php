@@ -117,7 +117,11 @@
                                                                 </td>
                                                                 <td>
                                                                     @if (isset($order->products->product_name))
-                                                                    <span class="mt-0">{{ $order->products->product_name }}</span>
+                                                                        @if (app()->getLocale() == 'arab')
+                                                                        <span class="mt-0">{{ $order->products->product_name_arabic }}</span>
+                                                                        @else
+                                                                        <span class="mt-0">{{ $order->products->product_name }}</span>
+                                                                        @endif
                                                                     @else
                                                                     <span class="mt-0">Custom Order</span>
                                                                     @endif

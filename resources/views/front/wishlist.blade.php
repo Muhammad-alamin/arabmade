@@ -100,7 +100,11 @@
                                                         @endif
                                                     </td>
                                                     <td>
+                                                        @if (app()->getLocale() == 'arab')
+                                                        <span>{{$eachWishlist->product->product_name_arabic}}</span>
+                                                        @else
                                                         <span>{{$eachWishlist->product->product_name}}</span>
+                                                        @endif
                                                     </td>
                                                     <td>
                                                         @if($eachWishlist->product->product_discount_price == null)

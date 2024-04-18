@@ -31,6 +31,7 @@ use App\Http\Controllers\LoginWithGoogleController;
 use App\Http\Controllers\LoginWithFacebookController;
 use App\Http\Controllers\LinkedinLoginController;
 use App\Http\Controllers\GithubController;
+use App\Http\Controllers\LocalizationController;
 use App\Http\Controllers\RegisterSellerController;
 use App\Http\Controllers\Seller\OrderController as SellerOrderController;
 use App\Http\Controllers\Seller\RfqController;
@@ -487,7 +488,8 @@ Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
 
 
 
-//Front
+//Front route
+
 Route::get('front/product/details/{id}',[ProductController::class,'details'])->name('front.product.details');
 Route::post('/update-quantity', [ProductController::class, 'updateQuantity'])->name('update.quantity');
 Route::post('/request-order', [OrderController::class, 'requestOrder'])->name('request.order')->middleware('web');
@@ -554,5 +556,8 @@ Route::middleware(['auth','prevent-back-history'])->group(function (){
 
 
     });
+
+//Localaization
+Route::get('locale/{lang}',[LocalizationController::class,'setLang'])->name('set.language');
 
 require __DIR__.'/auth.php';

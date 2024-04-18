@@ -36,15 +36,18 @@ class AccountSettingController extends Controller
             $user = User::findOrFail($decrypt_id);
 
             $user->name = $request->name;
+            $user->company_name_arabic = $request->company_name_arabic;
             $user->email = $request->email;
             $user->mobile = $request->mobile;
             $user->alternate_mobile_no = $request->alternate_mobile;
             $user->address = $request->address;
+            $user->address_arabic = $request->address_arabic;
             $user->country = $request->country;
             $user->city = $request->city;
             $user->state = $request->state;
             $user->zip = $request->zip;
             $user->description = $request->description;
+            $user->description_arabic = $request->description_arabic;
             $user->member_since = $request->member_since;
 
             if ($request->has('password') && $request->password != null ){

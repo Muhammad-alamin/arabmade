@@ -217,7 +217,6 @@
                                                                 <i class="fa-regular fa-heart"></i>
                                                             </a>
                                                         </div>
-
                                                         @endif
                                                     </div>
                                                     <div class="product-detail">
@@ -259,7 +258,11 @@
                                                             </div>
                                                             @endif
                                                             <a href="product-page(no-sidebar).html">
+                                                                @if (app()->getLocale() == 'arab')
+                                                                <h6>{{$product->product_name_arabic}}</h6>
+                                                                @else
                                                                 <h6>{{$product->product_name}}</h6>
+                                                                @endif
                                                             </a>
                                                             <p>{!! \Illuminate\Support\Str::limit(strip_tags($product->product_description), 1500) !!}</p>
                                                             <h4>$ {{number_format($product->product_regular_price,2)}}</h4>

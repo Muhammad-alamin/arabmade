@@ -3,7 +3,7 @@
 
 @include('front.layouts._head')
 
-<body class="theme-color-27">
+<body class="theme-color-27  @if(app()->getLocale() == 'arab') rtl @endif">
 
     {{-- <!-- loader start -->
     <div class="loader_skeleton">

@@ -30,10 +30,18 @@
         <div class="row">
             <div class="col-sm-12 blog-detail">
                 @if (isset($content))
-                <h3>{{ $content->title }}</h3>
+                    @if (app()->getLocale() == 'arab')
+                    <h3>{{ $content->content_arabic_title }}</h3>
+                    @else
+                    <h3>{{ $content->title }}</h3>
+                    @endif
                 @endif
                 @if (isset($content->content))
-                <p>{!! $content->content !!}</p>
+                    @if (app()->getLocale() == 'arab')
+                    <p>{!! $content->arabic_content !!}</p>
+                    @else
+                    <p>{!! $content->content !!}</p>
+                    @endif
                 @endif
             </div>
         </div>

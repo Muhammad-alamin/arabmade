@@ -65,7 +65,7 @@
                                                 <div class="search-container">
                                                     <form class="form_search ajax-search the-basics" role="form">
                                                         <span class="twitter-typeahead" style="position: relative; display: inline-block;">
-                                                            <input type="search" name="search" id="search" onfocus="this.value=''" placeholder="Search any products..." class="nav-search nav-search-field typeahead tt-input" aria-expanded="true" autocomplete="off" spellcheck="false" dir="auto" style="position: relative; vertical-align: top; background-color: transparent;">
+                                                            <input type="search" name="search" id="search" onfocus="this.value=''" placeholder="@lang('public.search_product')" class="nav-search nav-search-field typeahead tt-input" aria-expanded="true" autocomplete="off" spellcheck="false" dir="auto" style="position: relative; vertical-align: top; background-color: transparent;">
                                                             <pre aria-hidden="true" style="position: absolute; visibility: hidden; white-space: pre; font-family: Lato, sans-serif; font-size: 18px; font-style: normal; font-variant: normal; font-weight: 400; word-spacing: 0px; letter-spacing: 0px; text-indent: 0px; text-rendering: auto; text-transform: none;">a</pre>
                                                             <div class="tt-menu" style="position: absolute; top: 100%; left: 0px; z-index: 100; display: none; height: 200px;">
                                                                 <div class="tt-dataset tt-dataset-states" id="search_list">
@@ -92,17 +92,16 @@
 </section>
 
 
- <!-- Paragraph-->
- <div class="title1 section-t-space">
-    {{-- <h4>special offer</h4> --}}
-    <h2 class="title-inner1">Best Selling Products</h2>
+<!-- Paragraph-->
+<div class="title1 section-t-space">
+    {{-- <h4>@lang('public.special_offer')</h4> --}}
+    <h2 class="title-inner1">@lang('public.best_selling_products')</h2>
 </div>
 <div class="container">
     <div class="row">
         <div class="col-lg-6 offset-lg-3">
             <div class="product-para">
-                <p class="text-center">Looking for the latest trends in clothing, shoes and accessories? Welcome to
-                    our 'Latest Drops' edit, bringing you all the latest styles from all your fave brands.</p>
+                <p class="text-center">@lang('public.latest_trends_description')</p>
             </div>
         </div>
     </div>
@@ -127,11 +126,23 @@
                                 <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
                                         class="img-fluid blur-up lazyload bg-img" alt=""></a>
                             </div>
+                            @if(\Illuminate\Support\Facades\Auth::check())
+                            @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
                             <div class="cart-info cart-wrap">
-                                <a href="javascript:void(0)" title="Add to Wishlist">
-                                    <i class="ti-heart" aria-hidden="true"></i>
+                                <a
+                                    href="javascript:void(0)" title="@lang('public.add_to_wishlist')" data-pro_id="{{$product->id}}" class="updateWishlist">
+                                    <i class=" @if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif ">
+                                    </i>
                                 </a>
                             </div>
+                            @else
+                            <div class="cart-info cart-wrap">
+                                <a
+                                    href="javascript:void(0)" class="userLogin" title="@lang('public.add_to_wishlist')">
+                                    <i class="fa-regular fa-heart"></i>
+                                </a>
+                            </div>
+                            @endif
                         </div>
                         <div class="product-detail">
                             @if(App\Models\Rating::where('rating_approval','=', 'Approved')
@@ -167,11 +178,15 @@
                             @else
                             <br>
                             <div>
-                                <span href="javascript:void(0)" class="rating-reviews">No Review</span>
+                                <span href="javascript:void(0)" class="rating-reviews">@lang('public.no_review')</span>
                             </div>
                             @endif
                             <a href="{{ route('front.product.details',encrypt($product->id)) }}">
+                                @if (app()->getLocale() == 'arab')
+                                <h6>{{$product->product_name_arabic}}</h6>
+                                @else
                                 <h6>{{$product->product_name}}</h6>
+                                @endif
                             </a>
                             <h4>$ {{number_format($product->product_regular_price,2)}}</h4>
                         </div>
@@ -187,14 +202,13 @@
 
  <!-- Paragraph-->
  <div class="title1 section-t-space">
-    <h2 class="title-inner1">Featured Products</h2>
+    <h2 class="title-inner1">@lang('public.featured_products')</h2>
 </div>
 <div class="container">
     <div class="row">
         <div class="col-lg-6 offset-lg-3">
             <div class="product-para">
-                <p class="text-center">Looking for the latest trends in clothing, shoes and accessories? Welcome to
-                    our 'Latest Drops' edit, bringing you all the latest styles from all your fave brands.</p>
+                <p class="text-center">@lang('public.latest_trends_description')</p>
             </div>
         </div>
     </div>
@@ -219,11 +233,23 @@
                                 <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
                                         class="img-fluid blur-up lazyload bg-img" alt=""></a>
                             </div>
+                            @if(\Illuminate\Support\Facades\Auth::check())
+                            @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
                             <div class="cart-info cart-wrap">
-                                <a href="javascript:void(0)" title="Add to Wishlist">
-                                    <i class="ti-heart" aria-hidden="true"></i>
+                                <a
+                                    href="javascript:void(0)" title="@lang('public.add_to_wishlist')" data-pro_id="{{$product->id}}" class="updateWishlist">
+                                    <i class=" @if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif ">
+                                    </i>
                                 </a>
                             </div>
+                            @else
+                            <div class="cart-info cart-wrap">
+                                <a
+                                    href="javascript:void(0)" class="userLogin" title="@lang('public.add_to_wishlist')">
+                                    <i class="fa-regular fa-heart"></i>
+                                </a>
+                            </div>
+                            @endif
                         </div>
                         <div class="product-detail">
                             @if(App\Models\Rating::where('rating_approval','=', 'Approved')
@@ -259,11 +285,15 @@
                             @else
                             <br>
                             <div>
-                                <span href="javascript:void(0)" class="rating-reviews">No Review</span>
+                                <span href="javascript:void(0)" class="rating-reviews">@lang('public.no_review')</span>
                             </div>
                             @endif
                             <a href="{{ route('front.product.details',encrypt($product->id)) }}">
+                                @if (app()->getLocale() == 'arab')
+                                <h6>{{$product->product_name_arabic}}</h6>
+                                @else
                                 <h6>{{$product->product_name}}</h6>
+                                @endif
                             </a>
                             <h4>$ {{number_format($product->product_regular_price,2)}}</h4>
                         </div>
@@ -278,15 +308,14 @@
 
  <!-- Paragraph-->
  <div class="title1 section-t-space">
-    {{-- <h4>special offer</h4> --}}
-    <h2 class="title-inner1">Popular Products</h2>
+    {{-- <h4>@lang('public.special_offer')</h4> --}}
+    <h2 class="title-inner1">@lang('public.popular_products')</h2>
 </div>
 <div class="container">
     <div class="row">
         <div class="col-lg-6 offset-lg-3">
             <div class="product-para">
-                <p class="text-center">Looking for the latest trends in clothing, shoes and accessories? Welcome to
-                    our 'Popular Products' edit, bringing you all the latest styles from all your fave brands.</p>
+                <p class="text-center">@lang('public.latest_trends_description')</p>
             </div>
         </div>
     </div>
@@ -311,11 +340,23 @@
                                 <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
                                         class="img-fluid blur-up lazyload bg-img" alt=""></a>
                             </div>
+                            @if(\Illuminate\Support\Facades\Auth::check())
+                            @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
                             <div class="cart-info cart-wrap">
-                                <a href="javascript:void(0)" title="Add to Wishlist">
-                                    <i class="ti-heart" aria-hidden="true"></i>
+                                <a
+                                    href="javascript:void(0)" title="@lang('public.add_to_wishlist')" data-pro_id="{{$product->id}}" class="updateWishlist">
+                                    <i class=" @if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif ">
+                                    </i>
                                 </a>
                             </div>
+                            @else
+                            <div class="cart-info cart-wrap">
+                                <a
+                                    href="javascript:void(0)" class="userLogin" title="@lang('public.add_to_wishlist')">
+                                    <i class="fa-regular fa-heart"></i>
+                                </a>
+                            </div>
+                            @endif
                         </div>
                         <div class="product-detail">
                             @if(App\Models\Rating::where('rating_approval','=', 'Approved')
@@ -351,11 +392,15 @@
                             @else
                             <br>
                             <div>
-                                <span href="javascript:void(0)" class="rating-reviews">No Review</span>
+                                <span href="javascript:void(0)" class="rating-reviews">@lang('public.no_review')</span>
                             </div>
                             @endif
                             <a href="{{ route('front.product.details',encrypt($product->id)) }}">
+                                @if (app()->getLocale() == 'arab')
+                                <h6>{{$product->product_name_arabic}}</h6>
+                                @else
                                 <h6>{{$product->product_name}}</h6>
+                                @endif
                             </a>
                             <h4>$ {{number_format($product->product_regular_price,2)}}</h4>
                         </div>
@@ -367,6 +412,7 @@
     </div>
 </section>
 <!-- Product slider end -->
+
 
 @endsection
 

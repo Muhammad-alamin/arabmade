@@ -19,7 +19,11 @@
         <div class="row">
           <div class="col-lg-10 mx-auto page-content">
             @if (isset($content))
-            <h2 class="text-center mb-20">{{ $content->title }}</h2>
+                @if (app()->getLocale() == 'arab')
+                <h2 class="text-center mb-20">{{ $content->title_arabic }}</h2>
+                @else
+                <h2 class="text-center mb-20">{{ $content->title }}</h2>
+                @endif
             @endif
             @if (isset($content->image))
             <img class="mb-30" src="{{ asset($content->image) }}" alt="Ecom">
@@ -30,7 +34,11 @@
                 @endforeach
             @endif --}}
             @if (isset($content->content))
-            <p>{!! $content->content !!}</p>
+                @if (app()->getLocale() == 'arab')
+                <p>{!! $content->content_arabic !!}</p>
+                @else
+                <p>{!! $content->content !!}</p>
+                @endif
             @endif
           </div>
         </div>

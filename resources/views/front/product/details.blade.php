@@ -161,7 +161,11 @@
                     </div>
                     <div class="col-lg-5 rtl-text">
                         <div class="product-right">
+                            @if (app()->getLocale() == 'arab')
+                            <h2>{{$product->product_name_arabic}}</h2>
+                            @else
                             <h2>{{$product->product_name}}</h2>
+                            @endif
                             <div class="rating-section">
                                 @if($ratingCount > 0)
                                     <div class="rating">
@@ -680,7 +684,11 @@
                         aria-labelledby="top-home-tab">
                         <div class="product-tab-discription">
                             <div class="part">
+                                @if (app()->getLocale() == 'arab')
+                                <p>{!! $product->product_description_arabic !!}</p>
+                                @else
                                 <p>{!! $product->product_description !!}</p>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -896,7 +904,11 @@
                             </div>
                             @endif
                             <a href="product-page(no-sidebar).html">
+                                @if (app()->getLocale() == 'arab')
+                                <h6>{{$product->product_name_arabic}}</h6>
+                                @else
                                 <h6>{{$product->product_name}}</h6>
+                                @endif
                             </a>
                             <h4>$ {{number_format($product->product_regular_price,2)}}</h4>
                         </div>
