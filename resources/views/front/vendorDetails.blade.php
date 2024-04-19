@@ -5,9 +5,9 @@
 <div class="vendor-cover">
     <div>
         @if (!empty($vendor->cover_image))
-        <img src="{{ asset('images/cover_image/' . $vendor->cover_image) }}" class="bg-img lazyload blur-up" alt="Ecom">
+        <img src="{{ asset('images/cover_image/' . $vendor->cover_image) }}" class="bg-img lazyload blur-up" alt="@lang('public.ecom')">
         @else
-        <img src="{{ asset('front/assets/imgs/no_image_banner.jpg') }}" class="bg-img lazyload blur-up" alt="Ecom">
+        <img src="{{ asset('front/assets/imgs/no_image_banner.jpg') }}" class="bg-img lazyload blur-up" alt="@lang('public.ecom')">
         @endif
     </div>
 </div>
@@ -23,9 +23,9 @@
                     <div class="profile-image">
                         <div>
                             @if (!empty($vendor->logo))
-                            <img src="{{ asset('images/logo/' . $vendor->logo) }}" class="img-fluid" alt="Ecom">
+                            <img src="{{ asset('images/logo/' . $vendor->logo) }}" class="img-fluid" alt="@lang('public.ecom')">
                             @else
-                            <img src="{{ asset('front/assets/imgs/No_Image_profile.jpg') }}" class="img-fluid" alt="Ecom">
+                            <img src="{{ asset('front/assets/imgs/No_Image_profile.jpg') }}" class="img-fluid" alt="@lang('public.ecom')">
                             @endif
                                 @if (app()->getLocale() == 'arab')
                                 <h3>{{ $vendor->company_name_arabic }}</h3>
@@ -65,10 +65,10 @@
                             @else
                             <br>
                             <div>
-                                <span href="#" class="rating-reviews">No Review</span>
+                                <span href="#" class="rating-reviews">@lang('public.no_review')</span>
                             </div>
                             @endif
-                            <h6>{{ $totalProducts }} Products <img src="{{ asset('images/india_flag_icon.png') }}" style="margin-left:10px; width: 20px; height: 20px">
+                            <h6>{{ $totalProducts }} @lang('public.products') <img src="{{ asset('images/india_flag_icon.png') }}" style="margin-left:10px; width: 20px; height: 20px">
                             </h6>
                         </div>
                     </div>
@@ -83,17 +83,17 @@
                     </div>
                     <div class="vendor-contact">
                         <div>
-                            <h6>Badges:</h6>
+                            <h6>@lang('public.badges'):</h6>
                             @if ($vendor->verified_vendor == 1)
                             <img src="{{ asset('images/verified.png') }}" style="width: 80px;">
                             @elseif ($vendor->platinum_vendor == 1)
                             <img src="{{ asset('images/platinum.png') }}" style="width: 80px;">
                             @else
-                            <span class="big-deal mb-5" style="width: 80px; padding: 4px; padding-left: 26px;">Seller</span>
+                            <span class="big-deal mb-5" style="width: 80px; padding: 4px; padding-left: 26px;">@lang('public.seller')</span>
                             @endif
                             <br>
-                            <h6>Member since : {{ $vendor->member_since }}</h6>
-                            <a href="{{ URL('/chatify/'.$vendor->id)}}" class="btn btn-solid btn-sm">contact seller</a>
+                            <h6>@lang('public.member_since'): {{ $vendor->member_since }}</h6>
+                            <a href="{{ URL('/chatify/'.$vendor->id)}}" class="btn btn-solid btn-sm">@lang('public.contact_seller')</a>
                         </div>
                     </div>
                 </div>
@@ -118,7 +118,7 @@
                                     <div class="col-12">
                                         <div class="product-filter-content">
                                             <div class="search-count">
-                                                <h5>Showing Products 1-8 of {{ $products->total() }} Result</h5>
+                                                <h5>@lang('public.showing_products') 1-8 @lang('public.of') {{ $products->total() }} @lang('public.results')</h5>
                                             </div>
                                             <div class="collection-view">
                                                 <ul>
@@ -141,12 +141,12 @@
                                             <div class="product-page-filter">
                                                 <div class="d-inline-block">
                                                     <div class="dropdown dropdown-sort border-1-right">
-                                                        <button class="btn dropdown-toggle font-sm color-gray-900 font-medium" id="dropdownSort" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="margin-top: 10px;">Shorting items</button>
+                                                        <button class="btn dropdown-toggle font-sm color-gray-900 font-medium" id="dropdownSort" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="margin-top: 10px;">@lang('public.sorting_items')</button>
                                                         <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="dropdownSort" style="margin: 0px;">
-                                                            <a class="dropdown-item @if(!isset($_GET['sort']) || $_GET['sort'] == 'popularity') active @endif" href="{{ route('front.shop', ['sort' => 'popularity']) }}">Popular products</a>
-                                                            <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'latest') active @endif" href="{{ route('front.shop', ['sort' => 'latest']) }}">Latest products</a>
-                                                            <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_asc') active @endif" href="{{ route('front.shop', ['sort' => 'price_asc']) }}">Sort by price: low to high</a>
-                                                            <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_desc') active @endif" href="{{ route('front.shop', ['sort' => 'price_desc']) }}">Sort by price: high to low</a>
+                                                            <a class="dropdown-item @if(!isset($_GET['sort']) || $_GET['sort'] == 'popularity') active @endif" href="{{ route('front.shop', ['sort' => 'popularity']) }}">@lang('public.popular_products')</a>
+                                                            <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'latest') active @endif" href="{{ route('front.shop', ['sort' => 'latest']) }}">@lang('public.latest_products')</a>
+                                                            <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_asc') active @endif" href="{{ route('front.shop', ['sort' => 'price_asc']) }}">@lang('public.sort_by_price_low_to_high')</a>
+                                                            <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_desc') active @endif" href="{{ route('front.shop', ['sort' => 'price_desc']) }}">@lang('public.sort_by_price_high_to_low')</a>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -173,7 +173,7 @@
                                                 </div>
                                                 <div class="cart-info cart-wrap">
                                                     <a
-                                                        href="javascript:void(0)" title="Add to Wishlist"><i
+                                                        href="javascript:void(0)" title="@lang('public.add_to_wishlist')"><i
                                                             class="ti-heart" aria-hidden="true"></i>
                                                     </a>
                                                 </div>
@@ -213,7 +213,7 @@
                                                     @else
                                                     <br>
                                                     <div>
-                                                        <span href="#" class="rating-reviews">No Review</span>
+                                                        <span href="#" class="rating-reviews">@lang('public.no_review')</span>
                                                     </div>
                                                     @endif
                                                     <a href="product-page(no-sidebar).html">
@@ -236,7 +236,7 @@
                                                 <ul class="pagination">
                                                     <!-- Previous Page Link -->
                                                     @if ($products->previousPageUrl())
-                                                        <li class="page-item"><a class="page-link" href="{{ $products->previousPageUrl() }}" aria-label="Previous">&laquo;</a></li>
+                                                        <li class="page-item"><a class="page-link" href="{{ $products->previousPageUrl() }}" aria-label="@lang('public.previous')">&laquo;</a></li>
                                                     @else
                                                         <li class="page-item disabled"><a class="page-link" aria-hidden="true">&laquo;</a></li>
                                                     @endif
@@ -248,7 +248,7 @@
 
                                                     <!-- Next Page Link -->
                                                     @if ($products->nextPageUrl())
-                                                        <li class="page-item"><a class="page-link" href="{{ $products->nextPageUrl() }}" aria-label="Next">&raquo;</a></li>
+                                                        <li class="page-item"><a class="page-link" href="{{ $products->nextPageUrl() }}" aria-label="@lang('public.next')">&raquo;</a></li>
                                                     @else
                                                         <li class="page-item disabled"><a class="page-link" aria-hidden="true">&raquo;</a></li>
                                                     @endif
@@ -257,7 +257,7 @@
                                         </div>
                                         <div class="col-xl-6 col-md-6 col-sm-12">
                                             <div class="product-search-count-bottom">
-                                                <h5>Showing Products {{ $products->firstItem() }}-{{ $products->lastItem() }} of {{ $products->total() }} Result</h5>
+                                                <h5>@lang('public.showing_products') {{ $products->firstItem() }}-{{ $products->lastItem() }} @lang('public.of') {{ $products->total() }} @lang('public.results')</h5>
                                             </div>
                                         </div>
                                     </div>

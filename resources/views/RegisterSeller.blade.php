@@ -1,20 +1,19 @@
-
 @extends('front.layouts.master')
-@section('content')<!-- breadcrumb start -->
+@section('content')
+<!-- breadcrumb start -->
 <div class="breadcrumb-section">
     <div class="container">
         <div class="row">
             <div class="col-sm-6">
                 <div class="page-title">
-                    <h2>Create account</h2>
-                    {{-- <p class="font-md color-gray-500">Access to all features. No credit card required.</p> --}}
+                    <h2>@lang('public.create_account')</h2>
                 </div>
             </div>
             <div class="col-sm-6">
                 <nav aria-label="breadcrumb" class="theme-breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Create Account</li>
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">@lang('public.home')</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">@lang('public.create_account')</li>
                     </ol>
                 </nav>
             </div>
@@ -29,30 +28,30 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                <h3>Create an Seller account</h3>
+                <h3>@lang('public.create_seller_account')</h3>
                 <div class="theme-card">
                     <form method="post" action="{{ route('seller.store') }}" class="theme-form">
                         @csrf
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="name">Company Name *</label>
-                                <input type="text" class="form-control" id="name" name="name" placeholder="Company Name" required="">
+                                <label for="name">@lang('public.company_name') *</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="@lang('public.company_name')" required="">
                                 @error('name')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="email">Email *</label>
-                                <input type="email" class="form-control" id="email" name="email" placeholder="Email" required="">
+                                <label for="email">@lang('public.email') *</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="@lang('public.email')" required="">
                                 @error('email')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
                             </div>
                         </div>
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="mobile">Mobile *</label>
-                                <input type="text" class="form-control" id="mobile" name="mobile" placeholder="Mobile" required="">
+                                <label for="mobile">@lang('public.mobile') *</label>
+                                <input type="text" class="form-control" id="mobile" name="mobile" placeholder="@lang('public.mobile')" required="">
                                 @error('mobile')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="country">Country *</label>
+                                <label for="country">@lang('public.country') *</label>
                                 <select id="country" name="country" class="form-control" required="">
                                     <option value="Afghanistan">Afghanistan</option>
                                     <option value="Åland Islands">Åland Islands</option>
@@ -303,34 +302,28 @@
                         </div>
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="password">Password *</label>
-                                <input type="password" class="form-control" id="password" name="password" placeholder="Password" required="">
+                                <label for="password">@lang('public.password') *</label>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="@lang('public.password')" required="">
                                 @error('password')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="password_confirmation">Re-Password *</label>
-                                <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="Re-enter Password" required="">
+                                <label for="password_confirmation">@lang('public.re_enter_password') *</label>
+                                <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="@lang('public.re_enter_password')" required="">
                             </div>
                         </div>
-                        {{-- <div class="form-group">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="agree_terms" required="">
-                                <label class="form-check-label" for="agree_terms">By clicking Register button, you agree to our terms and policy.</label>
-                            </div>
-                        </div> --}}
                         <div class="form-group">
-                            {!! NoCaptcha::renderJs() !!}
-                            {!! NoCaptcha::display() !!}
+                            {{-- {!! NoCaptcha::renderJs() !!}
+                            {!! NoCaptcha::display() !!} --}}
                             @error('g-recaptcha-response')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
                         </div>
                         <div class="form-group mb-0">
-                            <button type="submit" class="btn btn-solid w-auto">Sign Up</button>
+                            <button type="submit" class="btn btn-solid w-auto">@lang('public.sign_up')</button>
                         </div>
                         <br>
                         <div class="form-row row mt-20">
                             <div class="col-md-12">
-                                <span class="font-xs color-gray-500 font-large" style="font-size: 18px;">Already have an account?</span>
-                                <a class="font-xs color-brand-3 font-large" style="font-size: 18px;" href="{{ route('login') }}">Sign In</a>
+                                <span class="font-xs color-gray-500 font-large" style="font-size: 18px;">@lang('public.already_have_account')</span>
+                                <a class="font-xs color-brand-3 font-large" style="font-size: 18px;" href="{{ route('login') }}">@lang('public.sign_in')</a>
                             </div>
                         </div>
                     </form>

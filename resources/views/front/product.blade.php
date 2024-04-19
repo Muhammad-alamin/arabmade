@@ -7,14 +7,14 @@
         <div class="row">
             <div class="col-sm-6">
                 <div class="page-title">
-                    <h2>Shop</h2>
+                    <h2>@lang('public.shop')</h2>
                 </div>
             </div>
             <div class="col-sm-6">
                 <nav aria-label="breadcrumb" class="theme-breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ route('home') }}">home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Shop</li>
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">@lang('public.home')</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">@lang('public.shop')</li>
                     </ol>
                 </nav>
             </div>
@@ -34,41 +34,54 @@
                     <div class="collection-filter-block">
                         <!-- brand filter start -->
                         <div class="collection-mobile-back"><span class="filter-back"><i class="fa fa-angle-left"
-                            aria-hidden="true"></i> back</span></div>
-                            <div class="collection-collapse-block open">
-                                <h3 class="collapse-block-title">Category</h3>
-                                <br>
-                                <div class="collection-collapse-block-content">
-                                    <ul class="list-nav-arrow">
-                                        @php $limit = 8; @endphp
-                                        @foreach($categories->take($limit) as $category)
-                                            <li style="padding: 10px;">
-                                                <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}" style="font-size: medium; color: grey;">
-                                                    {{ $category->category_name }}
-                                                </a>
-                                            </li>
-                                        @endforeach
-                                    </ul>
+                                    aria-hidden="true"></i> @lang('public.back')</span></div>
+                        <div class="collection-collapse-block open">
+                            <h3 class="collapse-block-title">@lang('public.category')</h3>
+                            <br>
+                            <div class="collection-collapse-block-content">
+                                <ul class="list-nav-arrow">
+                                    @php $limit = 8; @endphp
+                                    @foreach($categories->take($limit) as $category)
+                                        <li style="padding: 10px;">
+                                            @if (app()->getLocale() == 'arab')
+                                            <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}" style="font-size: medium; color: grey;">
+                                                {{ $category->category_name_arabic }}
+                                            </a>
+                                            @else
+                                            <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}" style="font-size: medium; color: grey;">
+                                                {{ $category->category_name }}
+                                            </a>
+                                            @endif
+                                        </li>
+                                    @endforeach
+                                </ul>
 
-                                    <div>
-                                        <div class="collapse" id="moreMenu">
-                                            <ul class="list-nav-arrow">
-                                                @foreach($categories->slice($limit) as $category)
-                                                    <li style="padding: 10px;">
-                                                        <a href="{{ route('category.product', encrypt($category->id)) }}" style="font-size: medium; color: grey;">
-                                                            {{ $category->category_name }}
-                                                        </a>
-                                                    </li>
-                                                @endforeach
-                                            </ul>
-                                        </div>
-                                        <a class="link-see-more mt-5" data-bs-toggle="collapse" href="#moreMenu" role="button" aria-expanded="false" aria-controls="moreMenu" style="font-size: medium; color: orange;">See More</a>
+                                <div>
+                                    <div class="collapse" id="moreMenu">
+                                        <ul class="list-nav-arrow">
+                                            @foreach($categories->slice($limit) as $category)
+                                                <li style="padding: 10px;">
+                                                    @if (app()->getLocale() == 'arab')
+                                                    <a href="{{ route('category.product', encrypt($category->id)) }}" style="font-size: medium; color: grey;">
+                                                        {{ $category->category_name_arabic }}
+                                                    </a>
+                                                    @else
+                                                    <a href="{{ route('category.product', encrypt($category->id)) }}" style="font-size: medium; color: grey;">
+                                                        {{ $category->category_name }}
+                                                    </a>
+                                                    @endif
+
+                                                </li>
+                                            @endforeach
+                                        </ul>
                                     </div>
+                                    <a class="link-see-more mt-5" data-bs-toggle="collapse" href="#moreMenu" role="button" aria-expanded="false" aria-controls="moreMenu" style="font-size: medium; color: orange;">@lang('public.see_more')</a>
                                 </div>
                             </div>
+                        </div>
                         <!-- color filter start here -->
                         <div class="collection-collapse-block open">
-                            <h3 class="collapse-block-title">Price range</h3>
+                            <h3 class="collapse-block-title">@lang('public.price_range')</h3>
                             <br>
                             <div class="collection-collapse-block-content">
                                 <div class="box-slider-range">
@@ -76,9 +89,9 @@
                                         <div class="col-lg-12">
                                             <form class="price-range" action="{{ route('front.shop') }}" method="GET">
                                                 <div class="input-group flex">
-                                                    <input type="text" name="min_price" class="form-control min_price" placeholder="Min">
-                                                    <input type="text" name="max_price" class="form-control max_price" placeholder="Max">
-                                                    <button type="submit" class="btn btn-primary btn-rounded">Go</button>
+                                                    <input type="text" name="min_price" class="form-control min_price" placeholder="@lang('public.min')">
+                                                    <input type="text" name="max_price" class="form-control max_price" placeholder="@lang('public.max')">
+                                                    <button type="submit" class="btn btn-primary btn-rounded">@lang('public.go')</button>
                                                 </div>
                                             </form>
                                         </div>
@@ -88,15 +101,15 @@
                         </div>
                         <!-- size filter start here -->
                         <div class="collection-collapse-block border-0 open">
-                            <h3 class="collapse-block-title">Filter By Company</h3>
+                            <h3 class="collapse-block-title">@lang('public.filter_by_company')</h3>
                             <br>
                             <div class="collection-collapse-block-content">
                                 <div class="collection-brand-filter">
                                     <form action="{{ route('front.shop') }}" method="GET" enctype="multipart/form-data">
                                         <div class="widget widget-collapsible">
                                             <div class="widget-body">
-                                                <span>Filter: </span>
-                                                <button type="submit" class="btn btn-sm btn-primary" style="margin-left: 70px"> Filter </button>
+                                                <span>@lang('public.filter'): </span>
+                                                <button type="submit" class="btn btn-sm btn-primary" style="margin-left: 70px">@lang('public.filter')</button>
                                             </div>
                                             <br>
                                             <ul class="list-checkbox">
@@ -108,12 +121,21 @@
                                                 $checked = $_GET['brandFilter'];
                                                 }
                                                 @endphp
-                                                <li style="margin-bottom: 5px;">
-                                                    <label class="cb-container" style="color: grey;">
-                                                        <input type="checkbox" name="brandFilter[]" value="{{$eachbrand->id}}" @if(in_array($eachbrand->id,$checked)) checked @endif >
-                                                        <span class="text-small" style="margin-left: 5px;">{{$eachbrand->name}}</span><span class="checkmark"></span>
-                                                    </label>
-                                                </li>
+                                                    @if (app()->getLocale() == 'arab')
+                                                    <li style="margin-bottom: 5px;">
+                                                        <label class="cb-container" style="color: grey;">
+                                                            <input type="checkbox" name="brandFilter[]" value="{{$eachbrand->id}}" @if(in_array($eachbrand->id,$checked)) checked @endif >
+                                                            <span class="text-small" style="margin-left: 5px;">{{$eachbrand->company_name_arabic}}</span><span class="checkmark"></span>
+                                                        </label>
+                                                    </li>
+                                                    @else
+                                                    <li style="margin-bottom: 5px;">
+                                                        <label class="cb-container" style="color: grey;">
+                                                            <input type="checkbox" name="brandFilter[]" value="{{$eachbrand->id}}" @if(in_array($eachbrand->id,$checked)) checked @endif >
+                                                            <span class="text-small" style="margin-left: 5px;">{{$eachbrand->name}}</span><span class="checkmark"></span>
+                                                        </label>
+                                                    </li>
+                                                    @endif
                                                 @endforeach
                                             </ul>
                                         </div>
@@ -141,14 +163,14 @@
                                             <div class="col-xl-12">
                                                 <div class="filter-main-btn"><span
                                                         class="filter-btn btn btn-theme"><i class="fa fa-filter"
-                                                            aria-hidden="true"></i> Filter</span></div>
+                                                            aria-hidden="true"></i> @lang('public.filter')</span></div>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12">
                                                 <div class="product-filter-content">
                                                     <div class="search-count">
-                                                        <h5>Showing Products 1-8 of {{ $products->total() }} Result</h5>
+                                                        <h5>@lang('public.showing_products', ['start' => $products->firstItem(), 'end' => $products->lastItem(), 'total' => $products->total()])</h5>
                                                     </div>
                                                     <div class="collection-view">
                                                         <ul>
@@ -171,12 +193,12 @@
                                                     <div class="product-page-filter">
                                                         <div class="d-inline-block">
                                                             <div class="dropdown dropdown-sort border-1-right">
-                                                                <button class="btn dropdown-toggle font-sm color-gray-900 font-medium" id="dropdownSort" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="margin-top: 10px;">Shorting items</button>
+                                                                <button class="btn dropdown-toggle font-sm color-gray-900 font-medium" id="dropdownSort" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="margin-top: 10px;">@lang('public.sorting_items')</button>
                                                                 <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="dropdownSort" style="margin: 0px;">
-                                                                    <a class="dropdown-item @if(!isset($_GET['sort']) || $_GET['sort'] == 'popularity') active @endif" href="{{ route('front.shop', ['sort' => 'popularity']) }}">Popular products</a>
-                                                                    <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'latest') active @endif" href="{{ route('front.shop', ['sort' => 'latest']) }}">Latest products</a>
-                                                                    <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_asc') active @endif" href="{{ route('front.shop', ['sort' => 'price_asc']) }}">Sort by price: low to high</a>
-                                                                    <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_desc') active @endif" href="{{ route('front.shop', ['sort' => 'price_desc']) }}">Sort by price: high to low</a>
+                                                                    <a class="dropdown-item @if(!isset($_GET['sort']) || $_GET['sort'] == 'popularity') active @endif" href="{{ route('front.shop', ['sort' => 'popularity']) }}">@lang('public.popular_products')</a>
+                                                                    <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'latest') active @endif" href="{{ route('front.shop', ['sort' => 'latest']) }}">@lang('public.latest_products')</a>
+                                                                    <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_asc') active @endif" href="{{ route('front.shop', ['sort' => 'price_asc']) }}">@lang('public.sort_by_price_low_to_high')</a>
+                                                                    <a class="dropdown-item @if(isset($_GET['sort']) && $_GET['sort'] == 'price_desc') active @endif" href="{{ route('front.shop', ['sort' => 'price_desc']) }}">@lang('public.sort_by_price_high_to_low')</a>
                                                                 </ul>
                                                             </div>
                                                         </div>
@@ -205,7 +227,7 @@
                                                         @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
                                                         <div class="cart-info cart-wrap">
                                                             <a
-                                                                href="javascript:void(0)" title="Add to Wishlist" data-pro_id="{{$product->id}}" class="updateWishlist">
+                                                                href="javascript:void(0)" title="@lang('public.add_to_wishlist')" data-pro_id="{{$product->id}}" class="updateWishlist">
                                                                 <i class=" @if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif ">
                                                                 </i>
                                                             </a>
@@ -213,7 +235,7 @@
                                                         @else
                                                         <div class="cart-info cart-wrap">
                                                             <a
-                                                                href="javascript:void(0)" class="userLogin" title="Add to Wishlist">
+                                                                href="javascript:void(0)" class="userLogin" title="@lang('public.add_to_wishlist')">
                                                                 <i class="fa-regular fa-heart"></i>
                                                             </a>
                                                         </div>
@@ -254,7 +276,7 @@
                                                             @else
                                                             <br>
                                                             <div>
-                                                                <span href="#" class="rating-reviews">No Review</span>
+                                                                <span href="#" class="rating-reviews">@lang('public.no_review')</span>
                                                             </div>
                                                             @endif
                                                             <a href="product-page(no-sidebar).html">
@@ -281,7 +303,7 @@
                                                         <ul class="pagination">
                                                             <!-- Previous Page Link -->
                                                             @if ($products->previousPageUrl())
-                                                                <li class="page-item"><a class="page-link" href="{{ $products->previousPageUrl() }}" aria-label="Previous">&laquo;</a></li>
+                                                                <li class="page-item"><a class="page-link" href="{{ $products->previousPageUrl() }}" aria-label="@lang('public.previous')">&laquo;</a></li>
                                                             @else
                                                                 <li class="page-item disabled"><a class="page-link" aria-hidden="true">&laquo;</a></li>
                                                             @endif
@@ -293,7 +315,7 @@
 
                                                             <!-- Next Page Link -->
                                                             @if ($products->nextPageUrl())
-                                                                <li class="page-item"><a class="page-link" href="{{ $products->nextPageUrl() }}" aria-label="Next">&raquo;</a></li>
+                                                                <li class="page-item"><a class="page-link" href="{{ $products->nextPageUrl() }}" aria-label="@lang('public.next')">&raquo;</a></li>
                                                             @else
                                                                 <li class="page-item disabled"><a class="page-link" aria-hidden="true">&raquo;</a></li>
                                                             @endif
@@ -302,7 +324,7 @@
                                                 </div>
                                                 <div class="col-xl-6 col-md-6 col-sm-12">
                                                     <div class="product-search-count-bottom">
-                                                        <h5>Showing Products {{ $products->firstItem() }}-{{ $products->lastItem() }} of {{ $products->total() }} Result</h5>
+                                                        <h5>@lang('public.showing_products', ['start' => $products->firstItem(), 'end' => $products->lastItem(), 'total' => $products->total()])</h5>
                                                     </div>
                                                 </div>
                                             </div>
@@ -318,5 +340,6 @@
     </div>
 </section>
 <!-- section End -->
+
 
 @endsection

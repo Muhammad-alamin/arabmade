@@ -61,14 +61,14 @@
         <div class="row">
             <div class="col-sm-6">
                 <div class="page-title">
-                    <h2>create account</h2>
+                    <h2>@lang('public.create_account')</h2>
                 </div>
             </div>
             <div class="col-sm-6">
                 <nav aria-label="breadcrumb" class="theme-breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">create account</li>
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">@lang('public.home')</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">@lang('public.breadcrumb_create_account')</li>
                     </ol>
                 </nav>
             </div>
@@ -83,34 +83,34 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                <h3>Create an account</h3>
+                <h3>@lang('public.create_account')</h3>
                 <div class="theme-card">
                     <form method="post" action="{{ route('register') }}" class="theme-form">
                         @csrf
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="fname">First Name</label>
-                                <input type="text" class="form-control" id="fname" name="name" placeholder="First Name" required="">
+                                <label for="fname">@lang('public.first_name')</label>
+                                <input type="text" class="form-control" id="fname" name="name" placeholder="@lang('public.first_name')" required="">
                                 @error('name')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="lname">Last Name</label>
-                                <input type="text" class="form-control" id="lname" placeholder="Last Name" required="">
+                                <label for="lname">@lang('public.last_name')</label>
+                                <input type="text" class="form-control" id="lname" placeholder="@lang('public.last_name')" required="">
                             </div>
                         </div>
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="email">Email</label>
-                                <input type="email" class="form-control" id="email" name="email" placeholder="Email" required="">
+                                <label for="email">@lang('public.email')</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="@lang('public.email')" required="">
                                 @error('email')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="password">Password</label>
-                                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required="">
+                                <label for="password">@lang('public.password')</label>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="@lang('public.enter_your_password')" required="">
                                 @error('password')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror
@@ -118,15 +118,15 @@
                         </div>
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="password_confirmation">Re-Password</label>
-                                <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="Re-enter your password" required="">
+                                <label for="password_confirmation">@lang('public.re_enter_password')</label>
+                                <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="@lang('public.re_enter_password')" required="">
                             </div>
                         </div>
                         <div class="form-row row">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>
-                                        <input class="checkagree" type="checkbox">  By clicking Register button, you agree our terms and policy
+                                        <input class="checkagree" type="checkbox">  @lang('public.terms_and_policy')
                                     </label>
                                 </div>
                             </div>
@@ -143,14 +143,14 @@
                         <br>
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <button type="submit" class="btn btn-solid">create Account</button>
+                                <button type="submit" class="btn btn-solid">@lang('public.create_account_button')</button>
                             </div>
                         </div>
                         <br>
                         <div class="form-row row mt-20">
                             <div class="col-md-12">
-                                <span class="font-xs color-gray-500 font-large" style="font-size: 18px;">Already have an account?</span>
-                                <a class="font-xs color-brand-3 font-large" style="font-size: 18px;" href="{{ route('login') }}">Sign In</a>
+                                <span class="font-xs color-gray-500 font-large" style="font-size: 18px;">@lang('public.already_have_account')</span>
+                                <a class="font-xs color-brand-3 font-large" style="font-size: 18px;" href="{{ route('login') }}">@lang('public.sign_in')</a>
                             </div>
                         </div>
                     </form>
@@ -162,3 +162,4 @@
 <!-- Section ends -->
 
 @endsection
+

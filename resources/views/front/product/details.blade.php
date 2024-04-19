@@ -92,20 +92,20 @@
 }
 </style>
 
- <!-- breadcrumb start -->
- <div class="breadcrumb-section">
+<!-- breadcrumb start -->
+<div class="breadcrumb-section">
     <div class="container">
         <div class="row">
             <div class="col-sm-6">
                 <div class="page-title">
-                    <h2>product</h2>
+                    <h2>@lang('public.product')</h2>
                 </div>
             </div>
             <div class="col-sm-6">
                 <nav aria-label="breadcrumb" class="theme-breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">product</li>
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">@lang('public.home')</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">@lang('public.product')</li>
                     </ol>
                 </nav>
             </div>
@@ -115,7 +115,7 @@
 <!-- breadcrumb End -->
 
 
-<!-- section start -->
+<!-- 1st section start -->
 <section>
     <div class="collection-wrapper">
         <div class="container">
@@ -162,9 +162,9 @@
                     <div class="col-lg-5 rtl-text">
                         <div class="product-right">
                             @if (app()->getLocale() == 'arab')
-                            <h2>{{$product->product_name_arabic}}</h2>
+                            <h2>{{ $product->product_name_arabic }}</h2>
                             @else
-                            <h2>{{$product->product_name}}</h2>
+                            <h2>{{ $product->product_name }}</h2>
                             @endif
                             <div class="rating-section">
                                 @if($ratingCount > 0)
@@ -177,7 +177,7 @@
                                         <i class="fa fa-star" style="color: lightgrey"></i>
                                         @endfor
                                     </div>
-                                    <h6>{{$ratingCount}} ratings</h6>
+                                    <h6>{{ $ratingCount }} @lang('public.ratings')</h6>
                                 @else
                                     <div class="rating">
                                         <i class="fa fa-star" style="color: lightgrey"></i>
@@ -186,17 +186,17 @@
                                         <i class="fa fa-star" style="color: lightgrey"></i>
                                         <i class="fa fa-star" style="color: lightgrey"></i>
                                     </div>
-                                    <h6>No ratings yet</h6>
+                                    <h6>@lang('public.no_ratings_yet')</h6>
                                 @endif
                             </div>
                             <div class="label-section">
-                                <span class="badge badge-grey-color">SKU: {{$product->sku}}</span>
+                                <span class="badge badge-grey-color">@lang('public.sku'): {{ $product->sku }}</span>
                                 {{-- <span class="label-text">in fashion</span> --}}
                             </div>
                             @if ($product->priceRanges->isEmpty())
                             @else
                             <div class="box-product-color">
-                                <p class="font-lg color-gray-900"><span class="color-brand-2 nameColor">Whole Sale Price:</span></p>
+                                <p class="font-lg color-gray-900"><span class="color-brand-2 nameColor">@lang('public.wholesale_price'):</span></p>
                                 <br>
                                 <ul class="list-colors">
                                     @foreach ($product->priceRanges as $priceRange)
@@ -216,7 +216,7 @@
                                                     style="font-size: 17px !important;
                                                     color: black !important;
                                                     line-height: 20px !important;
-                                                    font-weight: bold !important;">Contact Us</p>
+                                                    font-weight: bold !important;">@lang('public.contact_us')</p>
                                             @endif
 
                                         </div>
@@ -230,12 +230,12 @@
                             @if ($product->attributes->isEmpty())
                             <div class="box-product-style-size mt-30">
                                 <div class="row">
-                                    <p class="font-lg color-gray-900"><span class="color-brand-2 nameColor">Quantity:</span></p>
+                                    <p class="font-lg color-gray-900"><span class="color-brand-2 nameColor">@lang('public.quantity'):</span></p>
                                     <br>
                                     <br>
                                     <div class="col-lg-12 col-md-12 mb-20">
                                             <ul class="list-attributes">
-                                                <li class="attribute-item" title="Color">Quantity</li>
+                                                <li class="attribute-item" title="Color">@lang('public.quantity')</li>
                                                 <li class="attribute-item" title="Color"></li>
                                                 <li class="attribute-item" title="Size"></li>
                                                 <li class="attribute-item" title="Quantity">
@@ -250,7 +250,7 @@
                             @else
                             <div class="box-product-style-size mt-30">
                                 <div class="row">
-                                    <p class="font-lg color-gray-900"><span class="color-brand-2 nameColor">Variant:</span></p>
+                                    <p class="font-lg color-gray-900"><span class="color-brand-2 nameColor">@lang('public.variant'):</span></p>
                                     <br>
                                     <div class="col-lg-12 col-md-12 mb-20">
                                         @foreach ($product->attributes as $attribute)
@@ -284,13 +284,13 @@
                             <br>
                             <div class="buy-product mt-25">
                                 <div class="box-quantity shipping_box">
-                                    <p style="color: red">Before Submit your request select quantity, Country & Your Affortable Shipping Amount</p>
+                                    <p style="color: red">@lang('public.before_submit_select_quantity_country')</p>
                                     <br>
                                 <div class="button-buy">
                                     <div class="col-lg-8 col-sm-12" style="margin-right: 5px" id="countryColumn">
                                         <div class="form-group">
                                         <select class="form-control font-sm select-style1 color-gray-700"  name="country">
-                                            <option value="">Select shipping Country...</option>
+                                            <option value="">@lang('public.select_shipping_country')</option>
                                             <option value="Afghanistan">Afghanistan</option>
                                             <option value="Åland Islands">Åland Islands</option>
                                             <option value="Albania">Albania</option>
@@ -544,7 +544,7 @@
                             <div class="buy-product mt-25">
                                 <div class="box-quantity">
                                     <div class="button-buy">
-                                        <a class="btn btn-solid hover-solid btn-animation btn-request" style="margin-right: 10px; padding: 8px">Request an Order</a>
+                                        <a class="btn btn-solid hover-solid btn-animation btn-request" style="margin-right: 10px; padding: 8px">@lang('public.request_an_order')</a>
                                         @if(\Illuminate\Support\Facades\Auth::check())
                                         @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
                                         <a href="javascript:void(0)" data-pro_id="{{$product->id}}"  class="btn btn-outline-dark updateWishlist"><i class="@if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif" aria-hidden="true"></i></a>
@@ -562,7 +562,7 @@
                                 <div class="summary-cart">
                                     <div class="border-bottom mb-10">
                                         <div class="row">
-                                            <div class="col-5"><span class="font-lg-bold color-gray-500" style="font-size: 15px; font-weight:bold;">Min Order</span></div>
+                                            <div class="col-5"><span class="font-lg-bold color-gray-500" style="font-size: 15px; font-weight:bold;">@lang('public.min_order')</span></div>
                                             <div class="col-7 text-end">
                                                 <h4 class="font-lg-bold" style="font-size: 18px; font-weight:bold;" >{{ $product->order_min_quantity }} {{ $product->product_form }}</h4>
                                             </div>
@@ -571,16 +571,16 @@
                                     <br>
                                     <div class="border-bottom mb-10">
                                         <div class="row">
-                                            <div class="col-3"><span class="font-lg-bold color-gray-500" style="font-size: 15px; font-weight:bold;">Shipping</span></div>
+                                            <div class="col-3"><span class="font-lg-bold color-gray-500" style="font-size: 15px; font-weight:bold;">@lang('public.shipping')</span></div>
                                             <div class="col-9 text-end">
-                                                <h4 class="font-lg-bold" style="font-size: 15px; font-weight:bold;">To be negotiated</h4>
+                                                <h4 class="font-lg-bold" style="font-size: 15px; font-weight:bold;">@lang('public.to_be_negotiated')</h4>
                                             </div>
                                         </div>
                                     </div>
                                     <br>
                                     <div class="mb-10">
                                         <div class="row">
-                                            <div class="col-3"><span class="font-lg-bold color-gray-500" style="font-size: 15px; font-weight:bold;">Total</span></div>
+                                            <div class="col-3"><span class="font-lg-bold color-gray-500" style="font-size: 15px; font-weight:bold;">@lang('public.total')</span></div>
                                             <div class="col-9 text-end">
                                                 <h4 id="totalPrice" class="font-lg-bold" style="font-size: 20px; font-weight:bold;">${{ number_format($product->product_regular_price * $product->order_min_quantity, 2) }}</h4>
                                             </div>
@@ -589,14 +589,14 @@
                                     <br>
                                     <div class="box-button">
                                         <a href="{{ URL('/chatify/'.$product->user->id)}}" id="cartEffect" class="btn btn-solid hover-solid btn-animation" style="padding: 10px;">
-                                            <i class="fa fa-comment" aria-hidden="true"></i> Contact Supplier
+                                            <i class="fa fa-comment" aria-hidden="true"></i> @lang('public.contact_supplier')
                                         </a>
                                     </div>
                                 </div>
                             </div>
                             <br>
                             <div id="selectSize" class="addeffect-section product-description border-product">
-                                <h6 class="product-title">Supplier Info</h6>
+                                <h6 class="product-title">@lang('public.supplier_info')</h6>
                                 <br>
                                 @if ($product->user->verified_vendor == 1)
                                     <div class="col-lg-12 col-md-12 mb-20">
@@ -611,9 +611,9 @@
                                                 <p class="font-16 color-brand-3">
                                                     <img src="{{ asset('images/india_flag_icon.png') }}" style="width: 20px; height: 20px">
                                                 </p>
-                                                <p class="font-16 color-brand-3">Location: <span class=" mb-5">India</span></p>
+                                                <p class="font-16 color-brand-3">@lang('public.location'): <span class=" mb-5">@lang('public.india')</span></p>
                                                 <br>
-                                                <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">Visit Store</a>
+                                                <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">@lang('public.visit_store')</a>
                                             </div>
                                         </div>
                                     </div>
@@ -628,9 +628,9 @@
                                                 <p class="font-16 color-brand-3">
                                                     <img src="{{ asset('images/india_flag_icon.png') }}" style="width: 20px; height: 20px">
                                                 </p>
-                                                <p class="font-16 color-brand-3">Location: <span class=" mb-5">India</span></p>
+                                                <p class="font-16 color-brand-3">@lang('public.location'): <span class=" mb-5">@lang('public.india')</span></p>
                                                 <br>
-                                                <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">Visit Store</a>
+                                                <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">@lang('public.visit_store')</a>
                                             </div>
                                         </div>
                                     </div>
@@ -638,15 +638,15 @@
                                     <div class="col-lg-12 col-md-12 mb-20">
                                         <div class="sidebar-ads">
                                             <div class="bg-electronic" style="padding-bottom: 50px !important">
-                                                <span class="badge badge-grey-color">Seller</span>
+                                                <span class="badge badge-grey-color">@lang('public.seller')</span>
                                                 <h6 class="font-25" style="font-size: 18px; font-weight:bold;">{{ $product->user->name }}</h6>
                                                 <br>
                                                 <p class="font-16 color-brand-3">
                                                     <img src="{{ asset('images/india_flag_icon.png') }}" style="width: 20px; height: 20px">
                                                 </p>
-                                                <p class="font-16 color-brand-3">Location: <span class=" mb-5">India</span></p>
+                                                <p class="font-16 color-brand-3">@lang('public.location'): <span class=" mb-5">@lang('public.india')</span></p>
                                                 <br>
-                                                <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">Visit Store</a>
+                                                <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">@lang('public.visit_store')</a>
                                             </div>
                                         </div>
                                     </div>
@@ -662,7 +662,7 @@
 <!-- Section ends -->
 
 
-<!-- product-tab starts -->
+<!-- 2nd section product-tab starts -->
 <section class="tab-product m-0">
     <div class="container">
         <div class="row">
@@ -670,12 +670,12 @@
                 <ul class="nav nav-tabs nav-material" id="top-tab" role="tablist">
                     <li class="nav-item"><a class="nav-link active" id="top-home-tab" data-bs-toggle="tab"
                             href="#top-home" role="tab" aria-selected="true"><i
-                                class="icofont icofont-ui-home"></i>Details</a>
+                                class="icofont icofont-ui-home"></i>@lang('public.details')</a>
                         <div class="material-border"></div>
                     </li>
                     <li class="nav-item"><a class="nav-link" id="review-top-tab" data-bs-toggle="tab"
                             href="#top-review" role="tab" aria-selected="false"><i
-                                class="icofont icofont-contacts"></i>Write Review</a>
+                                class="icofont icofont-contacts"></i>@lang('public.write_review')</a>
                         <div class="material-border"></div>
                     </li>
                 </ul>
@@ -696,15 +696,14 @@
                         <form class="theme-form">
                             <div class="form-row row">
                                 <div class="col-lg-6">
-                                    <h4 class="mb-30 title-question">Submit Your Review</h4>
+                                    <h4 class="mb-30 title-question">@lang('public.submit_review')</h4>
                                     <div class="review-form-wrapper">
-                                        <p class="mb-3">Your email address will not be published. Required
-                                            fields are marked *</p>
+                                        <p class="mb-3">@lang('public.review_note')</p>
                                         <form action="{{route('rating.store')}}" method="post" class="review-form" enctype="multipart/form-data">
                                             @csrf
                                             <input type="hidden" value="{{$product->id}}" name="pro_id">
                                             <div class="rating-container">
-                                                <label for="5-stars" class="star rating-label">Rate this product :</label>
+                                                <label for="5-stars" class="star rating-label">@lang('public.rate_product')</label>
                                                 <div class="star-rating">
                                                     <input type="radio" id="1-star" name="rating" value="1" />
                                                     <label for="1-star" class="star">&#9733;</label>
@@ -721,20 +720,19 @@
                                             @error('rating')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
                                             <br>
                                             <div>
-                                                <label class="form-label" for="rating">Select Image</label>
+                                                <label class="form-label" for="rating">@lang('public.select_image')</label>
                                                 <input type="file" multiple name="image[]" class="form-control" id="customFile" />
                                             </div>
                                             <br>
-                                            <textarea cols="30" rows="6" placeholder="Write Your Review Here..."  class="form-control" id="review" name="review" required></textarea>
+                                            <textarea cols="30" rows="6" placeholder="@lang('public.write_review_placeholder')"  class="form-control" id="review" name="review" required></textarea>
                                             @error('review')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
                                             <br>
-                                            <button type="submit" class="btn btn-dark">Submit
-                                                Review</button>
+                                            <button type="submit" class="btn btn-dark">@lang('public.submit_review')</button>
                                         </form>
                                     </div>
                                   </div>
                                   <div class="col-lg-6">
-                                    <h4 class="mb-30 title-question">Customer reviews</h4>
+                                    <h4 class="mb-30 title-question">@lang('public.customer_reviews')</h4>
                                     @if(count($ratings) > 0)
                                         @foreach($ratings as $rating)
                                             <div class="comment-list">
@@ -762,7 +760,7 @@
                                     @else
                                         <br>
                                         <div class="text-center">
-                                            <h4 class="alert-title text-danger"><i class="fa fa-comments"></i> Reviews not found!</h4>
+                                            <h4 class="alert-title text-danger"><i class="fa fa-comments"></i> @lang('public.reviews_not_found')</h4>
                                         </div>
                                     @endif
                                     <div class="tab tab-nav-boxed tab-nav-outline tab-nav-center">
@@ -811,16 +809,16 @@
                                                 @else
                                                     <br>
                                                     <h4 class="alert-title text-center text-danger">
-                                                        <i class="fas fa-comments"></i> Reviews not found!</h4>
+                                                        <i class="fas fa-comments"></i> @lang('public.reviews_not_found')</h4>
                                                 @endif
                                             </div>
-                                            <a href="#" rel="modal:close">Close</a>
+                                            <a href="#" rel="modal:close">@lang('public.close')</a>
                                         </div>
 
                                         <br>
                                         <!-- Link to open the modal -->
                                         <div class="text-center">
-                                            <a href="#ex1"  class="btn btn-small btn-success btn-outline btn-ellipse"  rel="modal:open">All Reviews</a>
+                                            <a href="#ex1"  class="btn btn-small btn-success btn-outline btn-ellipse"  rel="modal:open">@lang('public.all_reviews')</a>
                                         </div>
                                     </div>
                                   </div>
@@ -835,12 +833,13 @@
 <!-- product-tab ends -->
 
 
-<!-- product section start -->
+
+<!-- 3rd section product section start -->
 <section class="section-b-space ratio_asos">
     <div class="container">
         <div class="row">
             <div class="col-12 product-related">
-                <h2>related products</h2>
+                <h2>@lang('public.related_products')</h2>
             </div>
         </div>
         <div class="row search-product">
@@ -860,7 +859,7 @@
                         </div>
                         <div class="cart-info cart-wrap">
                             <a
-                                href="javascript:void(0)" title="Add to Wishlist"><i
+                                href="javascript:void(0)" title="@lang('public.add_to_wishlist')"><i
                                     class="ti-heart" aria-hidden="true"></i>
                             </a>
                         </div>
@@ -900,7 +899,7 @@
                             @else
                             <br>
                             <div>
-                                <span href="#" class="rating-reviews">No Review</span>
+                                <span href="#" class="rating-reviews">@lang('public.no_review')</span>
                             </div>
                             @endif
                             <a href="product-page(no-sidebar).html">
@@ -920,6 +919,7 @@
     </div>
 </section>
 <!-- product section end -->
+
 
 @endsection
 

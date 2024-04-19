@@ -6,14 +6,14 @@
         <div class="row">
             <div class="col-sm-6">
                 <div class="page-title">
-                    <h2>Suppliers</h2>
+                    <h2>@lang('public.suppliers')</h2>
                 </div>
             </div>
             <div class="col-sm-6">
                 <nav aria-label="breadcrumb" class="theme-breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ route('home') }}">home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Suppliers</li>
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">@lang('public.home')</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">@lang('public.suppliers')</li>
                     </ol>
                 </nav>
             </div>
@@ -32,19 +32,27 @@
                     <!-- side-bar colleps block stat -->
                     <div class="collection-filter-block">
                         <!-- brand filter start -->
-                        <div class="collection-mobile-back"><span class="filter-back"><i class="fa fa-angle-left" aria-hidden="true"></i> back</span></div>
+                        <div class="collection-mobile-back"><span class="filter-back"><i class="fa fa-angle-left" aria-hidden="true"></i> @lang('public.back')</span></div>
                         <div class="collection-collapse-block open">
-                            <h3 class="collapse-block-title">Supplier by categories</h3>
+                            <h3 class="collapse-block-title">@lang('public.supplier_by_categories')</h3>
                             <br>
                             <div class="collection-collapse-block-content">
                                 <ul class="list-nav-arrow">
                                     @php $limit = 8; @endphp
                                     @foreach($categories->take($limit) as $category)
                                         <li style="padding: 10px;">
+                                            @if (app()->getLocale() == 'arab')
+                                            <a href="{{ route('category.vendor', encrypt($category->id)) }}" style="font-size: medium; color: grey;">
+                                                {{ $category->category_name_arabic }}
+                                                {{-- <span class="number">{{ $category->products()->count() }}</span> --}}
+                                            </a>
+                                            @else
                                             <a href="{{ route('category.vendor', encrypt($category->id)) }}" style="font-size: medium; color: grey;">
                                                 {{ $category->category_name }}
                                                 {{-- <span class="number">{{ $category->products()->count() }}</span> --}}
                                             </a>
+                                            @endif
+
                                         </li>
                                     @endforeach
                                 </ul>
@@ -53,22 +61,29 @@
                                         <ul class="list-nav-arrow">
                                             @foreach($categories->slice($limit) as $category)
                                                 <li style="padding: 10px;">
+                                                    @if (app()->getLocale() == 'arab')
+                                                    <a href="{{ route('category.vendor', encrypt($category->id)) }}" style="font-size: medium; color: grey;">
+                                                        {{ $category->category_name_arabic }}
+                                                        {{-- <span class="number">{{ $category->products()->count() }}</span> --}}
+                                                    </a>
+                                                    @else
                                                     <a href="{{ route('category.vendor', encrypt($category->id)) }}" style="font-size: medium; color: grey;">
                                                         {{ $category->category_name }}
                                                         {{-- <span class="number">{{ $category->products()->count() }}</span> --}}
                                                     </a>
+                                                    @endif
                                                 </li>
                                             @endforeach
                                         </ul>
                                     </div>
-                                    <a class="link-see-more mt-5" data-bs-toggle="collapse" href="#moreMenu" role="button" aria-expanded="false" aria-controls="moreMenu" style="font-size: medium; color: orange;">See More</a>
+                                    <a class="link-see-more mt-5" data-bs-toggle="collapse" href="#moreMenu" role="button" aria-expanded="false" aria-controls="moreMenu" style="font-size: medium; color: orange;">@lang('public.see_more')</a>
                                 </div>
                             </div>
                         </div>
                         <!-- brand filter end -->
                         <!-- Supplier by Specification start -->
                         <div class="collection-collapse-block open">
-                            <h3 class="collapse-block-title">Supplier by Specification</h3>
+                            <h3 class="collapse-block-title">@lang('public.supplier_by_specification')</h3>
                             <br>
                             <div class="collection-collapse-block-content">
                                 <div class="content-slider mb-50">
@@ -90,26 +105,37 @@
                         <!-- Supplier by Specification end -->
                         <!-- Filter by Supplier start -->
                         <div class="collection-collapse-block border-0 open">
-                            <h3 class="collapse-block-title">Filter by Supplier</h3>
+                            <h3 class="collapse-block-title">@lang('public.filter_by_supplier')</h3>
                             <br>
                             <div class="collection-collapse-block-content">
                                 <form action="{{ route('all.vendors') }}" method="GET" enctype="multipart/form-data">
                                     <div class="widget widget-collapsible">
                                         <div class="widget-body">
-                                            <span>Filter: </span>
-                                            <button type="submit" class="btn btn-sm btn-primary" style="margin-left: 70px">Filter</button>
+                                            <span>@lang('public.filter'): </span>
+                                            <button type="submit" class="btn btn-sm btn-primary" style="margin-left: 70px">@lang('public.filter')</button>
                                         </div>
                                         <br>
                                         <ul class="list-checkbox">
                                             @php $checked = []; @endphp <!-- Initialize $checked -->
                                             @foreach($supplier as $eachsupplier)
-                                                <li style="margin-bottom: 5px;">
-                                                    <label class="cb-container" style="color: grey;">
-                                                        <input type="checkbox" name="brandFilter[]" value="{{ $eachsupplier->id }}" @if(in_array($eachsupplier->id,$checked)) checked @endif >
-                                                        <span class="text-small" style="margin-left: 10px;">{{ $eachsupplier->name }}</span>
-                                                        <span class="checkmark"></span>
-                                                    </label>
-                                                </li>
+                                            @if (app()->getLocale() == 'arab')
+                                            <li style="margin-bottom: 5px;">
+                                                <label class="cb-container" style="color: grey;">
+                                                    <input type="checkbox" name="brandFilter[]" value="{{ $eachsupplier->id }}" @if(in_array($eachsupplier->id,$checked)) checked @endif >
+                                                    <span class="text-small" style="margin-left: 10px;">{{ $eachsupplier->company_name_arabic }}</span>
+                                                    <span class="checkmark"></span>
+                                                </label>
+                                            </li>
+                                            @else
+                                            <li style="margin-bottom: 5px;">
+                                                <label class="cb-container" style="color: grey;">
+                                                    <input type="checkbox" name="brandFilter[]" value="{{ $eachsupplier->id }}" @if(in_array($eachsupplier->id,$checked)) checked @endif >
+                                                    <span class="text-small" style="margin-left: 10px;">{{ $eachsupplier->name }}</span>
+                                                    <span class="checkmark"></span>
+                                                </label>
+                                            </li>
+                                            @endif
+
                                             @endforeach
                                         </ul>
                                     </div>
@@ -155,10 +181,10 @@
                                                             @elseif ($vendor->platinum_vendor == 1)
                                                                 <img src="{{ asset('images/platinum.png') }}" style="width: 80px;">
                                                             @else
-                                                                <span class="big-deal mb-5" style="width: 80px; padding: 4px; padding-left: 26px;">Seller</span>
+                                                                <span class="big-deal mb-5" style="width: 80px; padding: 4px; padding-left: 26px;">@lang('public.seller')</span>
                                                             @endif
-                                                            <a class="btn btn-gray" href="{{ route('vendor.details', encrypt($vendor->id)) }}">{{ $productsCount }} Products</a>
-                                                            <p class="font-xs color-gray-500 mt-10">Member since {{ $vendor->member_since }}</p>
+                                                            <a class="btn btn-gray" href="{{ route('vendor.details', encrypt($vendor->id)) }}">{{ $productsCount }} @lang('public.products')</a>
+                                                            <p class="font-xs color-gray-500 mt-10">@lang('public.member_since') {{ $vendor->member_since }}</p>
                                                         </div>
                                                     </div>
                                                     <div class="card-bottom-vendor">
@@ -197,7 +223,7 @@
                                                 </div>
                                                 <div class="col-xl-6 col-md-6 col-sm-12">
                                                     <div class="product-search-count-bottom">
-                                                        <h5>Showing Products {{ $vendors->firstItem() }}-{{ $vendors->lastItem() }} of {{ $vendors->total() }} Result</h5>
+                                                        <h5>@lang('public.showing_products') {{ $vendors->firstItem() }}-{{ $vendors->lastItem() }} @lang('public.of') {{ $vendors->total() }} @lang('public.results')</h5>
                                                     </div>
                                                 </div>
                                             </div>
