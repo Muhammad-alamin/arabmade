@@ -8,14 +8,15 @@
     <div class="container-fluid">
         <div class="nk-content-inner">
             <div class="nk-content-body">
+                <br>
                 <div class="nk-block-head nk-block-head-sm">
                     <div class="nk-block-between g-3">
                         <div class="nk-block-head-content">
-                            <h3 class="nk-block-title page-title">Order / <strong class="text-primary small">Details</strong></h3>
+                            <h3 class="nk-block-title page-title">@lang('public.order') / <strong class="text-primary small">@lang('public.details')</strong></h3>
                         </div>
                         <div class="nk-block-head-content">
-                            <a href="{{route('vendor.order.index')}}" class="btn btn-outline-light bg-white d-none d-sm-inline-flex"><em class="icon ni ni-arrow-left"></em><span>Back</span></a>
-                            <a href="{{route('vendor.order.index')}}" class="btn btn-icon btn-outline-light bg-white d-inline-flex d-sm-none"><em class="icon ni ni-arrow-left"></em></a>
+                            <a href="{{ route('vendor.order.index') }}" class="btn btn-outline-light bg-white d-none d-sm-inline-flex"><em class="icon ni ni-arrow-left"></em><span>@lang('public.back')</span></a>
+                            <a href="{{ route('vendor.order.index') }}" class="btn btn-icon btn-outline-light bg-white d-inline-flex d-sm-none"><em class="icon ni ni-arrow-left"></em></a>
                         </div>
                     </div>
                 </div><!-- .nk-block-head -->
@@ -25,38 +26,38 @@
                             <div class="card-content">
                                 <ul class="nav nav-tabs nav-tabs-mb-icon nav-tabs-card">
                                     <li class="nav-item">
-                                        <a class="nav-link active"><em class="icon ni ni-product-circle"></em><span>Details</span></a>
+                                        <a class="nav-link active"><em class="icon ni ni-product-circle"></em><span>@lang('public.details')</span></a>
                                     </li>
                                 </ul><!-- .nav-tabs -->
                                 <div class="card-inner">
                                     <div class="nk-block">
                                         <div class="nk-block-head">
-                                            <h5 class="title">Order Details</h5>
+                                            <h5 class="title">@lang('public.order_details')</h5>
                                             <p></p>
                                         </div><!-- .nk-block-head -->
                                         <div class="profile-ud-list">
                                             <div class="profile-ud-item">
                                                 <div class="profile-ud wider">
-                                                    <span class="profile-ud-label">Order Id</span>
-                                                    <span class="profile-ud-value">{{$invoices->order_id}}</span>
+                                                    <span class="profile-ud-label">@lang('public.order_id')</span>
+                                                    <span class="profile-ud-value">{{ $invoices->order_id }}</span>
                                                 </div>
                                             </div>
                                             <div class="profile-ud-item">
                                                 <div class="profile-ud wider">
-                                                    <span class="profile-ud-label">Total amount</span>
-                                                    <span class="profile-ud-value">$ {{ number_format($invoices->total_product_price + $invoices->shipping_negotiate_amount,2) }}</span>
+                                                    <span class="profile-ud-label">@lang('public.total_amount')</span>
+                                                    <span class="profile-ud-value">$ {{ number_format($invoices->total_product_price + $invoices->shipping_negotiate_amount, 2) }}</span>
                                                 </div>
                                             </div>
                                             <div class="profile-ud-item">
                                                 <div class="profile-ud wider">
-                                                    <span class="profile-ud-label">Status</span>
-                                                    <span class="profile-ud-value">{{$invoices->status}}</span>
+                                                    <span class="profile-ud-label">@lang('public.status')</span>
+                                                    <span class="profile-ud-value">{{ $invoices->status }}</span>
                                                 </div>
                                             </div>
                                             <div class="profile-ud-item">
                                                 <div class="profile-ud wider">
-                                                    <span class="profile-ud-label">Customer name</span>
-                                                    <span class="profile-ud-value">{{$invoices->customer->name}}</span>
+                                                    <span class="profile-ud-label">@lang('public.customer_name')</span>
+                                                    <span class="profile-ud-value">{{ $invoices->customer->name }}</span>
                                                 </div>
                                             </div>
                                         </div><!-- .profile-ud-list -->
@@ -72,7 +73,7 @@
                             <div class="card-content">
                                 <ul class="nav nav-tabs nav-tabs-mb-icon nav-tabs-card">
                                     <li class="nav-item">
-                                        <a class="nav-link active"><em class="icon ni ni-product-circle"></em><span>Change order status</span></a>
+                                        <a class="nav-link active"><em class="icon ni ni-product-circle"></em><span>@lang('public.change_order_status')</span></a>
                                     </li>
                                 </ul><!-- .nav-tabs -->
                                 <div class="card">
@@ -80,27 +81,27 @@
                                         <form action="" method="">
                                             <div class="row">
                                                 <div class="col-md-3 mb-2">
-                                                    <form action="{{route('seller.order.change.status',[$invoices->id, \App\Models\Order::STATUS_PROCESSING])}}" method="post">
+                                                    <form action="{{ route('seller.order.change.status', [$invoices->id, \App\Models\Order::STATUS_PROCESSING]) }}" method="post">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-warning" onclick="return confirm('Are you confirm to Processing this order')">Processing</button>
+                                                        <button type="submit" class="btn btn-warning" onclick="return confirm('@lang('public.confirm_processing')')">@lang('public.processing')</button>
                                                     </form>
                                                 </div>
                                                 <div class="col-md-3 mb-2">
-                                                    <form action="{{route('seller.order.change.status',[$invoices->id, \App\Models\Order::STATUS_SHIPPED])}}" method="post">
+                                                    <form action="{{ route('seller.order.change.status', [$invoices->id, \App\Models\Order::STATUS_SHIPPED]) }}" method="post">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-info" onclick="return confirm('Are you confirm to Shipped this order')">Shipped</button>
+                                                        <button type="submit" class="btn btn-info" onclick="return confirm('@lang('public.confirm_shipped')')">@lang('public.shipped')</button>
                                                     </form>
                                                 </div>
                                                 <div class="col-md-3 mb-2">
-                                                    <form action="{{route('seller.order.change.status',[$invoices->id,\App\Models\Order::STATUS_DELIVERED])}}" method="post">
+                                                    <form action="{{ route('seller.order.change.status', [$invoices->id, \App\Models\Order::STATUS_DELIVERED]) }}" method="post">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-success" onclick="return confirm('Are you confirm to Delivered this order')">Delivered</button>
+                                                        <button type="submit" class="btn btn-success" onclick="return confirm('@lang('public.confirm_delivered')')">@lang('public.delivered')</button>
                                                     </form>
                                                 </div>
                                                 <div class="col-md-3 mb-2">
-                                                    <form action="{{route('seller.order.change.status',[$invoices->id, \App\Models\Order::STATUS_CANCELED])}}" method="post">
+                                                    <form action="{{ route('seller.order.change.status', [$invoices->id, \App\Models\Order::STATUS_CANCELED]) }}" method="post">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you confirm to Canceled this order')">Canceled</button>
+                                                        <button type="submit" class="btn btn-danger" onclick="return confirm('@lang('public.confirm_canceled')')">@lang('public.canceled')</button>
                                                     </form>
                                                 </div>
                                             </div>
@@ -123,24 +124,24 @@
 
                             <div class="invoice-wrap">
                                 <div class="invoice-brand text-center">
-                                    <img src="{{asset('front/assets/images/logo.png')}}" srcset="{{asset('front/assets/images/logo.png')}} 1x" alt="">
+                                    <img src="{{ asset('front/assets/images/logo.png') }}" srcset="{{ asset('front/assets/images/logo.png') }} 1x" alt="">
                                 </div>
                                 {{-- <div class="invoice-head">
                                     <div class="invoice-contact">
-                                        <span class="overline-title">Invoice To</span>
+                                        <span class="overline-title">@lang('public.invoice_to')</span>
                                         <div class="invoice-contact-info">
-                                            <h4 class="title">{{$invoices->customer->name}}</h4>
+                                            <h4 class="title">{{ $invoices->customer->name }}</h4>
                                             <ul class="list-plain">
-                                                <li><em class="icon ni ni-map-pin-fill"></em><span>{{$invoices->user->address}}<br>{{$invoices->user->city.' '.$invoices->user->zip.' '.$invoices->user->country}}</span></li>
-                                                <li><em class="icon ni ni-call-fill"></em><span>{{$invoices->user->mobile}}</span></li>
+                                                <li><em class="icon ni ni-map-pin-fill"></em><span>{{ $invoices->user->address }}<br>{{ $invoices->user->city.' '.$invoices->user->zip.' '.$invoices->user->country }}</span></li>
+                                                <li><em class="icon ni ni-call-fill"></em><span>{{ $invoices->user->mobile }}</span></li>
                                             </ul>
                                         </div>
                                     </div>
                                     <div class="invoice-desc">
-                                        <h3 class="title">Invoice</h3>
+                                        <h3 class="title">@lang('public.invoice')</h3>
                                         <ul class="list-plain">
-                                            <li class="invoice-id"><span>Invoice ID</span>:<span>{{time()}}</span></li>
-                                            <li class="invoice-date"><span>Date</span>:<span>{{date('d-m-Y')}}</span></li>
+                                            <li class="invoice-id"><span>@lang('public.invoice_id')</span>:<span>{{ time() }}</span></li>
+                                            <li class="invoice-date"><span>@lang('public.date')</span>:<span>{{ date('d-m-Y') }}</span></li>
                                         </ul>
                                     </div>
                                 </div><!-- .invoice-head --> --}}
@@ -150,12 +151,12 @@
                                         <table class="table table-striped">
                                             <thead>
                                                 <tr>
-                                                    <th>Product Name</th>
+                                                    <th>@lang('public.product_name')</th>
                                                     <th></th>
-                                                    <th>Colour</th>
-                                                    <th>Size</th>
-                                                    <th>Qty</th>
-                                                    <th>Amount</th>
+                                                    <th>@lang('public.colour')</th>
+                                                    <th>@lang('public.size')</th>
+                                                    <th>@lang('public.qty')</th>
+                                                    <th>@lang('public.amount')</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -173,7 +174,7 @@
                                                                 {{ $value }}
                                                             @endforeach
                                                         @else
-                                                            N/A
+                                                            @lang('public.n_a')
                                                         @endif
                                                     </td>
                                                     <td>
@@ -193,22 +194,22 @@
                                             <tfoot>
                                                 <tr>
                                                     <td colspan="4"></td>
-                                                    <td colspan="1">Subtotal</td>
+                                                    <td colspan="1">@lang('public.subtotal')</td>
                                                     <td>$ {{ number_format($invoices->total_product_price - $invoices->shipping_negotiate_amount) }}</td>
                                                 </tr>
                                                 <tr>
                                                     <td colspan="4"></td>
-                                                    <td colspan="1">Delivery fee</td>
+                                                    <td colspan="1">@lang('public.delivery_fee')</td>
                                                     <td>$ {{ number_format($invoices->shipping_negotiate_amount) }}</td>
                                                 </tr>
                                                 <tr>
                                                     <td colspan="4"></td>
-                                                    <td colspan="1">Grand Total</td>
+                                                    <td colspan="1">@lang('public.grand_total')</td>
                                                     <td>$ {{ number_format($invoices->total_product_price) }}</td>
                                                 </tr>
                                             </tfoot>
                                         </table>
-                                        <div class="nk-notes ff-italic fs-12px text-soft"> <strong>Terms and Conditions :</strong> {{ $invoices->message }} </div>
+                                        <div class="nk-notes ff-italic fs-12px text-soft"> <strong>@lang('public.terms_and_conditions') :</strong> {{ $invoices->message }} </div>
                                     </div>
                                 </div>
                                 @elseif(is_array(json_decode($invoices->product_name)))
@@ -217,12 +218,12 @@
                                         <table class="table table-striped">
                                             <thead>
                                                 <tr>
-                                                    <th>Product Name</th>
+                                                    <th>@lang('public.product_name')</th>
                                                     <th></th>
-                                                    <th>Colour</th>
-                                                    <th>Size</th>
-                                                    <th>Qty</th>
-                                                    <th>Amount</th>
+                                                    <th>@lang('public.colour')</th>
+                                                    <th>@lang('public.size')</th>
+                                                    <th>@lang('public.qty')</th>
+                                                    <th>@lang('public.amount')</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -262,22 +263,22 @@
                                             <tfoot>
                                                 <tr>
                                                     <td colspan="4"></td>
-                                                    <td colspan="1">Subtotal</td>
+                                                    <td colspan="1">@lang('public.subtotal')</td>
                                                     <td>$ {{ number_format($invoices->total_product_price - $invoices->shipping_negotiate_amount) }}</td>
                                                 </tr>
                                                 <tr>
                                                     <td colspan="4"></td>
-                                                    <td colspan="1">Delivery fee</td>
+                                                    <td colspan="1">@lang('public.delivery_fee')</td>
                                                     <td>$ {{ number_format($invoices->shipping_negotiate_amount) }}</td>
                                                 </tr>
                                                 <tr>
                                                     <td colspan="4"></td>
-                                                    <td colspan="1">Grand Total</td>
+                                                    <td colspan="1">@lang('public.grand_total')</td>
                                                     <td>$ {{ number_format($invoices->total_product_price) }}</td>
                                                 </tr>
                                             </tfoot>
                                         </table>
-                                        <div class="nk-notes ff-italic fs-12px text-soft"> <strong>Terms and Conditions :</strong> {{ $invoices->message }} </div>
+                                        <div class="nk-notes ff-italic fs-12px text-soft"> <strong>@lang('public.terms_and_conditions') :</strong> {{ $invoices->message }} </div>
                                     </div>
                                 </div>
                                 @else
@@ -286,12 +287,12 @@
                                         <table class="table table-striped">
                                             <thead>
                                                 <tr>
-                                                    <th>Product Name</th>
+                                                    <th>@lang('public.product_name')</th>
                                                     <th></th>
-                                                    <th>Colour</th>
-                                                    <th>Size</th>
-                                                    <th>Qty</th>
-                                                    <th>Amount</th>
+                                                    <th>@lang('public.colour')</th>
+                                                    <th>@lang('public.size')</th>
+                                                    <th>@lang('public.qty')</th>
+                                                    <th>@lang('public.amount')</th>
                                                 </tr>
                                             </thead>
                                             <?php
@@ -318,22 +319,22 @@
                                             <tfoot>
                                                 <tr>
                                                     <td colspan="4"></td>
-                                                    <td colspan="1">Subtotal</td>
+                                                    <td colspan="1">@lang('public.subtotal')</td>
                                                     <td>$ {{ number_format($invoices->total_product_price - $invoices->shipping_negotiate_amount) }}</td>
                                                 </tr>
                                                 <tr>
                                                     <td colspan="4"></td>
-                                                    <td colspan="1">Delivery fee</td>
+                                                    <td colspan="1">@lang('public.delivery_fee')</td>
                                                     <td>$ {{ number_format($invoices->shipping_negotiate_amount) }}</td>
                                                 </tr>
                                                 <tr>
                                                     <td colspan="4"></td>
-                                                    <td colspan="1">Grand Total</td>
+                                                    <td colspan="1">@lang('public.grand_total')</td>
                                                     <td>$ {{ number_format($invoices->total_product_price) }}</td>
                                                 </tr>
                                             </tfoot>
                                         </table>
-                                        <div class="nk-notes ff-italic fs-12px text-soft"> <strong>Terms and Conditions :</strong> {{ $invoices->message }} </div>
+                                        <div class="nk-notes ff-italic fs-12px text-soft"> <strong>@lang('public.terms_and_conditions') :</strong> {{ $invoices->message }} </div>
                                     </div>
                                 </div>
                                 @endif

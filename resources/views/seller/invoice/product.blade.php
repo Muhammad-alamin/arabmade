@@ -9,12 +9,14 @@
                 <div class="nk-content-body">
                     <div class="components-preview wide-md mx-auto">
                         <div class="nk-block nk-block-lg">
+                            <br>
+                            <br>
                             <div class="nk-block-between g-3">
                                 <div class="nk-block-head-content">
-                                    <h3 class="nk-block-title page-title">Product List</h3>
+                                    <h3 class="nk-block-title page-title">@lang('public.product_list')</h3>
                                 </div>
                                 <div class="nk-block-head-content">
-                                    <a href="{{ route('selller.create.custom.invoice')}}" class="btn btn-wider btn-primary"><span>Create Custom Invoice</span><em class="icon ni ni-arrow-right"></em></a>
+                                    <a href="{{ route('selller.create.custom.invoice')}}" class="btn btn-wider btn-primary"><span>@lang('public.create_custom_invoice')</span><em class="icon ni ni-arrow-right"></em></a>
                                 </div>
                             </div>
                             <br>
@@ -23,12 +25,12 @@
                                     <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
                                         <thead>
                                         <tr class="nk-tb-item nk-tb-head">
-                                            <th class="nk-tb-col"><span class="sub-text">Product name</span></th>
-                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Category name</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Brand name</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Price</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Stock</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Image</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">@lang('public.product_name')</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">@lang('public.category_name')</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">@lang('public.brand_name')</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">@lang('public.price')</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">@lang('public.stock')</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">@lang('public.image')</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                             </th>
                                         </tr>
@@ -65,8 +67,8 @@
                                                                 <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
                                                                 <div class="dropdown-menu dropdown-menu-right">
                                                                     <ul class="link-list-opt no-bdr">
-                                                                        {{-- <li><a href="{{route('admin.add.attributes',$product->id)}}"><em class="icon ni ni-eye"></em><span>Add Attributes</span></a></li> --}}
-                                                                        <li><a href="{{route('request.order.details',encrypt($product->id))}}"><em class="icon ni ni-eye"></em><span>Create an Invoice</span></a></li>
+                                                                        {{-- <li><a href="{{route('admin.add.attributes',$product->id)}}"><em class="icon ni ni-eye"></em><span>@lang('public.add_attributes')</span></a></li> --}}
+                                                                        <li><a href="{{route('request.order.details',encrypt($product->id))}}"><em class="icon ni ni-eye"></em><span>@lang('public.create_invoice')</span></a></li>
                                                                     </ul>
                                                                 </div>
                                                             </div>
@@ -89,6 +91,7 @@
     <!-- content @e -->
 
 @endsection
+
 <script>
     import App from "../../../../public/js/app";
     export default {

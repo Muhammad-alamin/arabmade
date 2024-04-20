@@ -2,7 +2,8 @@
 <div class="nk-footer">
     <div class="container-fluid">
         <div class="nk-footer-wrap">
-            <div class="nk-footer-copyright"> &copy; <script>document.write(new Date().getFullYear());</script> All rights reserved. <a href="https://www.kraftyee.com/" target="_blank">Kraftyee.com</a>
+            <div class="nk-footer-copyright">
+                &copy; <script>document.write(new Date().getFullYear());</script> @lang('public.all_rights_reserved') <a href="https://www.arabmade.com/" target="_blank">Arab Made.com</a>
             </div>
             <div class="nk-footer-links">
                 <ul class="nav nav-sm">
@@ -12,4 +13,5 @@
         </div>
     </div>
 </div>
+
 <!-- footer @e -->

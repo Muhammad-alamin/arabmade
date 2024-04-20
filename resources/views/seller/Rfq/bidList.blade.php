@@ -3,53 +3,52 @@
 @section('content')
 
     <!-- content @s -->
-    <div class="nk-content ">
-        <div class="container-fluid">
-            <div class="nk-content-inner">
-                <div class="nk-content-body">
-                    <div class="components-preview wide-md mx-auto">
-                        <div class="nk-block nk-block-lg">
-                            <div class="nk-block-head">
-                                <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Bidding List</h4>
-                                </div>
+<div class="nk-content ">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <div class="components-preview wide-md mx-auto">
+                    <div class="nk-block nk-block-lg">
+                        <div class="nk-block-head">
+                            <div class="nk-block-head-content">
+                                <h4 class="nk-block-title">@lang('public.bidding_list')</h4>
                             </div>
-                            @if(Session::has('success'))
-                                    <div class="alert alert-success alert-block">
-                                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                        <strong>{{ session('success') }}</strong>
-                                    </div>
-                            @elseif(Session::has('warning'))
-                                    <div class="alert alert-danger alert-block">
-                                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                        <strong>{{ session('warning') }}</strong>
-                                    </div>
-                            @endif
-                            @if(Session::has('error'))
-                                <div class="alert alert-danger alert-block">
-                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                    <strong>{{ session('error') }}</strong>
-                                </div>
-                            @endif
-                            <div class="card card-preview">
-                                <div class="card-inner">
-                                    <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
-                                        <thead>
+                        </div>
+                        @if(Session::has('success'))
+                        <div class="alert alert-success alert-block">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <strong>{{ session('success') }}</strong>
+                        </div>
+                        @elseif(Session::has('warning'))
+                        <div class="alert alert-danger alert-block">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <strong>{{ session('warning') }}</strong>
+                        </div>
+                        @endif
+                        @if(Session::has('error'))
+                        <div class="alert alert-danger alert-block">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <strong>{{ session('error') }}</strong>
+                        </div>
+                        @endif
+                        <div class="card card-preview">
+                            <div class="card-inner">
+                                <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
+                                    <thead>
                                         <tr class="nk-tb-item nk-tb-head">
-                                            <th class="nk-tb-col"><span class="sub-text">Product name</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Created at</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Product Image</span></th>
-                                            <th class="nk-tb-col nk-tb-col-tools text-right">
-                                            </th>
+                                            <th class="nk-tb-col"><span class="sub-text">@lang('public.product_name')</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">@lang('public.created_at')</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">@lang('public.product_image')</span></th>
+                                            <th class="nk-tb-col nk-tb-col-tools text-right"></th>
                                         </tr>
-                                        </thead>
-                                        <tbody>
+                                    </thead>
+                                    <tbody>
                                         @foreach($rfqs as $key=>$rfq )
                                         <tr class="nk-tb-item">
                                             <td class="nk-tb-col">
@@ -64,42 +63,42 @@
                                             </td>
                                             @if (isset($rfq->product->product_thumbnail_image))
                                             <td class="nk-tb-col tb-col-lg">
-                                                <a href="{{ asset('images/products/' . $rfq->product->product_thumbnail_image) }}" target="_blank">View File</a>
+                                                <a href="{{ asset('images/products/' . $rfq->product->product_thumbnail_image) }}" target="_blank">@lang('public.view_file')</a>
                                             </td>
                                             @else
                                             N\A
                                             @endif
-                                                <td class="nk-tb-col nk-tb-col-tools">
-                                                    <ul class="nk-tb-actions gx-1">
-                                                        <li>
-                                                            <div class="drodown">
-                                                                <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
-                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                    <ul class="link-list-opt no-bdr">
-                                                                        {{-- <li><a href="{{route('admin.add.attributes',$product->id)}}"><em class="icon ni ni-eye"></em><span>Add Attributes</span></a></li> --}}
-                                                                        {{-- <li><a href="{{route('request.order.details',encrypt($eachRequest->id))}}"><em class="icon ni ni-eye"></em><span>View Details</span></a></li> --}}
-                                                                        <li><a href="{{ URL('/chatify/'.$rfq->rfq_customer_id)}}" target="_blank"><em class="icon ni ni-edit"></em><span>Contact Customer</span></a></li>
-                                                                        <li><a href="{{route('seller.bid.delete', encrypt($rfq->id))}}"  onclick="return confirm('Are You Confirm to Delete?')"><em class="icon ni ni-eye"></em><span>Delete</span></a></li>
-                                                                    </ul>
-                                                                </div>
+                                            <td class="nk-tb-col nk-tb-col-tools">
+                                                <ul class="nk-tb-actions gx-1">
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
+                                                            <div class="dropdown-menu dropdown-menu-right">
+                                                                <ul class="link-list-opt no-bdr">
+                                                                    {{-- <li><a href="{{route('admin.add.attributes',$product->id)}}"><em class="icon ni ni-eye"></em><span>Add Attributes</span></a></li> --}}
+                                                                    {{-- <li><a href="{{route('request.order.details',encrypt($eachRequest->id))}}"><em class="icon ni ni-eye"></em><span>View Details</span></a></li> --}}
+                                                                    <li><a href="{{ URL('/chatify/'.$rfq->rfq_customer_id)}}" target="_blank"><em class="icon ni ni-edit"></em><span>@lang('public.contact_customer')</span></a></li>
+                                                                    <li><a href="{{route('seller.bid.delete', encrypt($rfq->id))}}" onclick="return confirm('@lang('public.confirm_delete')')"><em class="icon ni ni-eye"></em><span>@lang('public.delete')</span></a></li>
+                                                                </ul>
                                                             </div>
-                                                        </li>
-                                                    </ul>
-                                                </td>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </td>
                                         </tr><!-- .nk-tb-item  -->
                                         @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div><!-- .card-preview -->
-                        </div> <!-- nk-block -->
-
-                    </div><!-- .components-preview -->
-                </div>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div><!-- .card-preview -->
+                    </div> <!-- nk-block -->
+                </div><!-- .components-preview -->
             </div>
         </div>
     </div>
-    <!-- content @e -->
+</div>
+<!-- content @e -->
+
 
 @endsection
 <script>

@@ -1,62 +1,63 @@
 @extends('seller.layouts.master')
 
 @section('content')
-
+<br>
     <!-- content @s -->
-    <div class="nk-content ">
-        <div class="container-fluid">
-            <div class="nk-content-inner">
-                <div class="nk-content-body">
-                    <div class="components-preview wide-md mx-auto">
-                        <div class="nk-block nk-block-lg">
-                            <div class="col-lg-8">
-                                <div class="card">
-                                    @if(session('success'))
-                                        <div class="alert alert-danger">
-                                            {{session()->get('success')}}
-                                        </div>
-                                    @endif
-                                    <div class="card-inner">
-                                        <form action="{{route('seller.bid.store')}}" method="post" class="gy-3" enctype="multipart/form-data">
-                                            @csrf
-                                            <div class="row g-3 align-center">
-                                                <div class="col-lg-10">
-                                                    <div class="form-group">
-                                                        <label class="form-label">Bid this Quotation with your Product                                                        </label>
-                                                        <div class="form-control-wrap ">
-                                                            <div class="form-control-select">
-                                                                <select class="form-control" id="default-06" name="product_id" id="product_id">
-                                                                    <option selected="" disabled="" >Select Product</option>
-                                                                    @foreach($products as $key=>$product)
-                                                                        <option  value="{{$product->id}}">{{$product->product_name}}</option>
-                                                                    @endforeach
-                                                                </select>
-                                                                @error('product_id')<i class="text-danger">{{$message}}</i>@enderror
-                                                            </div>
+<div class="nk-content ">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <div class="components-preview wide-md mx-auto">
+                    <div class="nk-block nk-block-lg">
+                        <div class="col-lg-8">
+                            <div class="card">
+                                @if(session('success'))
+                                    <div class="alert alert-danger">
+                                        {{ session('success') }}
+                                    </div>
+                                @endif
+                                <div class="card-inner">
+                                    <form action="{{ route('seller.bid.store') }}" method="post" class="gy-3" enctype="multipart/form-data">
+                                        @csrf
+                                        <div class="row g-3 align-center">
+                                            <div class="col-lg-10">
+                                                <div class="form-group">
+                                                    <label class="form-label">@lang('public.bid_this_quotation_with_your_product')</label>
+                                                    <div class="form-control-wrap ">
+                                                        <div class="form-control-select">
+                                                            <select class="form-control" id="default-06" name="product_id" id="product_id">
+                                                                <option selected disabled>@lang('public.select_product')</option>
+                                                                @foreach($products as $key=>$product)
+                                                                    <option value="{{ $product->id }}">{{ $product->product_name }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            @error('product_id')<i class="text-danger">{{ $message }}</i>@enderror
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <input type="hidden" name="rfq_id" value="{{ $rfqs->id }}">
-                                            <input type="hidden" name="customer_id" value="{{ $rfqs->customer_id }}">
-                                            <div class="row g-3">
-                                                <div class="col-lg-10">
-                                                    <div class="form-group mt-2">
-                                                        <button type="submit" class="btn btn-lg btn-primary">Submit</button>
-                                                    </div>
+                                        </div>
+                                        <input type="hidden" name="rfq_id" value="{{ $rfqs->id }}">
+                                        <input type="hidden" name="customer_id" value="{{ $rfqs->customer_id }}">
+                                        <div class="row g-3">
+                                            <div class="col-lg-10">
+                                                <div class="form-group mt-2">
+                                                    <button type="submit" class="btn btn-lg btn-primary">@lang('public.submit')</button>
                                                 </div>
                                             </div>
-                                        </form>
-                                    </div>
-                                </div><!-- card -->
-                            </div>
-                        </div><!-- .nk-block -->
-                    </div><!-- .components-preview -->
-                </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div><!-- card -->
+                        </div>
+                    </div><!-- .nk-block -->
+                </div><!-- .components-preview -->
             </div>
         </div>
     </div>
-    <!-- content @e -->
+</div>
+<!-- content @e -->
+
 
 @endsection
 <script

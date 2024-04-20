@@ -5,10 +5,12 @@
         <div class="container-fluid">
             <div class="nk-content-inner">
                 <div class="nk-content-body">
+                    <br>
+                    <br>
                     <div class="nk-block-head nk-block-head-sm">
                         <div class="nk-block-between">
                             <div class="nk-block-head-content">
-                                <h4 class="nk-block-title page-title">Dashboard</h4>
+                                <h4 class="nk-block-title page-title">@lang('public.dashboard')</h4>
                             </div><!-- .nk-block-head-content -->
                         </div><!-- .nk-block-between -->
                     </div><!-- .nk-block-head -->
@@ -19,7 +21,7 @@
                                     <div class="card-body">
                                         <div class="row align-items-center">
                                             <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Today Sale</div>
+                                                <div class="text-xs font-weight-bold text-uppercase mb-1">@lang('public.today_sale')</div>
                                                 <div class="h5 mb-0 font-weight-bold text-gray-800">$ {{number_format($today_sale)}}</div>
                                                 <div class="mt-2 mb-0 text-muted text-xs">
                                                     <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
@@ -38,7 +40,7 @@
                                     <div class="card-body">
                                         <div class="row align-items-center">
                                             <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Today Orders</div>
+                                                <div class="text-xs font-weight-bold text-uppercase mb-1">@lang('public.today_orders')</div>
                                                 <div class="h5 mb-0 font-weight-bold text-gray-800">{{$today_orders}}</div>
                                                 <div class="mt-2 mb-0 text-muted text-xs">
                                                     <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
@@ -57,8 +59,8 @@
                                     <div class="card-body">
                                         <div class="row align-items-center">
                                             <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Total Product</div>
-                                                        <div class="h5 mb-0 font-weight-bold text-gray-800" style="color: green">{{$total_products}}</div>
+                                                <div class="text-xs font-weight-bold text-uppercase mb-1">@lang('public.total_product')</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800" style="color: green">{{$total_products}}</div>
                                                 <div class="mt-2 mb-0 text-muted text-xs">
                                                     <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
                                                     <span></span>
@@ -76,7 +78,7 @@
                                     <div class="card-body">
                                         <div class="row align-items-center">
                                             <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Total Order Request</div>
+                                                <div class="text-xs font-weight-bold text-uppercase mb-1">@lang('public.total_order_request')</div>
                                                 <div class="h5 mb-0 font-weight-bold text-gray-800" style="color: red">{{$order_req_today}}</div>
                                                 <div class="mt-2 mb-0 text-muted text-xs">
                                                     <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
@@ -98,10 +100,10 @@
                                                 <div class="card-inner">
                                                     <div class="card-title-group align-start pb-3 g-2">
                                                         <div class="card-title">
-                                                            <h6 class="title">Monthly Report</h6>
+                                                            <h6 class="title">@lang('public.monthly_report')</h6>
                                                         </div>
                                                         <div class="card-tools">
-                                                            <em class="card-hint icon ni ni-help" data-toggle="tooltip" data-placement="left" title="Users of this month"></em>
+                                                            <em class="card-hint icon ni ni-help" data-toggle="tooltip" data-placement="left" title="@lang('public.users_of_this_month')"></em>
                                                         </div>
                                                     </div>
                                                     <div class="">
@@ -117,7 +119,7 @@
                                                 <div class="card-inner pb-0">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Order Status</h6>
+                                                            <h6 class="title">@lang('public.order_status')</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">
@@ -138,7 +140,7 @@
                                         <div class="card-inner">
                                             <div class="card-title-group mb-3">
                                                 <div class="card-title">
-                                                    <h6 class="title">Yearly Sales</h6>
+                                                    <h6 class="title">@lang('public.yearly_sales')</h6>
                                                 </div>
                                             </div>
                                             <div id="area_chart" style="width: 100%; height: 300px;"></div>
@@ -152,6 +154,7 @@
             </div>
         </div>
     </div>
+
     <!-- content @e -->
     <script type="text/javascript">
         google.charts.load("current", {packages:["corechart"]});

@@ -11,17 +11,17 @@
                         <div class="nk-block nk-block-lg">
                             <div class="nk-block-head">
                                 <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Verification List</h4>
+                                    <h4 class="nk-block-title">@lang('public.verification_list')</h4>
                                     <div class="nk-block-des">
                                     </div>
                                 </div>
                             </div>
                             @if(session('warning'))
                                 <div class="alert alert-danger">
-                                    <p>Admin approved your brand . Take a few minutes or contact with us, when your data is Unapproved you are able to changes any data</p>
-                                    <p>Contact: 0187889797797</p>
-                                    <p>Email: demo@gmail.com</p>
-                                    <a href="{{route('brand.index')}}" class="text-success">Retry</a>
+                                    <p>@lang('public.admin_approved_brand')</p>
+                                    <p>@lang('public.contact_info'): 0187889797797</p>
+                                    <p>@lang('public.email_info'): demo@gmail.com</p>
+                                    <a href="{{route('brand.index')}}" class="text-success">@lang('public.retry')</a>
                                 </div>
                             @endif
                             @if(Session::has('success'))
@@ -45,12 +45,12 @@
                                     <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
                                         <thead>
                                         <tr class="nk-tb-item nk-tb-head">
-                                            <th class="nk-tb-col"><span class="sub-text">Name</span></th>
-                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">GST Number</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">IEC Code</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">GST Certificate file</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Varification Badge</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Status</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">@lang('public.name')</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">@lang('public.gst_number')</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">@lang('public.iec_code')</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">@lang('public.gst_certificate_file')</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">@lang('public.verification_badge')</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">@lang('public.status')</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                         </tr>
                                         </thead>
@@ -78,7 +78,7 @@
                                             </td>
                                             @if ($user->business_info_file)
                                             <td class="nk-tb-col tb-col-md">
-                                                <a href="{{ asset('images/file/' . $user->business_info_file) }}" target="_blank">View File</a>
+                                                <a href="{{ asset('images/file/' . $user->business_info_file) }}" target="_blank">@lang('public.view_file')</a>
                                             </td>
                                             @else
                                             N/A
@@ -89,14 +89,14 @@
                                                 @elseif ($user->user->platinum_vendor == 1)
                                                 <img src="{{ asset('images/platinum.png') }}" style="width: 80px;">
                                                 @else
-                                                <span class="big-deal mb-5" style="width: 80px; padding: 4px; padding-left: 26px;">Seller</span>
+                                                <span class="big-deal mb-5" style="width: 80px; padding: 4px; padding-left: 26px;">@lang('public.seller')</span>
                                                 @endif
                                             </td>
                                             <td class="nk-tb-col tb-col-md">
                                                 @if ($user->verification_status == 'Unapproved')
-                                                <span class="badge rounded-pill text-white bg-warning">Pending</span>
+                                                <span class="badge rounded-pill text-white bg-warning">@lang('public.pending')</span>
                                                 @else
-                                                <span class="badge rounded-pill text-white bg-secondary">Approved</span>
+                                                <span class="badge rounded-pill text-white bg-secondary">@lang('public.approved')</span>
                                                 @endif
                                             </td>
                                             <td class="nk-tb-col nk-tb-col-tools">
@@ -106,7 +106,7 @@
                                                             <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
-                                                                    <li><a href="{{ route('seller.Account-info.verification.edit', ['id' => encrypt($user->id)]) }}"><em class="icon ni ni-edit"></em><span>Edit</span></a></li>
+                                                                    <li><a href="{{ route('seller.Account-info.verification.edit', ['id' => encrypt($user->id)]) }}"><em class="icon ni ni-edit"></em><span>@lang('public.edit')</span></a></li>
                                                                 </ul>
                                                             </div>
                                                         </div>
@@ -125,5 +125,6 @@
         </div>
     </div>
     <!-- content @e -->
+
 
 @endsection
