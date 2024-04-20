@@ -530,6 +530,10 @@ Route::get('front/trade_assurance/{id}',[HomeController::class,'TradeAssuranceCo
 Route::get('contact/us',[HomeController::class,'contactPage'])->name('contact');
 Route::post('contact/us/store',[HomeController::class,'contactStore'])->name('contact.store');
 
+//track order
+Route::get('track-order',[HomeController::class,'trackOrderView'])->name('trackOrder');
+Route::get('track/order/status',[HomeController::class,'trackOrder'])->name('track.order.search');
+
 //front customer account
 Route::middleware(['auth','prevent-back-history'])->group(function (){
 

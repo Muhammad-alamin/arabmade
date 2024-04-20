@@ -35,6 +35,7 @@
                 <div class="col-lg-6 text-end">
                     <ul class="header-dropdown">
                         <li class="mobile-wishlist"><a href="{{ route('wishlist') }}"><i class="fa fa-heart" aria-hidden="true"></i>@lang('public.wishlist')</a></li>
+                        <a href="{{ route('trackOrder') }}"><li><i class="fa fa-truck" aria-hidden="true"></i>Track Order</li></a>
                         <div class="lngg">
                             <select onChange="top.location.href=this.options[this.selectedIndex].value;" class="selectpicker" data-width="fit">
                                 @if(app()->getLocale() == 'en')

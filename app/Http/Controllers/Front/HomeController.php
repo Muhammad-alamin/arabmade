@@ -974,4 +974,21 @@ public function autocompleteSearch(Request $request){
         return redirect()->back();
      }
 
+     public function trackOrderView(){
+        return view('front.track-order.search');
+     }
+
+     public function trackOrder(Request $request){
+
+        $order_num =  Order::with(['customer','products'])
+        ->where('order_id',$request->order_num)->first();
+
+        if(isset($order_num)){
+            return view('front.track-order.details',compact('order_num'));
+        }
+        else{
+            return view('front.track-order.emptyTrackOrder');
+        }
+    }
+
 }
