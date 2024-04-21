@@ -534,6 +534,11 @@ Route::post('contact/us/store',[HomeController::class,'contactStore'])->name('co
 Route::get('track-order',[HomeController::class,'trackOrderView'])->name('trackOrder');
 Route::get('track/order/status',[HomeController::class,'trackOrder'])->name('track.order.search');
 
+//store country in session
+
+Route::post('/store-country', [HomeController::class,'storeCountry'])->name('store.country');
+
+
 //front customer account
 Route::middleware(['auth','prevent-back-history'])->group(function (){
 

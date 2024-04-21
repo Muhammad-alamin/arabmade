@@ -40,11 +40,28 @@ class HomeController extends Controller
         $data['categories'] = Category::all();
         $data['subCategories'] = ParentSubCategory::all();
         $data['sliders'] = Slider::all();
-        $data['featured_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('featured_products',1)->limit(4)->get();
+        
+        $selectedCountry = session()->get('selected_country'); // Get the selected country from the session
 
-       $data['best_selling_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('best_selling_products',1)->limit(4)->get();
+        // Fetch products based on the selected country
+        $data['featured_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])
+                                            ->where('featured_products', 1)
+                                            ->where('product_country', $selectedCountry)
+                                            ->limit(4)
+                                            ->get();
 
-       $data['popular_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('popular_products',1)->limit(4)->get();
+        $data['best_selling_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])
+                                                ->where('best_selling_products', 1)
+                                                ->where('product_country', $selectedCountry)
+                                                ->limit(4)
+                                                ->get();
+
+        $data['popular_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])
+                                            ->where('popular_products', 1)
+                                            ->where('product_country', $selectedCountry)
+                                            ->limit(4)
+                                            ->get();
+
         $products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->get();
         return view("front.home",$data , compact('products'));
     }
@@ -989,6 +1006,17 @@ public function autocompleteSearch(Request $request){
         else{
             return view('front.track-order.emptyTrackOrder');
         }
+    }
+
+    public function storeCountry(Request $request)
+    {
+        // Get the selected country from the form submission
+        $selectedCountry = $request->input('product_country');
+
+        // Store the selected country in the session
+        $request->session()->put('selected_country', $selectedCountry);
+
+        return redirect()->back(); // Redirect back to the previous page
     }
 
 }

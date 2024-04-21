@@ -110,6 +110,266 @@
                                                         </div>
                                                     </div>
                                                 </div>
+                                                <div class="col-lg-6">
+                                                    <div class="form-group">
+                                                        <label for="country" class="form-label">@lang('public.country')</label>
+                                                        <select class="form-control font-sm select-style1 color-gray-700"  name="product_country">
+                                                            <option value="" disabled>@lang('public.country')</option>
+                                                            <option value="Afghanistan" {{ old('product_country', $product->product_country) == 'Afghanistan' ? 'selected' : '' }}>Afghanistan</option>
+                                                            <option value="Åland Islands" {{ old('product_country', $product->product_country) == 'Åland Islands' ? 'selected' : '' }}>Åland Islands</option>
+                                                            <option value="Albania" {{ old('product_country', $product->product_country) == 'Albania' ? 'selected' : '' }}>Albania</option>
+                                                            <option value="Algeria" {{ old('product_country', $product->product_country) == 'Algeria' ? 'selected' : '' }}>Algeria</option>
+                                                            <option value="American Samoa" {{ old('product_country', $product->product_country) == 'American Samoa' ? 'selected' : '' }}>American Samoa</option>
+                                                            <option value="Andorra" {{ old('product_country', $product->product_country) == 'Andorra' ? 'selected' : '' }}>Andorra</option>
+                                                            <option value="Angola" {{ old('product_country', $product->product_country) == 'Angola' ? 'selected' : '' }}>Angola</option>
+                                                            <option value="Anguilla" {{ old('product_country', $product->product_country) == 'Anguilla' ? 'selected' : '' }}>Anguilla</option>
+                                                            <option value="Antarctica" {{ old('product_country', $product->product_country) == 'Antarctica' ? 'selected' : '' }}>Antarctica</option>
+                                                            <option value="Antigua and Barbuda" {{ old('product_country', $product->product_country) == 'Antigua and Barbuda' ? 'selected' : '' }}>Antigua and Barbuda</option>
+                                                            <option value="Argentina" {{ old('product_country', $product->product_country) == 'Argentina' ? 'selected' : '' }}>Argentina</option>
+                                                            <option value="Armenia" {{ old('product_country', $product->product_country) == 'Armenia' ? 'selected' : '' }}>Armenia</option>
+                                                            <option value="Aruba" {{ old('product_country', $product->product_country) == 'Aruba' ? 'selected' : '' }}>Aruba</option>
+                                                            <option value="Australia" {{ old('product_country', $product->product_country) == 'Australia' ? 'selected' : '' }}>Australia</option>
+                                                            <option value="Austria" {{ old('product_country', $product->product_country) == 'Austria' ? 'selected' : '' }}>Austria</option>
+                                                            <option value="Azerbaijan" {{ old('product_country', $product->product_country) == 'Azerbaijan' ? 'selected' : '' }}>Azerbaijan</option>
+                                                            <option value="Bahamas" {{ old('product_country', $product->product_country) == 'Bahamas' ? 'selected' : '' }}>Bahamas</option>
+                                                            <option value="Bahrain" {{ old('product_country', $product->product_country) == 'Bahrain' ? 'selected' : '' }}>Bahrain</option>
+                                                            <option value="Bangladesh" {{ old('product_country', $product->product_country) == 'Bangladesh' ? 'selected' : '' }}>Bangladesh</option>
+                                                            <option value="Barbados" {{ old('product_country', $product->product_country) == 'Barbados' ? 'selected' : '' }}>Barbados</option>
+                                                            <option value="Belarus" {{ old('product_country', $product->product_country) == 'Belarus' ? 'selected' : '' }}>Belarus</option>
+                                                            <option value="Belgium" {{ old('product_country', $product->product_country) == 'Belgium' ? 'selected' : '' }}>Belgium</option>
+                                                            <option value="Belize" {{ old('product_country', $product->product_country) == 'Belize' ? 'selected' : '' }}>Belize</option>
+                                                            <option value="Benin" {{ old('product_country', $product->product_country) == 'Benin' ? 'selected' : '' }}>Benin</option>
+                                                            <option value="Bermuda" {{ old('product_country', $product->product_country) == 'Bermuda' ? 'selected' : '' }}>Bermuda</option>
+                                                            <option value="Bhutan" {{ old('product_country', $product->product_country) == 'Bhutan' ? 'selected' : '' }}>Bhutan</option>
+                                                            <option value="Bolivia" {{ old('product_country', $product->product_country) == 'Bolivia' ? 'selected' : '' }}>Bolivia</option>
+                                                            <option value="Bosnia and Herzegovina" {{ old('product_country', $product->product_country) == 'Bosnia and Herzegovina' ? 'selected' : '' }}>Bosnia and Herzegovina</option>
+                                                            <option value="Botswana" {{ old('product_country', $product->product_country) == 'Botswana' ? 'selected' : '' }}>Botswana</option>
+                                                            <option value="Bouvet Island" {{ old('product_country', $product->product_country) == 'Bouvet Island' ? 'selected' : '' }}>Bouvet Island</option>
+                                                            <option value="Brazil" {{ old('product_country', $product->product_country) == 'Brazil' ? 'selected' : '' }}>Brazil</option>
+                                                            <option value="British Indian Ocean Territory" {{ old('product_country', $product->product_country) == 'British Indian Ocean Territory' ? 'selected' : '' }}>British Indian Ocean Territory</option>
+                                                            <option value="Brunei Darussalam" {{ old('product_country', $product->product_country) == 'Brunei Darussalam' ? 'selected' : '' }}>Brunei Darussalam</option>
+                                                            <option value="Bulgaria" {{ old('product_country', $product->product_country) == 'Bulgaria' ? 'selected' : '' }}>Bulgaria</option>
+                                                            <option value="Burkina Faso" {{ old('product_country', $product->product_country) == 'Burkina Faso' ? 'selected' : '' }}>Burkina Faso</option>
+                                                            <option value="Burundi" {{ old('product_country', $product->product_country) == 'Burundi' ? 'selected' : '' }}>Burundi</option>
+                                                            <option value="Cambodia" {{ old('product_country', $product->product_country) == 'Cambodia' ? 'selected' : '' }}>Cambodia</option>
+                                                            <option value="Cameroon" {{ old('product_country', $product->product_country) == 'Cameroon' ? 'selected' : '' }}>Cameroon</option>
+                                                            <option value="Canada" {{ old('product_country', $product->product_country) == 'Canada' ? 'selected' : '' }}>Canada</option>
+                                                            <option value="Cape Verde" {{ old('product_country', $product->product_country) == 'Cape Verde' ? 'selected' : '' }}>Cape Verde</option>
+                                                            <option value="Cayman Islands" {{ old('product_country', $product->product_country) == 'Cayman Islands' ? 'selected' : '' }}>Cayman Islands</option>
+                                                            <option value="Central African Republic" {{ old('product_country', $product->product_country) == 'Central African Republic' ? 'selected' : '' }}>Central African Republic</option>
+                                                            <option value="Chad" {{ old('product_country', $product->product_country) == 'Chad' ? 'selected' : '' }}>Chad</option>
+                                                            <option value="Chile" {{ old('product_country', $product->product_country) == 'Chile' ? 'selected' : '' }}>Chile</option>
+                                                            <option value="China" {{ old('product_country', $product->product_country) == 'China' ? 'selected' : '' }}>China</option>
+                                                            <option value="Christmas Island" {{ old('product_country', $product->product_country) == 'Christmas Island' ? 'selected' : '' }}>Christmas Island</option>
+                                                            <option value="Cocos (Keeling) Islands" {{ old('product_country', $product->product_country) == 'Cocos (Keeling) Islands' ? 'selected' : '' }}>Cocos (Keeling) Islands</option>
+                                                            <option value="Colombia" {{ old('product_country', $product->product_country) == 'Colombia' ? 'selected' : '' }}>Colombia</option>
+                                                            <option value="Comoros" {{ old('product_country', $product->product_country) == 'Comoros' ? 'selected' : '' }}>Comoros</option>
+                                                            <option value="Congo" {{ old('product_country', $product->product_country) == 'Congo' ? 'selected' : '' }}>Congo</option>
+                                                            <option value="Congo, The Democratic Republic of The" {{ old('product_country', $product->product_country) == 'Congo, The Democratic Republic of The' ? 'selected' : '' }}>Congo, The Democratic Republic of The</option>
+                                                            <option value="Cook Islands" {{ old('product_country', $product->product_country) == 'Cook Islands' ? 'selected' : '' }}>Cook Islands</option>
+                                                            <option value="Costa Rica" {{ old('product_country', $product->product_country) == 'Costa Rica' ? 'selected' : '' }}>Costa Rica</option>
+                                                            <option value="Cote Divoire" {{ old('product_country', $product->product_country) == 'Cote Divoire' ? 'selected' : '' }}>Cote D'ivoire</option>
+                                                            <option value="Croatia" {{ old('product_country', $product->product_country) == 'Croatia' ? 'selected' : '' }}>Croatia</option>
+                                                            <option value="Cuba" {{ old('product_country', $product->product_country) == 'Cuba' ? 'selected' : '' }}>Cuba</option>
+                                                            <option value="Cyprus" {{ old('product_country', $product->product_country) == 'Cyprus' ? 'selected' : '' }}>Cyprus</option>
+                                                            <option value="Czech Republic" {{ old('product_country', $product->product_country) == 'Czech Republic' ? 'selected' : '' }}>Czech Republic</option>
+
+                                                            <option value="Denmark" {{ old('product_country', $product->product_country) == 'Denmark' ? 'selected' : '' }}>Denmark</option>
+                                                            <option value="Djibouti" {{ old('product_country', $product->product_country) == 'Djibouti' ? 'selected' : '' }}>Djibouti</option>
+                                                            <option value="Dominica" {{ old('product_country', $product->product_country) == 'Dominica' ? 'selected' : '' }}>Dominica</option>
+                                                            <option value="Dominican Republic" {{ old('product_country', $product->product_country) == 'Dominican Republic' ? 'selected' : '' }}>Dominican Republic</option>
+                                                            <option value="Ecuador" {{ old('product_country', $product->product_country) == 'Ecuador' ? 'selected' : '' }}>Ecuador</option>
+                                                            <option value="Egypt" {{ old('product_country', $product->product_country) == 'Egypt' ? 'selected' : '' }}>Egypt</option>
+                                                            <option value="El Salvador" {{ old('product_country', $product->product_country) == 'El Salvador' ? 'selected' : '' }}>El Salvador</option>
+                                                            <option value="Equatorial Guinea" {{ old('product_country', $product->product_country) == 'Equatorial Guinea' ? 'selected' : '' }}>Equatorial Guinea</option>
+                                                            <option value="Eritrea" {{ old('product_country', $product->product_country) == 'Eritrea' ? 'selected' : '' }}>Eritrea</option>
+                                                            <option value="Estonia" {{ old('product_country', $product->product_country) == 'Estonia' ? 'selected' : '' }}>Estonia</option>
+                                                            <option value="Ethiopia" {{ old('product_country', $product->product_country) == 'Ethiopia' ? 'selected' : '' }}>Ethiopia</option>
+                                                            <option value="Falkland Islands (Malvinas)" {{ old('product_country', $product->product_country) == 'Falkland Islands (Malvinas)' ? 'selected' : '' }}>Falkland Islands (Malvinas)</option>
+                                                            <option value="Faroe Islands" {{ old('product_country', $product->product_country) == 'Faroe Islands' ? 'selected' : '' }}>Faroe Islands</option>
+                                                            <option value="Fiji" {{ old('product_country', $product->product_country) == 'Fiji' ? 'selected' : '' }}>Fiji</option>
+                                                            <option value="Finland" {{ old('product_country', $product->product_country) == 'Finland' ? 'selected' : '' }}>Finland</option>
+                                                            <option value="France" {{ old('product_country', $product->product_country) == 'France' ? 'selected' : '' }}>France</option>
+                                                            <option value="French Guiana" {{ old('product_country', $product->product_country) == 'French Guiana' ? 'selected' : '' }}>French Guiana</option>
+                                                            <option value="French Polynesia" {{ old('product_country', $product->product_country) == 'French Polynesia' ? 'selected' : '' }}>French Polynesia</option>
+                                                            <option value="French Southern Territories" {{ old('product_country', $product->product_country) == 'French Southern Territories' ? 'selected' : '' }}>French Southern Territories</option>
+
+                                                            <option value="Gabon" {{ old('product_country', $product->product_country) == 'Gabon' ? 'selected' : '' }}>Gabon</option>
+                                                            <option value="Gambia" {{ old('product_country', $product->product_country) == 'Gambia' ? 'selected' : '' }}>Gambia</option>
+                                                            <option value="Georgia" {{ old('product_country', $product->product_country) == 'Georgia' ? 'selected' : '' }}>Georgia</option>
+                                                            <option value="Germany" {{ old('product_country', $product->product_country) == 'Germany' ? 'selected' : '' }}>Germany</option>
+                                                            <option value="Ghana" {{ old('product_country', $product->product_country) == 'Ghana' ? 'selected' : '' }}>Ghana</option>
+                                                            <option value="Gibraltar" {{ old('product_country', $product->product_country) == 'Gibraltar' ? 'selected' : '' }}>Gibraltar</option>
+                                                            <option value="Greece" {{ old('product_country', $product->product_country) == 'Greece' ? 'selected' : '' }}>Greece</option>
+                                                            <option value="Greenland" {{ old('product_country', $product->product_country) == 'Greenland' ? 'selected' : '' }}>Greenland</option>
+                                                            <option value="Grenada" {{ old('product_country', $product->product_country) == 'Grenada' ? 'selected' : '' }}>Grenada</option>
+                                                            <option value="Guadeloupe" {{ old('product_country', $product->product_country) == 'Guadeloupe' ? 'selected' : '' }}>Guadeloupe</option>
+                                                            <option value="Guam" {{ old('product_country', $product->product_country) == 'Guam' ? 'selected' : '' }}>Guam</option>
+                                                            <option value="Guatemala" {{ old('product_country', $product->product_country) == 'Guatemala' ? 'selected' : '' }}>Guatemala</option>
+                                                            <option value="Guernsey" {{ old('product_country', $product->product_country) == 'Guernsey' ? 'selected' : '' }}>Guernsey</option>
+                                                            <option value="Guinea" {{ old('product_country', $product->product_country) == 'Guinea' ? 'selected' : '' }}>Guinea</option>
+                                                            <option value="Guinea-bissau" {{ old('product_country', $product->product_country) == 'Guinea-bissau' ? 'selected' : '' }}>Guinea-bissau</option>
+                                                            <option value="Guyana" {{ old('product_country', $product->product_country) == 'Guyana' ? 'selected' : '' }}>Guyana</option>
+                                                            <option value="Haiti" {{ old('product_country', $product->product_country) == 'Haiti' ? 'selected' : '' }}>Haiti</option>
+                                                            <option value="Heard Island and Mcdonald Islands" {{ old('product_country', $product->product_country) == 'Heard Island and Mcdonald Islands' ? 'selected' : '' }}>Heard Island and Mcdonald Islands</option>
+                                                            <option value="Holy See (Vatican City State)" {{ old('product_country', $product->product_country) == 'Holy See (Vatican City State)' ? 'selected' : '' }}>Holy See (Vatican City State)</option>
+                                                            <option value="Honduras" {{ old('product_country', $product->product_country) == 'Honduras' ? 'selected' : '' }}>Honduras</option>
+                                                            <option value="Hong Kong" {{ old('product_country', $product->product_country) == 'Hong Kong' ? 'selected' : '' }}>Hong Kong</option>
+                                                            <option value="Hungary" {{ old('product_country', $product->product_country) == 'Hungary' ? 'selected' : '' }}>Hungary</option>
+
+                                                            <option value="Iceland" {{ old('product_country', $product->product_country) == 'Iceland' ? 'selected' : '' }}>Iceland</option>
+                                                            <option value="India" {{ old('product_country', $product->product_country) == 'India' ? 'selected' : '' }}>India</option>
+                                                            <option value="Indonesia" {{ old('product_country', $product->product_country) == 'Indonesia' ? 'selected' : '' }}>Indonesia</option>
+                                                            <option value="Iran, Islamic Republic of" {{ old('product_country', $product->product_country) == 'Iran, Islamic Republic of' ? 'selected' : '' }}>Iran, Islamic Republic of</option>
+                                                            <option value="Iraq" {{ old('product_country', $product->product_country) == 'Iraq' ? 'selected' : '' }}>Iraq</option>
+                                                            <option value="Ireland" {{ old('product_country', $product->product_country) == 'Ireland' ? 'selected' : '' }}>Ireland</option>
+                                                            <option value="Isle of Man" {{ old('product_country', $product->product_country) == 'Isle of Man' ? 'selected' : '' }}>Isle of Man</option>
+                                                            <option value="Israel" {{ old('product_country', $product->product_country) == 'Israel' ? 'selected' : '' }}>Israel</option>
+                                                            <option value="Italy" {{ old('product_country', $product->product_country) == 'Italy' ? 'selected' : '' }}>Italy</option>
+                                                            <option value="Jamaica" {{ old('product_country', $product->product_country) == 'Jamaica' ? 'selected' : '' }}>Jamaica</option>
+                                                            <option value="Japan" {{ old('product_country', $product->product_country) == 'Japan' ? 'selected' : '' }}>Japan</option>
+                                                            <option value="Jersey" {{ old('product_country', $product->product_country) == 'Jersey' ? 'selected' : '' }}>Jersey</option>
+                                                            <option value="Jordan" {{ old('product_country', $product->product_country) == 'Jordan' ? 'selected' : '' }}>Jordan</option>
+                                                            <option value="Kazakhstan" {{ old('product_country', $product->product_country) == 'Kazakhstan' ? 'selected' : '' }}>Kazakhstan</option>
+                                                            <option value="Kenya" {{ old('product_country', $product->product_country) == 'Kenya' ? 'selected' : '' }}>Kenya</option>
+                                                            <option value="Kiribati" {{ old('product_country', $product->product_country) == 'Kiribati' ? 'selected' : '' }}>Kiribati</option>
+                                                            <option value="Korea, Democratic People's Republic of" {{ old('product_country', $product->product_country) == 'Korea, Democratic People\'s Republic of' ? 'selected' : '' }}>Korea, Democratic People's Republic of</option>
+                                                            <option value="Korea, Republic of" {{ old('product_country', $product->product_country) == 'Korea, Republic of' ? 'selected' : '' }}>Korea, Republic of</option>
+                                                            <option value="Kuwait" {{ old('product_country', $product->product_country) == 'Kuwait' ? 'selected' : '' }}>Kuwait</option>
+                                                            <option value="Kyrgyzstan" {{ old('product_country', $product->product_country) == 'Kyrgyzstan' ? 'selected' : '' }}>Kyrgyzstan</option>
+
+                                                            <option value="Lao People's Democratic Republic" {{ old('product_country', $product->product_country) == "Lao People's Democratic Republic" ? 'selected' : '' }}>Lao People's Democratic Republic</option>
+                                                            <option value="Latvia" {{ old('product_country', $product->product_country) == 'Latvia' ? 'selected' : '' }}>Latvia</option>
+                                                            <option value="Lebanon" {{ old('product_country', $product->product_country) == 'Lebanon' ? 'selected' : '' }}>Lebanon</option>
+                                                            <option value="Lesotho" {{ old('product_country', $product->product_country) == 'Lesotho' ? 'selected' : '' }}>Lesotho</option>
+                                                            <option value="Liberia" {{ old('product_country', $product->product_country) == 'Liberia' ? 'selected' : '' }}>Liberia</option>
+                                                            <option value="Libyan Arab Jamahiriya" {{ old('product_country', $product->product_country) == 'Libyan Arab Jamahiriya' ? 'selected' : '' }}>Libyan Arab Jamahiriya</option>
+                                                            <option value="Liechtenstein" {{ old('product_country', $product->product_country) == 'Liechtenstein' ? 'selected' : '' }}>Liechtenstein</option>
+                                                            <option value="Lithuania" {{ old('product_country', $product->product_country) == 'Lithuania' ? 'selected' : '' }}>Lithuania</option>
+                                                            <option value="Luxembourg" {{ old('product_country', $product->product_country) == 'Luxembourg' ? 'selected' : '' }}>Luxembourg</option>
+                                                            <option value="Macao" {{ old('product_country', $product->product_country) == 'Macao' ? 'selected' : '' }}>Macao</option>
+                                                            <option value="Macedonia, The Former Yugoslav Republic of" {{ old('product_country', $product->product_country) == 'Macedonia, The Former Yugoslav Republic of' ? 'selected' : '' }}>Macedonia, The Former Yugoslav Republic of</option>
+                                                            <option value="Madagascar" {{ old('product_country', $product->product_country) == 'Madagascar' ? 'selected' : '' }}>Madagascar</option>
+                                                            <option value="Malawi" {{ old('product_country', $product->product_country) == 'Malawi' ? 'selected' : '' }}>Malawi</option>
+                                                            <option value="Malaysia" {{ old('product_country', $product->product_country) == 'Malaysia' ? 'selected' : '' }}>Malaysia</option>
+                                                            <option value="Maldives" {{ old('product_country', $product->product_country) == 'Maldives' ? 'selected' : '' }}>Maldives</option>
+                                                            <option value="Mali" {{ old('product_country', $product->product_country) == 'Mali' ? 'selected' : '' }}>Mali</option>
+                                                            <option value="Malta" {{ old('product_country', $product->product_country) == 'Malta' ? 'selected' : '' }}>Malta</option>
+                                                            <option value="Marshall Islands" {{ old('product_country', $product->product_country) == 'Marshall Islands' ? 'selected' : '' }}>Marshall Islands</option>
+                                                            <option value="Martinique" {{ old('product_country', $product->product_country) == 'Martinique' ? 'selected' : '' }}>Martinique</option>
+                                                            <option value="Mauritania" {{ old('product_country', $product->product_country) == 'Mauritania' ? 'selected' : '' }}>Mauritania</option>
+                                                            <option value="Mauritius" {{ old('product_country', $product->product_country) == 'Mauritius' ? 'selected' : '' }}>Mauritius</option>
+                                                            <option value="Mayotte" {{ old('product_country', $product->product_country) == 'Mayotte' ? 'selected' : '' }}>Mayotte</option>
+                                                            <option value="Mexico" {{ old('product_country', $product->product_country) == 'Mexico' ? 'selected' : '' }}>Mexico</option>
+                                                            <option value="Micronesia, Federated States of" {{ old('product_country', $product->product_country) == 'Micronesia, Federated States of' ? 'selected' : '' }}>Micronesia, Federated States of</option>
+                                                            <option value="Moldova, Republic of" {{ old('product_country', $product->product_country) == 'Moldova, Republic of' ? 'selected' : '' }}>Moldova, Republic of</option>
+                                                            <option value="Monaco" {{ old('product_country', $product->product_country) == 'Monaco' ? 'selected' : '' }}>Monaco</option>
+                                                            <option value="Mongolia" {{ old('product_country', $product->product_country) == 'Mongolia' ? 'selected' : '' }}>Mongolia</option>
+                                                            <option value="Montenegro" {{ old('product_country', $product->product_country) == 'Montenegro' ? 'selected' : '' }}>Montenegro</option>
+                                                            <option value="Montserrat" {{ old('product_country', $product->product_country) == 'Montserrat' ? 'selected' : '' }}>Montserrat</option>
+                                                            <option value="Morocco" {{ old('product_country', $product->product_country) == 'Morocco' ? 'selected' : '' }}>Morocco</option>
+                                                            <option value="Mozambique" {{ old('product_country', $product->product_country) == 'Mozambique' ? 'selected' : '' }}>Mozambique</option>
+                                                            <option value="Myanmar" {{ old('product_country', $product->product_country) == 'Myanmar' ? 'selected' : '' }}>Myanmar</option>
+
+                                                            <option value="Namibia" {{ old('product_country', $product->product_country) == 'Namibia' ? 'selected' : '' }}>Namibia</option>
+                                                            <option value="Nauru" {{ old('product_country', $product->product_country) == 'Nauru' ? 'selected' : '' }}>Nauru</option>
+                                                            <option value="Nepal" {{ old('product_country', $product->product_country) == 'Nepal' ? 'selected' : '' }}>Nepal</option>
+                                                            <option value="Netherlands" {{ old('product_country', $product->product_country) == 'Netherlands' ? 'selected' : '' }}>Netherlands</option>
+                                                            <option value="Netherlands Antilles" {{ old('product_country', $product->product_country) == 'Netherlands Antilles' ? 'selected' : '' }}>Netherlands Antilles</option>
+                                                            <option value="New Caledonia" {{ old('product_country', $product->product_country) == 'New Caledonia' ? 'selected' : '' }}>New Caledonia</option>
+                                                            <option value="New Zealand" {{ old('product_country', $product->product_country) == 'New Zealand' ? 'selected' : '' }}>New Zealand</option>
+                                                            <option value="Nicaragua" {{ old('product_country', $product->product_country) == 'Nicaragua' ? 'selected' : '' }}>Nicaragua</option>
+                                                            <option value="Niger" {{ old('product_country', $product->product_country) == 'Niger' ? 'selected' : '' }}>Niger</option>
+                                                            <option value="Nigeria" {{ old('product_country', $product->product_country) == 'Nigeria' ? 'selected' : '' }}>Nigeria</option>
+                                                            <option value="Niue" {{ old('product_country', $product->product_country) == 'Niue' ? 'selected' : '' }}>Niue</option>
+                                                            <option value="Norfolk Island" {{ old('product_country', $product->product_country) == 'Norfolk Island' ? 'selected' : '' }}>Norfolk Island</option>
+                                                            <option value="Northern Mariana Islands" {{ old('product_country', $product->product_country) == 'Northern Mariana Islands' ? 'selected' : '' }}>Northern Mariana Islands</option>
+                                                            <option value="Norway" {{ old('product_country', $product->product_country) == 'Norway' ? 'selected' : '' }}>Norway</option>
+                                                            <option value="Oman" {{ old('product_country', $product->product_country) == 'Oman' ? 'selected' : '' }}>Oman</option>
+                                                            <option value="Pakistan" {{ old('product_country', $product->product_country) == 'Pakistan' ? 'selected' : '' }}>Pakistan</option>
+                                                            <option value="Palau" {{ old('product_country', $product->product_country) == 'Palau' ? 'selected' : '' }}>Palau</option>
+                                                            <option value="Palestinian Territory, Occupied" {{ old('product_country', $product->product_country) == 'Palestinian Territory, Occupied' ? 'selected' : '' }}>Palestinian Territory, Occupied</option>
+                                                            <option value="Panama" {{ old('product_country', $product->product_country) == 'Panama' ? 'selected' : '' }}>Panama</option>
+                                                            <option value="Papua New Guinea" {{ old('product_country', $product->product_country) == 'Papua New Guinea' ? 'selected' : '' }}>Papua New Guinea</option>
+                                                            <option value="Paraguay" {{ old('product_country', $product->product_country) == 'Paraguay' ? 'selected' : '' }}>Paraguay</option>
+                                                            <option value="Peru" {{ old('product_country', $product->product_country) == 'Peru' ? 'selected' : '' }}>Peru</option>
+                                                            <option value="Philippines" {{ old('product_country', $product->product_country) == 'Philippines' ? 'selected' : '' }}>Philippines</option>
+                                                            <option value="Pitcairn" {{ old('product_country', $product->product_country) == 'Pitcairn' ? 'selected' : '' }}>Pitcairn</option>
+                                                            <option value="Poland" {{ old('product_country', $product->product_country) == 'Poland' ? 'selected' : '' }}>Poland</option>
+                                                            <option value="Portugal" {{ old('product_country', $product->product_country) == 'Portugal' ? 'selected' : '' }}>Portugal</option>
+                                                            <option value="Puerto Rico" {{ old('product_country', $product->product_country) == 'Puerto Rico' ? 'selected' : '' }}>Puerto Rico</option>
+
+                                                            <option value="Qatar" {{ old('product_country', $product->product_country) == 'Qatar' ? 'selected' : '' }}>Qatar</option>
+                                                            <option value="Reunion" {{ old('product_country', $product->product_country) == 'Reunion' ? 'selected' : '' }}>Reunion</option>
+                                                            <option value="Romania" {{ old('product_country', $product->product_country) == 'Romania' ? 'selected' : '' }}>Romania</option>
+                                                            <option value="Russian Federation" {{ old('product_country', $product->product_country) == 'Russian Federation' ? 'selected' : '' }}>Russian Federation</option>
+                                                            <option value="Rwanda" {{ old('product_country', $product->product_country) == 'Rwanda' ? 'selected' : '' }}>Rwanda</option>
+                                                            <option value="Saint Helena" {{ old('product_country', $product->product_country) == 'Saint Helena' ? 'selected' : '' }}>Saint Helena</option>
+                                                            <option value="Saint Kitts and Nevis" {{ old('product_country', $product->product_country) == 'Saint Kitts and Nevis' ? 'selected' : '' }}>Saint Kitts and Nevis</option>
+                                                            <option value="Saint Lucia" {{ old('product_country', $product->product_country) == 'Saint Lucia' ? 'selected' : '' }}>Saint Lucia</option>
+                                                            <option value="Saint Pierre and Miquelon" {{ old('product_country', $product->product_country) == 'Saint Pierre and Miquelon' ? 'selected' : '' }}>Saint Pierre and Miquelon</option>
+                                                            <option value="Saint Vincent and The Grenadines" {{ old('product_country', $product->product_country) == 'Saint Vincent and The Grenadines' ? 'selected' : '' }}>Saint Vincent and The Grenadines</option>
+                                                            <option value="Samoa" {{ old('product_country', $product->product_country) == 'Samoa' ? 'selected' : '' }}>Samoa</option>
+                                                            <option value="San Marino" {{ old('product_country', $product->product_country) == 'San Marino' ? 'selected' : '' }}>San Marino</option>
+                                                            <option value="Sao Tome and Principe" {{ old('product_country', $product->product_country) == 'Sao Tome and Principe' ? 'selected' : '' }}>Sao Tome and Principe</option>
+                                                            <option value="Saudi Arabia" {{ old('product_country', $product->product_country) == 'Saudi Arabia' ? 'selected' : '' }}>Saudi Arabia</option>
+                                                            <option value="Senegal" {{ old('product_country', $product->product_country) == 'Senegal' ? 'selected' : '' }}>Senegal</option>
+                                                            <option value="Serbia" {{ old('product_country', $product->product_country) == 'Serbia' ? 'selected' : '' }}>Serbia</option>
+                                                            <option value="Seychelles" {{ old('product_country', $product->product_country) == 'Seychelles' ? 'selected' : '' }}>Seychelles</option>
+                                                            <option value="Sierra Leone" {{ old('product_country', $product->product_country) == 'Sierra Leone' ? 'selected' : '' }}>Sierra Leone</option>
+                                                            <option value="Singapore" {{ old('product_country', $product->product_country) == 'Singapore' ? 'selected' : '' }}>Singapore</option>
+                                                            <option value="Slovakia" {{ old('product_country', $product->product_country) == 'Slovakia' ? 'selected' : '' }}>Slovakia</option>
+                                                            <option value="Slovenia" {{ old('product_country', $product->product_country) == 'Slovenia' ? 'selected' : '' }}>Slovenia</option>
+                                                            <option value="Solomon Islands" {{ old('product_country', $product->product_country) == 'Solomon Islands' ? 'selected' : '' }}>Solomon Islands</option>
+                                                            <option value="Somalia" {{ old('product_country', $product->product_country) == 'Somalia' ? 'selected' : '' }}>Somalia</option>
+                                                            <option value="South Africa" {{ old('product_country', $product->product_country) == 'South Africa' ? 'selected' : '' }}>South Africa</option>
+                                                            <option value="South Georgia and The South Sandwich Islands" {{ old('product_country', $product->product_country) == 'South Georgia and The South Sandwich Islands' ? 'selected' : '' }}>South Georgia and The South Sandwich Islands</option>
+                                                            <option value="Spain" {{ old('product_country', $product->product_country) == 'Spain' ? 'selected' : '' }}>Spain</option>
+                                                            <option value="Sri Lanka" {{ old('product_country', $product->product_country) == 'Sri Lanka' ? 'selected' : '' }}>Sri Lanka</option>
+                                                            <option value="Sudan" {{ old('product_country', $product->product_country) == 'Sudan' ? 'selected' : '' }}>Sudan</option>
+                                                            <option value="Suriname" {{ old('product_country', $product->product_country) == 'Suriname' ? 'selected' : '' }}>Suriname</option>
+                                                            <option value="Svalbard and Jan Mayen" {{ old('product_country', $product->product_country) == 'Svalbard and Jan Mayen' ? 'selected' : '' }}>Svalbard and Jan Mayen</option>
+                                                            <option value="Swaziland" {{ old('product_country', $product->product_country) == 'Swaziland' ? 'selected' : '' }}>Swaziland</option>
+                                                            <option value="Sweden" {{ old('product_country', $product->product_country) == 'Sweden' ? 'selected' : '' }}>Sweden</option>
+                                                            <option value="Switzerland" {{ old('product_country', $product->product_country) == 'Switzerland' ? 'selected' : '' }}>Switzerland</option>
+                                                            <option value="Syrian Arab Republic" {{ old('product_country', $product->product_country) == 'Syrian Arab Republic' ? 'selected' : '' }}>Syrian Arab Republic</option>
+
+                                                            <option value="Taiwan" {{ old('product_country', $product->product_country) == 'Taiwan' ? 'selected' : '' }}>Taiwan</option>
+                                                            <option value="Tajikistan" {{ old('product_country', $product->product_country) == 'Tajikistan' ? 'selected' : '' }}>Tajikistan</option>
+                                                            <option value="Tanzania, United Republic of" {{ old('product_country', $product->product_country) == 'Tanzania, United Republic of' ? 'selected' : '' }}>Tanzania, United Republic of</option>
+                                                            <option value="Thailand" {{ old('product_country', $product->product_country) == 'Thailand' ? 'selected' : '' }}>Thailand</option>
+                                                            <option value="Timor-leste" {{ old('product_country', $product->product_country) == 'Timor-leste' ? 'selected' : '' }}>Timor-leste</option>
+                                                            <option value="Togo" {{ old('product_country', $product->product_country) == 'Togo' ? 'selected' : '' }}>Togo</option>
+                                                            <option value="Tokelau" {{ old('product_country', $product->product_country) == 'Tokelau' ? 'selected' : '' }}>Tokelau</option>
+                                                            <option value="Tonga" {{ old('product_country', $product->product_country) == 'Tonga' ? 'selected' : '' }}>Tonga</option>
+                                                            <option value="Trinidad and Tobago" {{ old('product_country', $product->product_country) == 'Trinidad and Tobago' ? 'selected' : '' }}>Trinidad and Tobago</option>
+                                                            <option value="Tunisia" {{ old('product_country', $product->product_country) == 'Tunisia' ? 'selected' : '' }}>Tunisia</option>
+                                                            <option value="Turkey" {{ old('product_country', $product->product_country) == 'Turkey' ? 'selected' : '' }}>Turkey</option>
+                                                            <option value="Turkmenistan" {{ old('product_country', $product->product_country) == 'Turkmenistan' ? 'selected' : '' }}>Turkmenistan</option>
+                                                            <option value="Turks and Caicos Islands" {{ old('product_country', $product->product_country) == 'Turks and Caicos Islands' ? 'selected' : '' }}>Turks and Caicos Islands</option>
+                                                            <option value="Tuvalu" {{ old('product_country', $product->product_country) == 'Tuvalu' ? 'selected' : '' }}>Tuvalu</option>
+                                                            <option value="Uganda" {{ old('product_country', $product->product_country) == 'Uganda' ? 'selected' : '' }}>Uganda</option>
+                                                            <option value="Ukraine" {{ old('product_country', $product->product_country) == 'Ukraine' ? 'selected' : '' }}>Ukraine</option>
+                                                            <option value="United Arab Emirates" {{ old('product_country', $product->product_country) == 'United Arab Emirates' ? 'selected' : '' }}>United Arab Emirates</option>
+                                                            <option value="United Kingdom" {{ old('product_country', $product->product_country) == 'United Kingdom' ? 'selected' : '' }}>United Kingdom</option>
+                                                            <option value="United States" {{ old('product_country', $product->product_country) == 'United States' ? 'selected' : '' }}>United States</option>
+                                                            <option value="United States Minor Outlying Islands" {{ old('product_country', $product->product_country) == 'United States Minor Outlying Islands' ? 'selected' : '' }}>United States Minor Outlying Islands</option>
+                                                            <option value="Uruguay" {{ old('product_country', $product->product_country) == 'Uruguay' ? 'selected' : '' }}>Uruguay</option>
+                                                            <option value="Uzbekistan" {{ old('product_country', $product->product_country) == 'Uzbekistan' ? 'selected' : '' }}>Uzbekistan</option>
+                                                            <option value="Vanuatu" {{ old('product_country', $product->product_country) == 'Vanuatu' ? 'selected' : '' }}>Vanuatu</option>
+                                                            <option value="Venezuela" {{ old('product_country', $product->product_country) == 'Venezuela' ? 'selected' : '' }}>Venezuela</option>
+                                                            <option value="Viet Nam" {{ old('product_country', $product->product_country) == 'Viet Nam' ? 'selected' : '' }}>Viet Nam</option>
+                                                            <option value="Virgin Islands, British" {{ old('product_country', $product->product_country) == 'Virgin Islands, British' ? 'selected' : '' }}>Virgin Islands, British</option>
+                                                            <option value="Virgin Islands, U.S." {{ old('product_country', $product->product_country) == 'Virgin Islands, U.S.' ? 'selected' : '' }}>Virgin Islands, U.S.</option>
+                                                            <option value="Wallis and Futuna" {{ old('product_country', $product->product_country) == 'Wallis and Futuna' ? 'selected' : '' }}>Wallis and Futuna</option>
+                                                            <option value="Western Sahara" {{ old('product_country', $product->product_country) == 'Western Sahara' ? 'selected' : '' }}>Western Sahara</option>
+                                                            <option value="Yemen" {{ old('product_country', $product->product_country) == 'Yemen' ? 'selected' : '' }}>Yemen</option>
+                                                            <option value="Zambia" {{ old('product_country', $product->product_country) == 'Zambia' ? 'selected' : '' }}>Zambia</option>
+                                                            <option value="Zimbabwe" {{ old('product_country', $product->product_country) == 'Zimbabwe' ? 'selected' : '' }}>Zimbabwe</option>
+
+                                                        </select>
+                                                    </div>
+                                                </div>
                                                 <div class="col-lg-12">
                                                     <div class="form-group">
                                                         <div class="form-control-wrap">

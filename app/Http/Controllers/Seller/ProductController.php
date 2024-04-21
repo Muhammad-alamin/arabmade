@@ -74,6 +74,7 @@ class ProductController extends Controller
                 'product_regular_price' => 'required',
                 'stock' => 'required',
                 'product_status' => 'required',
+                'product_country' => 'required',
 //            'video' => 'mimes:mp4,ogx,oga,ogv,ogg,webm',
             ]);
 
@@ -84,6 +85,7 @@ class ProductController extends Controller
             $data->vendor_id = auth()->user()->id;
             $data->product_name = $request->product_name;
             $data->product_name_arabic = $request->product_name_arabic;
+            $data->product_country = $request->product_country;
             $data->product_description = $request->product_description;
             $data->product_description_arabic = $request->product_description_arabic;
             $data->sku = $request->sku;
@@ -268,6 +270,7 @@ class ProductController extends Controller
                 'product_regular_price' => 'required',
                 'stock' => 'required',
                 'product_status' => 'required',
+                'product_country' => 'required',
 //            'video' => 'mimes:mp4,ogx,oga,ogv,ogg,webm',
             ]);
 
@@ -279,6 +282,7 @@ class ProductController extends Controller
             $data->product_name = $request->product_name;
             $data->product_description = $request->product_description;
             $data->product_name_arabic = $request->product_name_arabic;
+            $data->product_country = $request->product_country;
             $data->product_description_arabic = $request->product_description_arabic;
             $data->sku = $request->sku;
             $data->product_code = $request->product_code;
