@@ -40,7 +40,7 @@ class HomeController extends Controller
         $data['categories'] = Category::all();
         $data['subCategories'] = ParentSubCategory::all();
         $data['sliders'] = Slider::all();
-        
+
         $selectedCountry = session()->get('selected_country'); // Get the selected country from the session
 
         // Fetch products based on the selected country
@@ -237,198 +237,135 @@ class HomeController extends Controller
         }
 
     }
-    public function fetch_all_product(Request $request){
+    public function fetch_all_product(Request $request) {
+        $query = Product::query();
 
-        $products = DB::table('products')
-                ->join('categories','products.category_id','categories.id')
-                ->join('parent_sub_categories','products.sub_category_id','parent_sub_categories.id')
-                ->join('users','products.vendor_id', 'users.id')
-                ->select('categories.*','parent_sub_categories.sub_cat_name','users.*','products.*')
-                ->paginate(8);
+        // Check if the country filter is provided by the user
+        if ($request->has('countryFilter')) {
+            $countryFilters = $request->countryFilter;
+            $query->whereIn('product_country', $countryFilters);
+        } else {
+            // If country filter is not provided by the user, use the selected country from session
+            $selectedCountry = session()->get('selected_country');
 
-
-        //       $category_id = Crypt::decryptString($id);
-
-        //        $category = Category::where('id',$id)->first();
-
-//         $data['sliders'] = Slider::all();
-        if ($request->get('sort')=='price_asc'){
-            $products = Product::orderBy('product_regular_price','asc')
-            ->paginate(8);
-
+            if ($selectedCountry) {
+                $query->where('product_country', $selectedCountry);
+            }
         }
-        elseif ($request->get('brandFilter')){
-            $checked = $_GET['brandFilter'];
 
-            $products =  Product::whereIn('vendor_id',$checked)
-            ->paginate(8);
+        // Apply other filters (sorting, brand filter, price range) here...
 
-//               //filter with name
-//               $singleBrand = Brand::where('brand_name',$checked)->get();
-//               $brandId = [];
-//
-//               foreach ($singleBrand as $eachbrand)
-//               {
-//                    array_push($brandId,$eachbrand->id );
-//               }
-//               //End filter with name
+        if ($request->has('sort')) {
+            if ($request->sort == 'price_asc') {
+                $query->orderBy('product_regular_price', 'asc');
+            } elseif ($request->sort == 'price_desc') {
+                $query->orderBy('product_regular_price', 'desc');
+            } elseif ($request->sort == 'latest') {
+                $query->orderBy('created_at', 'desc');
+            }
+        }
 
+        if ($request->has('brandFilter')) {
+            $brandFilters = $request->brandFilter;
+            $query->whereIn('vendor_id', $brandFilters);
+        }
 
+        if ($request->has('min_price') && $request->has('max_price')) {
+            $minPrice = $request->min_price;
+            $maxPrice = $request->max_price;
+            $query->whereBetween('product_regular_price', [$minPrice, $maxPrice]);
         }
-        elseif ($request->get('sort')=='price_desc'){
-            $products = Product::orderBy('product_regular_price','desc')
-            ->paginate(8);
-        }
-        elseif ($request->get('sort')=='latest'){
-            $products = Product::orderBy('created_at','desc')
-            ->paginate(8);
-        }
-        elseif( $request->min_price && $request->max_price){
-            $min_price = $request->min_price;
-            $max_price = $request->max_price;
-            $products = Product::whereBetween('product_regular_price', [$min_price,$max_price])
-                ->orderBy('product_regular_price','ASC')->paginate(8);
-        }
-        else{
-            $products = DB::table('products')
-                ->join('categories','products.category_id','categories.id')
-                ->join('parent_sub_categories','products.sub_category_id','parent_sub_categories.id')
-                ->join('users','products.vendor_id', 'users.id')
-                ->select('categories.*','parent_sub_categories.*','users.name','products.*')
-                ->paginate(8);
-        }
-//        $products = $products->paginate(12);
-//             $categories = Category::where('types','=','product')->orderBy('id', 'desc')->get();
-//             $services = Category::where('types','=','service')->orderBy('id', 'desc')->get();
-        $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
+
+        // Paginate the results
+        $products = $query->paginate(12);
+
+        // Get categories and brands
         $categories = Category::orderBy('id', 'desc')->get();
-        return view('front.product',compact('products','categories'))->with('brand',$brand);
+        $brand = User::where('role_as', 'vendor')->orderBy('id', 'desc')->get();
 
-    }
-
-     public function fetch_category_product(Request $request, $categoryName){
-
-       // Convert hyphens back to spaces
-    $originalCategoryName = str_replace('-', ' ', $categoryName);
-
-    // Fetch the category by name
-    $category = Category::where('category_name', $originalCategoryName)->first();
-
-//       $category_id = Crypt::decryptString($id);
-
-    //    $category = Category::where('id',decrypt($id))->first();
-
-           if ($request->get('sort')=='price_asc'){
-               $products = Product::where('category_id',$category->id)
-                    ->orderBy('product_regular_price','asc')->paginate(8);
-
-           }
-           elseif ($request->get('brandFilter')){
-               $checked = $_GET['brandFilter'];
-
-               $products =  Product::whereIn('vendor_id',$checked)->paginate(8);
-
-//               //filter with name
-//               $singleBrand = Brand::where('brand_name',$checked)->get();
-//               $brandId = [];
-//
-//               foreach ($singleBrand as $eachbrand)
-//               {
-//                    array_push($brandId,$eachbrand->id );
-//               }
-//               //End filter with name
-
-
-           }
-
-           elseif ($request->get('sort')=='price_desc'){
-               $products = Product::where('category_id',$category->id)
-                   ->orderBy('product_regular_price','desc')->paginate(8);
-           }
-           elseif ($request->get('sort')=='latest'){
-               $products = Product::where('category_id',$category->id)
-                   ->orderBy('created_at','desc')->paginate(8);
-           }
-           elseif( $request->min_price && $request->max_price){
-                   $min_price = $request->min_price;
-                   $max_price = $request->max_price;
-                   $products = Product::where('category_id',$category->id)->whereBetween('product_regular_price', [$min_price,$max_price])
-                       ->orderBy('product_regular_price','ASC')->paginate(8);
-           }
-           else{
-            $products = DB::table('products')
-                ->join('categories','products.category_id','categories.id')
-                ->join('parent_sub_categories','products.sub_category_id','parent_sub_categories.id')
-                ->join('users','products.vendor_id', 'users.id')
-                ->select('categories.*','parent_sub_categories.*','users.name','products.*')
-                ->where('products.category_id',$category->id)
-                ->paginate(8);
-
-           }
-        //    $products = $products->paginate(12);
-//            $categories = Category::where('types','=','product')->orderBy('id', 'desc')->get();
-           $categories = Category::orderBy('id', 'desc')->get();
-           $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
-           return view('front.product',compact('products','categories'))->with('brand',$brand);
-
+        return view('front.product', compact('products', 'categories', 'brand'));
     }
 
 
-    public function fetch_sub_category_product(Request $request, $categoryName, $subCategoryName){
-            //       $category_id = Crypt::decryptString($id);
+    public function fetch_category_product(Request $request, $categoryName) {
+        $query = $this->buildProductQuery($request, $categoryName, null);
 
-           // Fetch the category by name
-            $category = Category::where('category_name', str_replace('-', ' ', $categoryName))->first();
+        // Execute the query and paginate the results
+        $products = $query->paginate(8);
 
+        // Get categories and brands
+        $categories = Category::orderBy('id', 'desc')->get();
+        $brand = User::where('role_as', 'vendor')->orderBy('id', 'desc')->get();
+
+        return view('front.product', compact('products', 'categories', 'brand'));
+    }
+
+    public function fetch_sub_category_product(Request $request, $categoryName, $subCategoryName) {
+        $query = $this->buildProductQuery($request, $categoryName, $subCategoryName);
+
+        // Execute the query and paginate the results
+        $products = $query->paginate(8);
+
+        // Get categories and brands
+        $categories = Category::orderBy('id', 'desc')->get();
+        $brand = User::where('role_as', 'vendor')->orderBy('id', 'desc')->get();
+
+        return view('front.product', compact('products', 'categories', 'brand'));
+    }
+
+    private function buildProductQuery($request, $categoryName, $subCategoryName) {
+        $selectedCountry = session()->get('selected_country');
+
+        // Fetch the category by name
+        $originalCategoryName = str_replace('-', ' ', $categoryName);
+        $category = Category::where('category_name', $originalCategoryName)->first();
+
+        // Initialize the base query
+        $query = Product::where('category_id', $category->id);
+
+        // If sub-category is provided, refine the query
+        if ($subCategoryName) {
             // Fetch the sub-category by name
             $subCategory = ParentSubCategory::where('sub_cat_name', str_replace('-', ' ', $subCategoryName))
                 ->where('parent_category_id', $category->id)->first();
+            $query->where('sub_category_id', $subCategory->id);
+        }
 
+        // Apply country filter if provided by the user
+        if ($request->has('countryFilter')) {
+            $countryFilters = $request->countryFilter;
+            $query->whereIn('product_country', $countryFilters);
+        } elseif ($selectedCountry) {
+            // If country filter is not provided, use the selected country from session
+            $query->where('product_country', $selectedCountry);
+        }
 
-            if ($request->get('sort')=='price_asc'){
-                $products = Product::where('sub_category_id',$category->id)
-                    ->orderBy('product_regular_price','asc')->paginate(8);
+        // Apply other filters (sorting, brand filter, price range) here...
 
+        if ($request->has('sort')) {
+            if ($request->sort == 'price_asc') {
+                $query->orderBy('product_regular_price', 'asc');
+            } elseif ($request->sort == 'price_desc') {
+                $query->orderBy('product_regular_price', 'desc');
+            } elseif ($request->sort == 'latest') {
+                $query->orderBy('created_at', 'desc');
             }
-            elseif ($request->get('brandFilter')){
-                $checked = $_GET['brandFilter'];
+        }
 
-                $products =  Product::whereIn('vendor_id',$checked)->paginate(8);
+        if ($request->has('brandFilter')) {
+            $brandFilters = $request->brandFilter;
+            $query->whereIn('vendor_id', $brandFilters);
+        }
 
-            }
+        if ($request->has('min_price') && $request->has('max_price')) {
+            $minPrice = $request->min_price;
+            $maxPrice = $request->max_price;
+            $query->whereBetween('product_regular_price', [$minPrice, $maxPrice]);
+        }
 
-            elseif ($request->get('sort')=='price_desc'){
-                $products = Product::where('sub_category_id',$category->id)
-                    ->orderBy('product_regular_price','desc')->paginate(8);
-            }
-            elseif ($request->get('sort')=='latest'){
-                $products = Product::where('sub_category_id',$category->id)
-                    ->orderBy('created_at','desc')->paginate(8);
-            }
-            elseif( $request->min_price && $request->max_price){
-                    $min_price = $request->min_price;
-                    $max_price = $request->max_price;
-                    $products = Product::where('sub_category_id',$category->id)->whereBetween('product_regular_price', [$min_price,$max_price])
-                        ->orderBy('product_regular_price','ASC')->paginate(8);
-            }
-            else{
-            $products = DB::table('products')
-                ->join('categories','products.category_id','categories.id')
-                ->join('parent_sub_categories','products.sub_category_id','parent_sub_categories.id')
-                ->join('users','products.vendor_id', 'users.id')
-                ->select('categories.*','parent_sub_categories.*','users.name','products.*')
-                ->where('products.sub_category_id',$subCategory->id)
-                ->paginate(8);
-
-            }
-
-        //    $products = $products->paginate(12);
-    //            $categories = Category::where('types','=','product')->orderBy('id', 'desc')->get();
-            $categories = Category::orderBy('id', 'desc')->get();
-            $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
-            return view('front.product',compact('products','categories'))->with('brand',$brand);
-
+        return $query;
     }
+
 
 //     public function search(Request $request){
 

@@ -62,11 +62,11 @@
                                             @foreach($categories->slice($limit) as $category)
                                                 <li style="padding: 10px;">
                                                     @if (app()->getLocale() == 'arab')
-                                                    <a href="{{ route('category.product', encrypt($category->id)) }}" style="font-size: medium; color: grey;">
+                                                    <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}" style="font-size: medium; color: grey;">
                                                         {{ $category->category_name_arabic }}
                                                     </a>
                                                     @else
-                                                    <a href="{{ route('category.product', encrypt($category->id)) }}" style="font-size: medium; color: grey;">
+                                                    <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}" style="font-size: medium; color: grey;">
                                                         {{ $category->category_name }}
                                                     </a>
                                                     @endif
@@ -143,6 +143,49 @@
                                 </div>
                             </div>
                         </div>
+                        <!-- Country filter start here -->
+                        <?php
+                            $countries = DB::table('countries')->get();
+                        ?>
+                        <!-- Country filter start here -->
+                        <div class="collection-collapse-block border-0 open">
+                            <h3 class="collapse-block-title">@lang('public.filter by country')</h3>
+                            <br>
+                            <div class="collection-collapse-block-content">
+                                <div class="collection-brand-filter" style="max-height: 200px; overflow-y: auto;">
+                                    <form action="{{ route('front.shop') }}" method="GET" enctype="multipart/form-data">
+                                        <div class="widget widget-collapsible">
+                                            <div class="widget-body">
+                                                <span>@lang('public.filter'): </span>
+                                                <button type="submit" class="btn btn-sm btn-primary" style="margin-left: 70px">@lang('public.filter')</button>
+                                            </div>
+                                            <br>
+                                            <ul class="list-checkbox">
+                                                @foreach($countries as $country)
+                                                @php
+                                                $checked = [];
+                                                if (isset($_GET['countryFilter']))
+                                                {
+                                                $checked = $_GET['countryFilter'];
+                                                }
+                                                @endphp
+                                                <li style="margin-bottom: 5px; display: block;">
+                                                    <label class="cb-container" style="color: grey;">
+                                                        <input type="checkbox" name="countryFilter[]" value="{{ $country->name }}" @if(in_array($country->name, $checked)) checked @endif >
+                                                        <span class="text-small" style="margin-left: 5px;">{{ $country->name }}</span><span class="checkmark"></span>
+                                                    </label>
+                                                </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Country filter end here -->
+
+                        <!-- Country filter end here -->
+
                     </div>
                     <!-- silde-bar colleps block end here -->
 
