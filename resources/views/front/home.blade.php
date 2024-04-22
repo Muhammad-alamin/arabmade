@@ -1,95 +1,71 @@
 @extends('front.layouts.master')
 @section('content')
 <style>
-
 .search-container {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 99999; /* Increase z-index to ensure it's above other elements */
-    bottom: 10px;
-    top: 150px;
-}
-
-.tt-menu {
-    position: absolute;
-    z-index: 10000; /* Increase z-index to ensure it's above other elements */
-    top: calc(100% + 10px); /* Adjust the position of the dropdown as necessary */
-    left: 0;
-    width: 100%;
-    background-color: rgba(255, 255, 255, 0.95); /* Add semi-transparent background */
-    display: none; /* Initially hide the dropdown */
-    overflow: auto; /* Allow scrolling if necessary */
-}
-
-/* Adjust z-index for other elements to ensure they appear below the search box and dropdown menu */
-.title1,
-.container,
-.section-b-space {
     position: relative;
-    z-index: 1; /* Adjust as necessary to position them below the search box and dropdown menu */
+    width: 100%;
+    border-radius: 10px; /* Add border-radius for a slightly curved search box */
 }
 
-
-    /* Hide scrollbar for all elements */
-    ::-webkit-scrollbar {
-        display: none; /* Safari and Chrome */
-    }
-
-    /* Hide scrollbar for Firefox */
-    * {
-        scrollbar-width: none;
-    }
-
-    .product-name {
-    color: #666; /* Change this to the desired lighter color */
-    font-size: 14px; /* Change this to the desired smaller font size */
+.search-results {
+    position: absolute;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    z-index: 999;
+    display: none;
+    border-radius: 10px; /* Add border-radius for a slightly curved autocomplete search results box */
+    top: calc(100% + 10px);
 }
+
+/* Ensure search results are displayed below the search input on smaller screens */
+@media (max-width: 767px) {
+    .search-results {
+        top: calc(100% + 10px);
+        left: 0;
+    }
+}
+
+.search-results .result-item {
+    padding: 10px;
+    cursor: pointer;
+    color: #666; /* Set text color to grey */
+    text-align: left; /* Ensure text starts from the left side */
+}
+
+.search-results .result-item:hover {
+    background-color: #e3e3e3; /* Highlight background on hover */
+}
+
+/* Hide the bottom underline */
+.search-results .result-item:last-child {
+    border-bottom: none;
+}
+
 
 </style>
 
-<section class="p-0 small-slider" style="background-color: #222">
-    <div class="slider-animate home-slider slick-initialized slick-slider">
-        <div class="slick-list draggable">
-            <div class="slick-track" style="opacity: 1; width: 1360px;">
-                <div class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" style="width: 1360px; position: relative; left: 0px; top: 0px; z-index: 999; opacity: 1;">
-                    <div>
-                        <div style="width: 100%; display: inline-block;">
-                            <div class="home bg-size blur-up lazyloaded" style="background-image: url(&quot;../assets/images/vegetables/banner/16.jpg&quot;); background-size: cover; background-position: center center; display: block;">
-                                <img src="../assets/images/vegetables/banner/16.jpg" alt="" class="bg-img blur-up lazyload" style="display: none;">
-                                <div class="container">
-                                    <div class="row">
-                                        <div class="col">
-                                            <div class="slider-contain product-detail text-center">
-                                                <div class="search-container">
-                                                    <form class="form_search ajax-search the-basics" role="form">
-                                                        <span class="twitter-typeahead" style="position: relative; display: inline-block;">
-                                                            <input type="search" name="search" id="search" onfocus="this.value=''" placeholder="@lang('public.search_product')" class="nav-search nav-search-field typeahead tt-input" aria-expanded="true" autocomplete="off" spellcheck="false" dir="auto" style="position: relative; vertical-align: top; background-color: transparent;">
-                                                            <pre aria-hidden="true" style="position: absolute; visibility: hidden; white-space: pre; font-family: Lato, sans-serif; font-size: 18px; font-style: normal; font-variant: normal; font-weight: 400; word-spacing: 0px; letter-spacing: 0px; text-indent: 0px; text-rendering: auto; text-transform: none;">a</pre>
-                                                            <div class="tt-menu" style="position: absolute; top: 100%; left: 0px; z-index: 100; display: none; height: 200px;">
-                                                                <div class="tt-dataset tt-dataset-states" id="search_list">
-                                                                    <!-- Search results will be appended here -->
-                                                                </div>
-                                                            </div>
-                                                        </span>
-                                                        <button type="submit" name="nav-submit-button" class="btn-search">
-                                                            <i class="ti-search"></i>
-                                                        </button>
-                                                    </form>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+<div class="dark-layout" style="background-color: #222">
+    <div class="container">
+        <section class="section-b-space border-b">
+            <div class="row footer-theme2">
+                <div class="col-lg-12 subscribe-wrapper">
+                    <div class="subscribe-block">
+                        <form>
+                            <div class="form-group search-container">
+                                <input type="text" name="search" style="font-size: 15px;" class="form-control" id="search" placeholder="@lang('public.search_product')">
+                                <div class="search-results"></div>
                             </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
-</section>
+</div>
+
 
 
 <!-- Paragraph-->

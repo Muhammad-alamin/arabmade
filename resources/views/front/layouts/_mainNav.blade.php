@@ -15,7 +15,7 @@
     $(function(){
     $('.selectpicker').selectpicker();
 });
-  </script>
+</script>
 
 
 <header class="header-2 green-gradient" style="background-color: #222">

@@ -403,38 +403,28 @@ public function search(Request $request){
 }
 
 
-public function autocompleteSearch(Request $request){
-
-    if($request->ajax()){
-
+public function autocompleteSearch(Request $request)
+{
+    if ($request->ajax()) {
         $data = DB::table('products')
             ->select('products.*')
-            ->where('product_name','like','%'.$request->search.'%')
+            ->where('product_name', 'like', '%' . $request->search . '%')
             ->get();
 
-        $output='';
-        if(count($data)>0){
-            foreach($data as $row){
+        $output = '';
+        if (count($data) > 0) {
+            foreach ($data as $row) {
                 $d_id = encrypt($row->id);
-                $output .='
-                    <a href="front/product/details/'.$d_id.'" class="man-section tt-suggestion tt-selectable" style="padding:10px;" >
-
-                        <div class="description-section">
-                            <h6 class="product-name" style="text-align:none!important">'.$row->product_name.'</h6>
-                        </div>
-                    </a>';
+                $output .= '<div class="result-item"><a href="front/product/details/' . $d_id . '" class="man-section tt-suggestion tt-selectable" style="text-align:left!important; color: grey">' . $row->product_name . '</a></div>';
             }
         } else {
-            $output = '<div class="tt-menu" style="position: absolute; top: 100%; left: 0px; z-index: 100; display: none;">
-                            <div class="tt-dataset tt-dataset-states" id="search_list">
-                                <p>No results found.</p>
-                            </div>
-                        </div>';
+            $output = '<div class="result-item">No results found.</div>';
         }
 
         return $output;
     }
 }
+
 
 
     public function orderRequest()

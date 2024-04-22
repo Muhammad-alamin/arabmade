@@ -137,7 +137,8 @@ $(".updateWishlist").click(function () {
         })
     });
 
-   $(document).ready(function(){
+    
+    $(document).ready(function(){
     $('#search').on('keyup', function(){
         var query = $(this).val();
         $.ajax({
@@ -146,22 +147,22 @@ $(".updateWishlist").click(function () {
             data: {'search': query},
             success: function(data){
                 if (data.trim() === "") {
-                    $('.tt-menu').hide(); // Hide the menu if no results
+                    $('.search-results').hide(); // Hide the results if no data
                 } else {
-                    $('#search_list').html(data);
-                    $('.tt-menu').show(); // Show the menu if there are results
+                    $('.search-results').html(data).show(); // Show and populate results
                 }
             }
         });
     });
 
-    // Hide search results when clicking outside the search box
+    // Hide search results when clicking outside the search box or results
     $(document).on('click', function(event) {
-        if (!$(event.target).closest('.search-container').length) {
-            $('.tt-menu').hide();
+        if (!$(event.target).closest('.search-container').length && !$(event.target).closest('.search-results').length) {
+            $('.search-results').hide();
         }
     });
 });
+
 
 </script>
 
