@@ -14,7 +14,7 @@
                         <div class="col">
                             <div class="sub-title">
                                 <div class="footer-title">
-                                    <h4>store information</h4>
+                                    <h4>@lang('public.store_information')</h4>
                                 </div>
                                 <div class="footer-contant">
                                     <ul class="contact-list">
@@ -35,7 +35,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="footer-social">
+                        {{-- <div class="footer-social">
                             <ul>
                                 <li><a href="#"><i class="fa fa-facebook-f"></i></a></li>
                                 <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
@@ -43,7 +43,7 @@
                                 <li><a href="#"><i class="fa fa-instagram"></i></a></li>
                                 <li><a href="#"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
                             </ul>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
                 <?php
@@ -88,8 +88,7 @@
             <div class="row">
                 <div class="col-xl-6 col-md-6 col-sm-12">
                     <div class="footer-end">
-                        <p><i class="fa fa-copyright" aria-hidden="true"></i> 2023-24 themeforest powered by
-                            pixelstrap</p>
+                        <p><i class="fa fa-copyright" aria-hidden="true"></i> <script>document.write(new Date().getFullYear());</script> @lang('public.footer_line')</p>
                     </div>
                 </div>
                 <div class="col-xl-6 col-md-6 col-sm-12">

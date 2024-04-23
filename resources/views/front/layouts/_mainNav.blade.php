@@ -8,6 +8,20 @@
     margin-left: 10px; /* Adjust margin as needed */
 }
 
+/* Add this CSS to change text color to black on mobile devices */
+@media (max-width: 1024px) {
+    #main-menu li a {
+        color: black !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .mobile-cart,
+    .lngg {
+        display: none;
+    }
+}
+
 
 </style>
 
@@ -15,6 +29,8 @@
     $(function(){
     $('.selectpicker').selectpicker();
 });
+
+
 </script>
 
 
@@ -30,7 +46,7 @@
                             <li id="deliver-to" style="cursor: pointer;">
                                 <i class="fa fa-map-marker" aria-hidden="true"></i>
                                 <a href="#ex1" rel="modal:open" style="color: white">
-                                    Deliver to: {{ Illuminate\Support\Facades\Session::get('selected_country') }}
+                                   @lang('public.deliver_to') {{ Illuminate\Support\Facades\Session::get('selected_country') }}
                                 </a>
                             </li>
                         </ul>
@@ -305,36 +321,42 @@
                         </div>
                     </div>
                 </div>
-<style>
-    /* Center the select box */
-.text-center {
-    text-align: center;
-}
+                <style>
+                    /* Center the select box */
+                .text-center {
+                    text-align: center;
+                }
 
-/* Adjust modal size */
-.modal-sm {
-    max-width: 300px;
-}
+                /* Adjust modal size */
+                .modal-sm {
+                    max-width: 300px;
+                }
 
-</style>
+                </style>
                 <div class="col-lg-6 text-end">
                     <ul class="header-dropdown">
                         <li class="mobile-wishlist"><a href="{{ route('wishlist') }}"><i class="fa fa-heart" aria-hidden="true"></i>@lang('public.wishlist')</a></li>
-                        <a href="{{ route('trackOrder') }}"><li><i class="fa fa-truck" aria-hidden="true"></i>Track Order</li></a>
+                        <a href="{{ route('trackOrder') }}"><li class="onhover-div mobile-cart"><i class="fa fa-truck" aria-hidden="true"></i>@lang('public.track_order')</li></a>
                         <div class="lngg">
                             <select onChange="top.location.href=this.options[this.selectedIndex].value;" class="selectpicker" data-width="fit">
                                 @if(app()->getLocale() == 'en')
-                                    <option value="{{ route('set.language', ['lang' => 'en']) }}" selected data-content='<span class="flag-icon flag-icon-de"></span> English'>English</option>
-                                    <option value="{{ route('set.language', ['lang' => 'arab']) }}" data-content='<span class="flag-icon flag-icon-gb"></span> Arabic'>Arabic</option>
+                                    <option value="{{ route('set.language', ['lang' => 'en']) }}" selected data-content='<span class="flag-icon flag-icon-de"></span> English'>@lang('public.english')</option>
+                                    <option value="{{ route('set.language', ['lang' => 'arab']) }}" data-content='<span class="flag-icon flag-icon-gb"></span> Arabic'>@lang('public.arabic')</option>
                                 @else
-                                    <option value="{{ route('set.language', ['lang' => 'en']) }}" data-content='<span class="flag-icon flag-icon-de"></span> English'>English</option>
-                                    <option value="{{ route('set.language', ['lang' => 'arab']) }}" selected data-content='<span class="flag-icon flag-icon-gb"></span> Arabic'>Arabic</option>
+                                    <option value="{{ route('set.language', ['lang' => 'en']) }}" data-content='<span class="flag-icon flag-icon-de"></span> English'>@lang('public.english')</option>
+                                    <option value="{{ route('set.language', ['lang' => 'arab']) }}" selected data-content='<span class="flag-icon flag-icon-gb"></span> Arabic'>@lang('public.arabic')</option>
                                 @endif
                             </select>
                         </div>
                         @if (Route::has('login'))
                         @auth()
-                        <li class="onhover-dropdown mobile-account"> <i class="fa fa-user" aria-hidden="true"></i> {{ Str::limit(auth()->user()->name,8) }}</li>
+                            @if (auth()->user()->role_as == 'admin')
+                            <li class="onhover-dropdown mobile-account"> <i class="fa fa-user" aria-hidden="true"></i> <a href="{{ route('admin.dashboard') }}">@lang('public.dashboard')</a></li>
+                            @elseif (auth()->user()->role_as == 'vendor')
+                            <li class="onhover-dropdown mobile-account"> <i class="fa fa-user" aria-hidden="true"></i> <a href="{{ route('seller.dashboard') }}">@lang('public.dashboard')</a></li>
+                            @else
+                            <li class="onhover-dropdown mobile-account"> <i class="fa fa-user" aria-hidden="true"></i> <a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}"> {{ Str::limit(auth()->user()->name,8) }}</a></li>
+                            @endif
                         @else
                         <li class="onhover-dropdown mobile-account"> <i class="fa fa-user" aria-hidden="true"></i> <a href="{{ route('login') }}">@lang('public.sign_in')</a></li>
                         @endauth
@@ -395,11 +417,16 @@
                             </div>
                         </div>
                     </div>
+                    <?php
+                        $header_contents = DB::table('header_contents')->first();
+                    ?>
+                    @if (isset($header_contents->logo))
                     <div class="brand-logo layout2-logo">
-                        <a href="#"><img src="{{ asset('front/assets/images/icon/logo/f8.png') }}" class="img-fluid blur-up lazyload"
-                                alt="">
+                        <a href="{{ route('home') }}"><img src="{{asset($header_contents->logo)}}" style="height: 30px;" class="img-fluid blur-up lazyload"
+                            alt="">
                         </a>
                     </div>
+                    @endif
                     <div class="menu-right pull-right">
                         <div class="icon-nav">
                             <ul>
@@ -419,14 +446,13 @@
                                                 <div class="container">
                                                     <div class="row">
                                                         <div class="col-xl-12">
-                                                            <form>
-                                                                <div class="form-group">
-                                                                    <input type="text" class="form-control"
-                                                                        id="exampleInputPassword1"
-                                                                        placeholder="@lang('public.search_product')">
+                                                            <form method="get" action="{{ route('front.product.search') }}" id="searchForm">
+                                                                <div class="form-group search-container">
+                                                                    <div class="input-group">
+                                                                        <input type="text" name="product_search" id="product_search" value="{{ request('product_search') }}" style="font-size: 15px;" class="form-control" id="search" placeholder="@lang('public.search_product')">
+                                                                    </div>
+                                                                    {{-- <div class="search-results"></div> --}}
                                                                 </div>
-                                                                <button type="submit" class="btn btn-primary"><i
-                                                                        class="fa fa-search"></i></button>
                                                             </form>
                                                         </div>
                                                     </div>
@@ -456,13 +482,12 @@
             </div>
         </div>
     </div>
-
     <div class="container">
         <div class="row ">
             <div class="col-lg-12">
                 <div class="main-nav-center">
                     <nav id="main-nav">
-                        <div class="toggle-nav"><i class="fa fa-bars sidebar-bar"></i></div>
+                        <div class="toggle-nav"><i class="fa fa-bars sidebar-bar" style="color: white"></i></div>
                         <ul id="main-menu" class="sm pixelstrap sm-horizontal">
                             <li>
                                 <div class="mobile-back text-end">@lang('public.back')<i class="fa fa-angle-right ps-2"

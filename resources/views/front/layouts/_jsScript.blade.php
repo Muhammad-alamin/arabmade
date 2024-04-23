@@ -137,22 +137,22 @@ $(".updateWishlist").click(function () {
         })
     });
 
-    
+
     $(document).ready(function(){
-    $('#search').on('keyup', function(){
-        var query = $(this).val();
-        $.ajax({
-            url: "/autoSearch",
-            type: "GET",
-            data: {'search': query},
-            success: function(data){
-                if (data.trim() === "") {
-                    $('.search-results').hide(); // Hide the results if no data
-                } else {
-                    $('.search-results').html(data).show(); // Show and populate results
+        $('#search').on('keyup', function(){
+            var query = $(this).val();
+            $.ajax({
+                url: "/autoSearch",
+                type: "GET",
+                data: {'search': query},
+                success: function(data){
+                    if (data.trim() === "") {
+                        $('.search-results').hide(); // Hide the results if no data
+                    } else {
+                        $('.search-results').html(data).show(); // Show and populate results
+                    }
                 }
-            }
-        });
+            });
     });
 
     // Hide search results when clicking outside the search box or results
@@ -163,9 +163,20 @@ $(".updateWishlist").click(function () {
     });
 });
 
-
 </script>
 
+<script>
+
+$(document).ready(function() {
+    $('#product_search').keypress(function(e) {
+      if (e.which === 13) { // 13 is the key code for Enter
+        e.preventDefault(); // Prevent the default behavior (e.g., form submission)
+        $('#searchForm').submit(); // Submit the form
+            }
+        });
+    });
+    
+</script>
 
 
 <script>

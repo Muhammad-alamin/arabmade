@@ -44,8 +44,9 @@
     border-bottom: none;
 }
 
-
 </style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-DHSJ/kGGSAX1A+eFZyPLga5HDz76PSMNtdPfU9A7kPMzrc9QI8k0ekntucWdxrOrbQusqyWbFXQNyUj5IOaK9g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 <div class="dark-layout" style="background-color: #222">
     <div class="container">
@@ -55,7 +56,12 @@
                     <div class="subscribe-block">
                         <form>
                             <div class="form-group search-container">
-                                <input type="text" name="search" style="font-size: 15px;" class="form-control" id="search" placeholder="@lang('public.search_product')">
+                                <div class="input-group" style="border: 4px solid transparent; margin-left: calc(var(--bs-border-width) * -1);">
+                                    <input type="text" name="search" style="font-size: 15px;" class="form-control" id="search" placeholder="@lang('public.search_product')">
+                                    <div class="input-group-append" style="--bs-border-width: 4px;">
+                                        <span class="input-group-text"><i class="fas fa-search"></i></span> <!-- Font Awesome search icon -->
+                                    </div>
+                                </div>
                                 <div class="search-results"></div>
                             </div>
                         </form>
@@ -65,9 +71,6 @@
         </section>
     </div>
 </div>
-
-
-
 <!-- Paragraph-->
 <div class="title1 section-t-space">
     {{-- <h4>@lang('public.special_offer')</h4> --}}

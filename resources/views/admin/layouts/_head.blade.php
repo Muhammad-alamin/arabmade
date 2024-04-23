@@ -11,7 +11,7 @@
     <!-- Fav Icon  -->
     <link rel="shortcut icon" href="{{ asset('images/favicon-96x96.png') }}">
     <!-- Page Title  -->
-    <title>Kraftee Ecom | Admin Panel</title>
+    <title>Arabe Made Ecom Marketplace | Admin Panel</title>
     <!-- StyleSheets  -->
     <link rel="stylesheet" href="{{asset('assets/css/dashlite.css')}}">
     <link id="skin-default" rel="stylesheet" href="{{asset('assets/css/theme.css')}}">
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="{{asset('assets/css/editors/tinymce.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/editors/summernote.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/dark-mode.css')}}">
-    
+
 
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 </head>

@@ -367,40 +367,40 @@ class HomeController extends Controller
     }
 
 
-//     public function search(Request $request){
+    public function product_search(Request $request){
 
-//         $append = [];
+        $append = [];
 
-// //        $products = Product::where('product_name', 'LIKE','%'.$searchingData.'%');
-//         $products = Product::orderBy('id', 'desc');
+//        $products = Product::where('product_name', 'LIKE','%'.$searchingData.'%');
+        $products = Product::orderBy('id', 'desc');
 
-//         if ($request->product_search != null) {
-//             $products = $products->where(function($query) use($request) {
-//                 return $query->where('product_name', 'like', '%' . $request->product_search . '%');
-//             });
-//             $append['product_search'] = $request->product_search;
-//         }
-// //       $searchingData = $request->input('product_search');
-//        $products = $products->paginate(9)->appends($append);
-// //        echo "<pre>";print_r($data);die;
-//         $categories = Category::orderBy('id', 'desc')->get();
-//         // $services = Category::where('types','=','service')->orderBy('id', 'desc')->get();
-//         $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
-//         return view('front.product', compact('products', 'categories', 'brand'));
-// //        return view('front.product_search.view')->with('products',$products);
-//     }
-
-public function search(Request $request){
-    $products = Product::orderBy('id', 'desc');
-
-    if ($request->has('product_search')) {
-        $products = $products->where('product_name', 'like', '%' . $request->product_search . '%');
+        if ($request->product_search != null) {
+            $products = $products->where(function($query) use($request) {
+                return $query->where('product_name', 'like', '%' . $request->product_search . '%');
+            });
+            $append['product_search'] = $request->product_search;
+        }
+//       $searchingData = $request->input('product_search');
+       $products = $products->paginate(12)->appends($append);
+//        echo "<pre>";print_r($data);die;
+        $categories = Category::orderBy('id', 'desc')->get();
+        // $services = Category::where('types','=','service')->orderBy('id', 'desc')->get();
+        $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
+        return view('front.product', compact('products', 'categories', 'brand'));
+//        return view('front.product_search.view')->with('products',$products);
     }
 
-    $products = $products->get();
+// public function search(Request $request){
+//     $products = Product::orderBy('id', 'desc');
 
-    return view('front.search_results')->with('products', $products);
-}
+//     if ($request->has('product_search')) {
+//         $products = $products->where('product_name', 'like', '%' . $request->product_search . '%');
+//     }
+
+//     $products = $products->get();
+
+//     return view('front.search_results')->with('products', $products);
+// }
 
 
 public function autocompleteSearch(Request $request)

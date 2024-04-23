@@ -149,7 +149,7 @@
                         ?>
                         <!-- Country filter start here -->
                         <div class="collection-collapse-block border-0 open">
-                            <h3 class="collapse-block-title">@lang('public.filter by country')</h3>
+                            <h3 class="collapse-block-title">@lang('public.filter_by_country')</h3>
                             <br>
                             <div class="collection-collapse-block-content">
                                 <div class="collection-brand-filter" style="max-height: 200px; overflow-y: auto;">

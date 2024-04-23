@@ -538,6 +538,10 @@ Route::get('track/order/status',[HomeController::class,'trackOrder'])->name('tra
 
 Route::post('/store-country', [HomeController::class,'storeCountry'])->name('store.country');
 
+//normal search
+
+Route::get('/product_search',[HomeController::class,'product_search'])->name('front.product.search');
+
 
 //front customer account
 Route::middleware(['auth','prevent-back-history'])->group(function (){

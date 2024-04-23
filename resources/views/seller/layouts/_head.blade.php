@@ -11,7 +11,7 @@
     <!-- Fav Icon  -->
     <link rel="shortcut icon" href="{{ asset('images/favicon-96x96.png') }}">
     <!-- Page Title  -->
-    <title>Kraftee Ecom Marketplace | Vendor Panel</title>
+    <title>Arabe Made Ecom Marketplace | Vendor Panel</title>
     <!-- StyleSheets  -->
     <link rel="stylesheet" href="{{asset('seller/assets/css/dashlite.css')}}">
 
@@ -31,6 +31,6 @@
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/jquery.modal/0.9.1/jquery.modal.min.css" />
 
-    
+
 </head>
 

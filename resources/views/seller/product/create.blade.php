@@ -52,7 +52,7 @@
                                                     <div class="form-group">
                                                         <div class="form-control-wrap">
                                                             <label for="product_name" class="form-label">@lang('public.product_name')</label>
-                                                            <input type="text" class="form-control" name="product_name" id="product_name" value="" placeholder="@lang('public.enter_product_name')">
+                                                            <input type="text" class="form-control" name="product_name" id="product_name" value="{{ old('product_name') }}" placeholder="@lang('public.enter_product_name')">
                                                             @error('product_name')<i class="text-danger">{{$message}}</i>@enderror
                                                         </div>
                                                     </div>
