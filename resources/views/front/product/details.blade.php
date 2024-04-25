@@ -598,6 +598,225 @@
                             <div id="selectSize" class="addeffect-section product-description border-product">
                                 <h6 class="product-title">@lang('public.supplier_info')</h6>
                                 <br>
+                                <?php
+                                    // Mapping of country names to flag image URLs
+                                    $countryFlags = [
+                                        "Afghanistan" => "https://flagpedia.net/data/flags/normal/af.png",
+                                        "Albania" => "https://flagpedia.net/data/flags/normal/al.png",
+                                        "Algeria" => "https://flagpedia.net/data/flags/normal/dz.png",
+                                        "Andorra" => "https://flagpedia.net/data/flags/normal/ad.png",
+                                        "Angola" => "https://flagpedia.net/data/flags/normal/ao.png",
+                                        "Antigua and Barbuda" => "https://flagpedia.net/data/flags/normal/ag.png",
+                                        "Argentina" => "https://flagpedia.net/data/flags/normal/ar.png",
+                                        "Armenia" => "https://flagpedia.net/data/flags/normal/am.png",
+                                        "Australia" => "https://flagpedia.net/data/flags/normal/au.png",
+                                        "Austria" => "https://flagpedia.net/data/flags/normal/at.png",
+                                        "Azerbaijan" => "https://flagpedia.net/data/flags/normal/az.png",
+                                        "Bahamas" => "https://flagpedia.net/data/flags/normal/bs.png",
+                                        "Bahrain" => "https://flagpedia.net/data/flags/normal/bh.png",
+                                        "Bangladesh" => "https://flagpedia.net/data/flags/normal/bd.png",
+                                        "Barbados" => "https://flagpedia.net/data/flags/normal/bb.png",
+                                        "Belarus" => "https://flagpedia.net/data/flags/normal/by.png",
+                                        "Belgium" => "https://flagpedia.net/data/flags/normal/be.png",
+                                        "Belize" => "https://flagpedia.net/data/flags/normal/bz.png",
+                                        "Benin" => "https://flagpedia.net/data/flags/normal/bj.png",
+                                        "Bhutan" => "https://flagpedia.net/data/flags/normal/bt.png",
+                                        "Bolivia" => "https://flagpedia.net/data/flags/normal/bo.png",
+                                        "Bosnia and Herzegovina" => "https://flagpedia.net/data/flags/normal/ba.png",
+                                        "Botswana" => "https://flagpedia.net/data/flags/normal/bw.png",
+                                        "Brazil" => "https://flagpedia.net/data/flags/normal/br.png",
+                                        "Brunei" => "https://flagpedia.net/data/flags/normal/bn.png",
+                                        "Bulgaria" => "https://flagpedia.net/data/flags/normal/bg.png",
+                                        "Burkina Faso" => "https://flagpedia.net/data/flags/normal/bf.png",
+                                        "Burundi" => "https://flagpedia.net/data/flags/normal/bi.png",
+                                        "Cabo Verde" => "https://flagpedia.net/data/flags/normal/cv.png",
+                                        "Cambodia" => "https://flagpedia.net/data/flags/normal/kh.png",
+                                        "Cameroon" => "https://flagpedia.net/data/flags/normal/cm.png",
+                                        "Canada" => "https://flagpedia.net/data/flags/normal/ca.png",
+                                        "Central African Republic" => "https://flagpedia.net/data/flags/normal/cf.png",
+                                        "Chad" => "https://flagpedia.net/data/flags/normal/td.png",
+                                        "Chile" => "https://flagpedia.net/data/flags/normal/cl.png",
+                                        "China" => "https://flagpedia.net/data/flags/normal/cn.png",
+                                        "Colombia" => "https://flagpedia.net/data/flags/normal/co.png",
+                                        "Comoros" => "https://flagpedia.net/data/flags/normal/km.png",
+                                        "Congo (Democratic Republic of the)" => "https://flagpedia.net/data/flags/normal/cd.png",
+                                        "Congo (Republic of the)" => "https://flagpedia.net/data/flags/normal/cg.png",
+                                        "Costa Rica" => "https://flagpedia.net/data/flags/normal/cr.png",
+                                        "Croatia" => "https://flagpedia.net/data/flags/normal/hr.png",
+                                        "Cuba" => "https://flagpedia.net/data/flags/normal/cu.png",
+                                        "Cyprus" => "https://flagpedia.net/data/flags/normal/cy.png",
+                                        "Czech Republic" => "https://flagpedia.net/data/flags/normal/cz.png",
+                                        "Denmark" => "https://flagpedia.net/data/flags/normal/dk.png",
+                                        "Djibouti" => "https://flagpedia.net/data/flags/normal/dj.png",
+                                        "Dominica" => "https://flagpedia.net/data/flags/normal/dm.png",
+                                        "Dominican Republic" => "https://flagpedia.net/data/flags/normal/do.png",
+                                        "East Timor" => "https://flagpedia.net/data/flags/normal/tl.png",
+                                        "Ecuador" => "https://flagpedia.net/data/flags/normal/ec.png",
+                                        "Egypt" => "https://flagpedia.net/data/flags/normal/eg.png",
+                                        "El Salvador" => "https://flagpedia.net/data/flags/normal/sv.png",
+                                        "Equatorial Guinea" => "https://flagpedia.net/data/flags/normal/gq.png",
+                                        "Eritrea" => "https://flagpedia.net/data/flags/normal/er.png",
+                                        "Estonia" => "https://flagpedia.net/data/flags/normal/ee.png",
+                                        "Eswatini" => "https://flagpedia.net/data/flags/normal/sz.png",
+                                        "Ethiopia" => "https://flagpedia.net/data/flags/normal/et.png",
+                                        "Fiji" => "https://flagpedia.net/data/flags/normal/fj.png",
+                                        "Finland" => "https://flagpedia.net/data/flags/normal/fi.png",
+                                        "France" => "https://flagpedia.net/data/flags/normal/fr.png",
+                                        "Gabon" => "https://flagpedia.net/data/flags/normal/ga.png",
+                                        "Gambia" => "https://flagpedia.net/data/flags/normal/gm.png",
+                                        "Georgia" => "https://flagpedia.net/data/flags/normal/ge.png",
+                                        "Germany" => "https://flagpedia.net/data/flags/normal/de.png",
+                                        "Ghana" => "https://flagpedia.net/data/flags/normal/gh.png",
+                                        "Greece" => "https://flagpedia.net/data/flags/normal/gr.png",
+                                        "Grenada" => "https://flagpedia.net/data/flags/normal/gd.png",
+                                        "Guatemala" => "https://flagpedia.net/data/flags/normal/gt.png",
+                                        "Guinea" => "https://flagpedia.net/data/flags/normal/gn.png",
+                                        "Guinea-Bissau" => "https://flagpedia.net/data/flags/normal/gw.png",
+                                        "Guyana" => "https://flagpedia.net/data/flags/normal/gy.png",
+                                        "Haiti" => "https://flagpedia.net/data/flags/normal/ht.png",
+                                        "Honduras" => "https://flagpedia.net/data/flags/normal/hn.png",
+                                        "Hungary" => "https://flagpedia.net/data/flags/normal/hu.png",
+                                        "Iceland" => "https://flagpedia.net/data/flags/normal/is.png",
+                                        "India" => "https://flagpedia.net/data/flags/normal/in.png",
+                                        "Indonesia" => "https://flagpedia.net/data/flags/normal/id.png",
+                                        "Iran" => "https://flagpedia.net/data/flags/normal/ir.png",
+                                        "Iraq" => "https://flagpedia.net/data/flags/normal/iq.png",
+                                        "Ireland" => "https://flagpedia.net/data/flags/normal/ie.png",
+                                        "Israel" => "https://flagpedia.net/data/flags/normal/il.png",
+                                        "Italy" => "https://flagpedia.net/data/flags/normal/it.png",
+                                        "Jamaica" => "https://flagpedia.net/data/flags/normal/jm.png",
+                                        "Japan" => "https://flagpedia.net/data/flags/normal/jp.png",
+                                        "Jordan" => "https://flagpedia.net/data/flags/normal/jo.png",
+                                        "Kazakhstan" => "https://flagpedia.net/data/flags/normal/kz.png",
+                                        "Kenya" => "https://flagpedia.net/data/flags/normal/ke.png",
+                                        "Kiribati" => "https://flagpedia.net/data/flags/normal/ki.png",
+                                        "Kosovo" => "https://flagpedia.net/data/flags/normal/xk.png",
+                                        "Kuwait" => "https://flagpedia.net/data/flags/normal/kw.png",
+                                        "Kyrgyzstan" => "https://flagpedia.net/data/flags/normal/kg.png",
+                                        "Laos" => "https://flagpedia.net/data/flags/normal/la.png",
+                                        "Latvia" => "https://flagpedia.net/data/flags/normal/lv.png",
+                                        "Lebanon" => "https://flagpedia.net/data/flags/normal/lb.png",
+                                        "Lesotho" => "https://flagpedia.net/data/flags/normal/ls.png",
+                                        "Liberia" => "https://flagpedia.net/data/flags/normal/lr.png",
+                                        "Libya" => "https://flagpedia.net/data/flags/normal/ly.png",
+                                        "Liechtenstein" => "https://flagpedia.net/data/flags/normal/li.png",
+                                        "Lithuania" => "https://flagpedia.net/data/flags/normal/lt.png",
+                                        "Luxembourg" => "https://flagpedia.net/data/flags/normal/lu.png",
+                                        "Madagascar" => "https://flagpedia.net/data/flags/normal/mg.png",
+                                        "Malawi" => "https://flagpedia.net/data/flags/normal/mw.png",
+                                        "Malaysia" => "https://flagpedia.net/data/flags/normal/my.png",
+                                        "Maldives" => "https://flagpedia.net/data/flags/normal/mv.png",
+                                        "Mali" => "https://flagpedia.net/data/flags/normal/ml.png",
+                                        "Malta" => "https://flagpedia.net/data/flags/normal/mt.png",
+                                        "Marshall Islands" => "https://flagpedia.net/data/flags/normal/mh.png",
+                                        "Mauritania" => "https://flagpedia.net/data/flags/normal/mr.png",
+                                        "Mauritius" => "https://flagpedia.net/data/flags/normal/mu.png",
+                                        "Mexico" => "https://flagpedia.net/data/flags/normal/mx.png",
+                                        "Micronesia" => "https://flagpedia.net/data/flags/normal/fm.png",
+                                        "Moldova" => "https://flagpedia.net/data/flags/normal/md.png",
+                                        "Monaco" => "https://flagpedia.net/data/flags/normal/mc.png",
+                                        "Mongolia" => "https://flagpedia.net/data/flags/normal/mn.png",
+                                        "Montenegro" => "https://flagpedia.net/data/flags/normal/me.png",
+                                        "Morocco" => "https://flagpedia.net/data/flags/normal/ma.png",
+                                        "Mozambique" => "https://flagpedia.net/data/flags/normal/mz.png",
+                                        "Myanmar" => "https://flagpedia.net/data/flags/normal/mm.png",
+                                        "Namibia" => "https://flagpedia.net/data/flags/normal/na.png",
+                                        "Nauru" => "https://flagpedia.net/data/flags/normal/nr.png",
+                                        "Nepal" => "https://flagpedia.net/data/flags/normal/np.png",
+                                        "Netherlands" => "https://flagpedia.net/data/flags/normal/nl.png",
+                                        "New Zealand" => "https://flagpedia.net/data/flags/normal/nz.png",
+                                        "Nicaragua" => "https://flagpedia.net/data/flags/normal/ni.png",
+                                        "Niger" => "https://flagpedia.net/data/flags/normal/ne.png",
+                                        "Nigeria" => "https://flagpedia.net/data/flags/normal/ng.png",
+                                        "North Korea" => "https://flagpedia.net/data/flags/normal/kp.png",
+                                        "North Macedonia" => "https://flagpedia.net/data/flags/normal/mk.png",
+                                        "Norway" => "https://flagpedia.net/data/flags/normal/no.png",
+                                        "Oman" => "https://flagpedia.net/data/flags/normal/om.png",
+                                        "Pakistan" => "https://flagpedia.net/data/flags/normal/pk.png",
+                                        "Palau" => "https://flagpedia.net/data/flags/normal/pw.png",
+                                        "Palestine" => "https://flagpedia.net/data/flags/normal/ps.png",
+                                        "Panama" => "https://flagpedia.net/data/flags/normal/pa.png",
+                                        "Papua New Guinea" => "https://flagpedia.net/data/flags/normal/pg.png",
+                                        "Paraguay" => "https://flagpedia.net/data/flags/normal/py.png",
+                                        "Peru" => "https://flagpedia.net/data/flags/normal/pe.png",
+                                        "Philippines" => "https://flagpedia.net/data/flags/normal/ph.png",
+                                        "Poland" => "https://flagpedia.net/data/flags/normal/pl.png",
+                                        "Portugal" => "https://flagpedia.net/data/flags/normal/pt.png",
+                                        "Qatar" => "https://flagpedia.net/data/flags/normal/qa.png",
+                                        "Romania" => "https://flagpedia.net/data/flags/normal/ro.png",
+                                        "Russia" => "https://flagpedia.net/data/flags/normal/ru.png",
+                                        "Rwanda" => "https://flagpedia.net/data/flags/normal/rw.png",
+                                        "Saint Kitts and Nevis" => "https://flagpedia.net/data/flags/normal/kn.png",
+                                        "Saint Lucia" => "https://flagpedia.net/data/flags/normal/lc.png",
+                                        "Saint Vincent and the Grenadines" => "https://flagpedia.net/data/flags/normal/vc.png",
+                                        "Samoa" => "https://flagpedia.net/data/flags/normal/ws.png",
+                                        "San Marino" => "https://flagpedia.net/data/flags/normal/sm.png",
+                                        "Sao Tome and Principe" => "https://flagpedia.net/data/flags/normal/st.png",
+                                        "Saudi Arabia" => "https://flagpedia.net/data/flags/normal/sa.png",
+                                        "Senegal" => "https://flagpedia.net/data/flags/normal/sn.png",
+                                        "Serbia" => "https://flagpedia.net/data/flags/normal/rs.png",
+                                        "Seychelles" => "https://flagpedia.net/data/flags/normal/sc.png",
+                                        "Sierra Leone" => "https://flagpedia.net/data/flags/normal/sl.png",
+                                        "Singapore" => "https://flagpedia.net/data/flags/normal/sg.png",
+                                        "Slovakia" => "https://flagpedia.net/data/flags/normal/sk.png",
+                                        "Slovenia" => "https://flagpedia.net/data/flags/normal/si.png",
+                                        "Solomon Islands" => "https://flagpedia.net/data/flags/normal/sb.png",
+                                        "Somalia" => "https://flagpedia.net/data/flags/normal/so.png",
+                                        "South Africa" => "https://flagpedia.net/data/flags/normal/za.png",
+                                        "South Korea" => "https://flagpedia.net/data/flags/normal/kr.png",
+                                        "South Sudan" => "https://flagpedia.net/data/flags/normal/ss.png",
+                                        "Spain" => "https://flagpedia.net/data/flags/normal/es.png",
+                                        "Sri Lanka" => "https://flagpedia.net/data/flags/normal/lk.png",
+                                        "Sudan" => "https://flagpedia.net/data/flags/normal/sd.png",
+                                        "Suriname" => "https://flagpedia.net/data/flags/normal/sr.png",
+                                        "Sweden" => "https://flagpedia.net/data/flags/normal/se.png",
+                                        "Switzerland" => "https://flagpedia.net/data/flags/normal/ch.png",
+                                        "Syria" => "https://flagpedia.net/data/flags/normal/sy.png",
+                                        "Taiwan" => "https://flagpedia.net/data/flags/normal/tw.png",
+                                        "Tajikistan" => "https://flagpedia.net/data/flags/normal/tj.png",
+                                        "Tanzania" => "https://flagpedia.net/data/flags/normal/tz.png",
+                                        "Thailand" => "https://flagpedia.net/data/flags/normal/th.png",
+                                        "Togo" => "https://flagpedia.net/data/flags/normal/tg.png",
+                                        "Tonga" => "https://flagpedia.net/data/flags/normal/to.png",
+                                        "Trinidad and Tobago" => "https://flagpedia.net/data/flags/normal/tt.png",
+                                        "Tunisia" => "https://flagpedia.net/data/flags/normal/tn.png",
+                                        "Turkey" => "https://flagpedia.net/data/flags/normal/tr.png",
+                                        "Turkmenistan" => "https://flagpedia.net/data/flags/normal/tm.png",
+                                        "Tuvalu" => "https://flagpedia.net/data/flags/normal/tv.png",
+                                        "Uganda" => "https://flagpedia.net/data/flags/normal/ug.png",
+                                        "Ukraine" => "https://flagpedia.net/data/flags/normal/ua.png",
+                                        "United Arab Emirates" => "https://flagpedia.net/data/flags/normal/ae.png",
+                                        "United Kingdom" => "https://flagpedia.net/data/flags/normal/gb.png",
+                                        "United States" => "https://flagpedia.net/data/flags/normal/us.png",
+                                        "Uruguay" => "https://flagpedia.net/data/flags/normal/uy.png",
+                                        "Uzbekistan" => "https://flagpedia.net/data/flags/normal/uz.png",
+                                        "Vanuatu" => "https://flagpedia.net/data/flags/normal/vu.png",
+                                        "Vatican City" => "https://flagpedia.net/data/flags/normal/va.png",
+                                        "Venezuela" => "https://flagpedia.net/data/flags/normal/ve.png",
+                                        "Vietnam" => "https://flagpedia.net/data/flags/normal/vn.png",
+                                        "Yemen" => "https://flagpedia.net/data/flags/normal/ye.png",
+                                        "Zambia" => "https://flagpedia.net/data/flags/normal/zm.png",
+                                        "Zimbabwe" => "https://flagpedia.net/data/flags/normal/zw.png",
+                                    ];
+
+                                    // Retrieve product_country from your product table
+                                    $productCountry = $product->product_country; // Replace this with the actual value from your product table
+
+                                    // Check if the product_country exists in the mapping
+                                    if (array_key_exists($productCountry, $countryFlags)) {
+                                        // Generate HTML code to display the flag image
+                                        $flagImageUrl = $countryFlags[$productCountry];
+                                        $flagHtml = '<img src="' . $flagImageUrl . '" style="width: 20px; height: 20px" alt="' . $productCountry . ' Flag">';
+                                    } else {
+                                        // Handle the case where the country is not found in the mapping
+                                        $flagHtml = 'Flag not found for ' . $productCountry;
+                                    }
+
+                                    // Generate HTML for the <p> tag
+                                    $pTagHtml = '<p class="font-16 color-brand-3">' . $flagHtml . '</p>';
+
+                                    ?>
+
                                 @if ($product->user->verified_vendor == 1)
                                     <div class="col-lg-12 col-md-12 mb-20">
                                         <div class="sidebar-ads">
@@ -609,9 +828,11 @@
                                                 <h6 class="font-25" style="font-size: 18px; font-weight:bold;">{{ $product->user->name }}</h6>
                                                 <br>
                                                 <p class="font-16 color-brand-3">
-                                                    <img src="{{ asset('images/india_flag_icon.png') }}" style="width: 20px; height: 20px">
+                                                    <?php
+                                                    echo $pTagHtml;
+                                                    ?>
                                                 </p>
-                                                <p class="font-16 color-brand-3">@lang('public.location'): <span class=" mb-5">@lang('public.india')</span></p>
+                                                <p class="font-16 color-brand-3">@lang('public.location'): <span class=" mb-5"> <?php echo $productCountry; ?></span></p>
                                                 <br>
                                                 <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">@lang('public.visit_store')</a>
                                             </div>
@@ -626,9 +847,11 @@
                                                 <h6 class="font-25" style="font-size: 18px; font-weight:bold;">{{ $product->user->name }}</h6>
                                                 <br>
                                                 <p class="font-16 color-brand-3">
-                                                    <img src="{{ asset('images/india_flag_icon.png') }}" style="width: 20px; height: 20px">
+                                                    <?php
+                                                    echo $pTagHtml;
+                                                    ?>
                                                 </p>
-                                                <p class="font-16 color-brand-3">@lang('public.location'): <span class=" mb-5">@lang('public.india')</span></p>
+                                                <p class="font-16 color-brand-3">@lang('public.location'): <span class=" mb-5"> <?php echo $productCountry; ?></span></p>
                                                 <br>
                                                 <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">@lang('public.visit_store')</a>
                                             </div>
@@ -642,9 +865,11 @@
                                                 <h6 class="font-25" style="font-size: 18px; font-weight:bold;">{{ $product->user->name }}</h6>
                                                 <br>
                                                 <p class="font-16 color-brand-3">
-                                                    <img src="{{ asset('images/india_flag_icon.png') }}" style="width: 20px; height: 20px">
+                                                    <?php
+                                                    echo $pTagHtml;
+                                                    ?>
                                                 </p>
-                                                <p class="font-16 color-brand-3">@lang('public.location'): <span class=" mb-5">@lang('public.india')</span></p>
+                                                <p class="font-16 color-brand-3">@lang('public.location'): <span class=" mb-5"> <?php echo $productCountry; ?></span></p>
                                                 <br>
                                                 <a href="{{ route('vendor.details',encrypt($product->user->id)) }}" style="margin-right: 10px;" class="btn btn-outline me-3">@lang('public.visit_store')</a>
                                             </div>
