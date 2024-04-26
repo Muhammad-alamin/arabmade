@@ -15,9 +15,10 @@
 <script>
 
     $('#js-example-basic-hide-search-multi').select2({
+        placeholder: "Select countries",
+        allowClear: true
 });
 </script>
-
 
 <script>
    document.getElementById('countries').addEventListener('change', function() {

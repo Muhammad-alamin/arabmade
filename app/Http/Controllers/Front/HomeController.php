@@ -44,27 +44,29 @@ class HomeController extends Controller
         $selectedCountry = session()->get('selected_country'); // Get the selected country from the session
 
         // Fetch products based on the selected country
-        $data['featured_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])
-                                            ->where('featured_products', 1)
-                                            ->where('product_country', $selectedCountry)
-                                            ->limit(4)
-                                            ->get();
+        $featured_products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])
+                                    ->where('featured_products', 1)
+                                    ->whereJsonContains('deliver_to_countries', $selectedCountry)
+                                    ->limit(4)
+                                    ->get();
 
-        $data['best_selling_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])
-                                                ->where('best_selling_products', 1)
-                                                ->where('product_country', $selectedCountry)
-                                                ->limit(4)
-                                                ->get();
+        $best_selling_products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])
+                                        ->where('best_selling_products', 1)
+                                        ->whereJsonContains('deliver_to_countries', $selectedCountry)
+                                        ->limit(4)
+                                        ->get();
 
-        $data['popular_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])
-                                            ->where('popular_products', 1)
-                                            ->where('product_country', $selectedCountry)
-                                            ->limit(4)
-                                            ->get();
+        $popular_products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])
+                                    ->where('popular_products', 1)
+                                    ->whereJsonContains('deliver_to_countries', $selectedCountry)
+                                    ->limit(4)
+                                    ->get();
 
         $products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->get();
-        return view("front.home",$data , compact('products'));
+
+        return view("front.home", compact('data', 'products', 'featured_products', 'best_selling_products', 'popular_products'));
     }
+
 
     public function vendorDetails($id)
     {
@@ -249,7 +251,8 @@ class HomeController extends Controller
             $selectedCountry = session()->get('selected_country');
 
             if ($selectedCountry) {
-                $query->where('product_country', $selectedCountry);
+                // Modify the query to check if the selected country is in the deliver_to_countries column
+                $query->whereJsonContains('deliver_to_countries', $selectedCountry);
             }
         }
 
@@ -337,7 +340,7 @@ class HomeController extends Controller
             $query->whereIn('product_country', $countryFilters);
         } elseif ($selectedCountry) {
             // If country filter is not provided, use the selected country from session
-            $query->where('product_country', $selectedCountry);
+            $query->whereJsonContains('deliver_to_countries', $selectedCountry);
         }
 
         // Apply other filters (sorting, brand filter, price range) here...
@@ -365,6 +368,7 @@ class HomeController extends Controller
 
         return $query;
     }
+
 
 
     public function product_search(Request $request){

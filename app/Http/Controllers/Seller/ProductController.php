@@ -386,60 +386,58 @@ class ProductController extends Controller
             $data =  new Product();
 
             // Get the selected countries from the request
-$selectedCountries = (array) $request->input('countries');
-// If "All Over the World" is selected, replace it with all country names
-if (($key = array_search('all', $selectedCountries)) !== false) {
+            $selectedCountries = (array) $request->input('countries');
+            // If "All Over the World" is selected, replace it with all country names
+            if (($key = array_search('all', $selectedCountries)) !== false) {
 
-    $allCountries = $this->getAllCountries(); // Replace this with your function to get all country names
+                $allCountries = $this->getAllCountries(); // Replace this with your function to get all country names
 
-    unset($selectedCountries[$key]);
-    $selectedCountries = array_merge($selectedCountries, $allCountries);
-}
+                unset($selectedCountries[$key]);
+                $selectedCountries = array_merge($selectedCountries, $allCountries);
+            }
 
-// Define an array to hold functions for each option
-$optionFunctions = [
-    'all_over_arabs' => 'getAllArabCountries',
-    'all_over_asia' => 'getAllAsianCountries',
-    'all_over_europe' => 'getAllEuropeanCountries',
-    'all_over_america' => 'getAllAmericanCountries'
-];
+            // Define an array to hold functions for each option
+            $optionFunctions = [
+                'all_over_arabs' => 'getAllArabCountries',
+                'all_over_asia' => 'getAllAsianCountries',
+                'all_over_europe' => 'getAllEuropeanCountries',
+                'all_over_america' => 'getAllAmericanCountries'
+            ];
 
-// Initialize an empty array to store merged countries
-$mergedCountries = [];
+            // Initialize an empty array to store merged countries
+            $mergedCountries = [];
 
-// Iterate over each selected option
-foreach ($selectedCountries as $selectedOption) {
-    // Check if the selected option exists in the $optionFunctions array
-    if (array_key_exists($selectedOption, $optionFunctions)) {
-        // Retrieve the function name corresponding to the selected option
-        $functionName = $optionFunctions[$selectedOption];
+            // Iterate over each selected option
+            foreach ($selectedCountries as $selectedOption) {
+                // Check if the selected option exists in the $optionFunctions array
+                if (array_key_exists($selectedOption, $optionFunctions)) {
+                    // Retrieve the function name corresponding to the selected option
+                    $functionName = $optionFunctions[$selectedOption];
 
-        // Call the function dynamically to get countries for the selected option
-        $countriesToAdd = $this->$functionName(); // Example: $this->getAllArabCountries()
+                    // Call the function dynamically to get countries for the selected option
+                    $countriesToAdd = $this->$functionName(); // Example: $this->getAllArabCountries()
 
-        // Merge the countries with the mergedCountries array
-        $mergedCountries = array_merge($mergedCountries, $countriesToAdd);
-    }
-}
+                    // Merge the countries with the mergedCountries array
+                    $mergedCountries = array_merge($mergedCountries, $countriesToAdd);
+                }
+            }
 
-// Merge the mergedCountries array with the selected countries array
-$selectedCountries = array_merge($selectedCountries, $mergedCountries);
+            // Merge the mergedCountries array with the selected countries array
+            $selectedCountries = array_merge($selectedCountries, $mergedCountries);
 
-// // Remove options like "all_over_asia" and "all_over_america"
-// $selectedCountries = array_filter($selectedCountries, function ($value) {
-//     return !in_array($value, ['all_over_asia', 'all_over_america', 'all_over_europe', 'all_over_arabs']);
-// });
+            // // Remove options like "all_over_asia" and "all_over_america"
+            // $selectedCountries = array_filter($selectedCountries, function ($value) {
+            //     return !in_array($value, ['all_over_asia', 'all_over_america', 'all_over_europe', 'all_over_arabs']);
+            // });
 
-// Remove duplicates from the selected countries array
-$selectedCountries = array_unique($selectedCountries);
+            // Remove duplicates from the selected countries array
+            $selectedCountries = array_unique($selectedCountries);
 
-// Reindex the array numerically
-$selectedCountries = array_values($selectedCountries);
+            // Reindex the array numerically
+            $selectedCountries = array_values($selectedCountries);
 
-// Encode the selected countries array to JSON and assign it to the deliver_to_countries property
-$data->deliver_to_countries = json_encode($selectedCountries);
-
-
+            // Encode the selected countries array to JSON and assign it to the deliver_to_countries property
+            $data->deliver_to_countries = json_encode($selectedCountries);
 
 
             $data->category_id = $request->category_id;
@@ -596,14 +594,19 @@ $data->deliver_to_countries = json_encode($selectedCountries);
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
+
     public function edit($id)
     {
         $d_id = decrypt($id);
         $product = Product::with(['attributes', 'priceRanges', 'subCategory'])->findOrFail($d_id);
-        // dd($product);
+
+        // Decode the JSON string into an array
+        $deliverToCountries = json_decode($product->deliver_to_countries);
+
         $categories = Category::all();
-        return view('seller.product.edit', compact('product', 'categories'));
+        return view('seller.product.edit', compact('product', 'categories', 'deliverToCountries'));
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -633,10 +636,65 @@ $data->deliver_to_countries = json_encode($selectedCountries);
                 'stock' => 'required',
                 'product_status' => 'required',
                 'product_country' => 'required',
+
 //            'video' => 'mimes:mp4,ogx,oga,ogv,ogg,webm',
             ]);
 
             $data = Product::find($d_id);
+
+            // Get the selected countries from the request
+            $selectedCountries = (array) $request->input('countries');
+            // If "All Over the World" is selected, replace it with all country names
+            if (($key = array_search('all', $selectedCountries)) !== false) {
+
+                $allCountries = $this->getAllCountries(); // Replace this with your function to get all country names
+
+                unset($selectedCountries[$key]);
+                $selectedCountries = array_merge($selectedCountries, $allCountries);
+            }
+
+            // Define an array to hold functions for each option
+            $optionFunctions = [
+                'all_over_arabs' => 'getAllArabCountries',
+                'all_over_asia' => 'getAllAsianCountries',
+                'all_over_europe' => 'getAllEuropeanCountries',
+                'all_over_america' => 'getAllAmericanCountries'
+            ];
+
+            // Initialize an empty array to store merged countries
+            $mergedCountries = [];
+
+            // Iterate over each selected option
+            foreach ($selectedCountries as $selectedOption) {
+                // Check if the selected option exists in the $optionFunctions array
+                if (array_key_exists($selectedOption, $optionFunctions)) {
+                    // Retrieve the function name corresponding to the selected option
+                    $functionName = $optionFunctions[$selectedOption];
+
+                    // Call the function dynamically to get countries for the selected option
+                    $countriesToAdd = $this->$functionName(); // Example: $this->getAllArabCountries()
+
+                    // Merge the countries with the mergedCountries array
+                    $mergedCountries = array_merge($mergedCountries, $countriesToAdd);
+                }
+            }
+
+            // Merge the mergedCountries array with the selected countries array
+            $selectedCountries = array_merge($selectedCountries, $mergedCountries);
+
+            // // Remove options like "all_over_asia" and "all_over_america"
+            // $selectedCountries = array_filter($selectedCountries, function ($value) {
+            //     return !in_array($value, ['all_over_asia', 'all_over_america', 'all_over_europe', 'all_over_arabs']);
+            // });
+
+            // Remove duplicates from the selected countries array
+            $selectedCountries = array_unique($selectedCountries);
+
+            // Reindex the array numerically
+            $selectedCountries = array_values($selectedCountries);
+
+            // Encode the selected countries array to JSON and assign it to the deliver_to_countries property
+            $data->deliver_to_countries = json_encode($selectedCountries);
 
             $data->category_id = $request->category_id;
             $data->sub_category_id = $request->parent_sub_cat;
@@ -791,28 +849,31 @@ $data->deliver_to_countries = json_encode($selectedCountries);
            // Update product price ranges
             $priceRanges = ProductPriceRange::where('product_id', $d_id)->get();
 
-            foreach ($request->price_range as $key => $price) {
+            if(!empty($request->price_range))
+            {
 
-                    $priceRange = $priceRanges->get($key, new ProductPriceRange());
-                    $priceRange->product_id = $d_id;
-                    $priceRange->selector_range = $request->selector_range[$key] ?? null;
-                    $priceRange->min_quantity_range = $request->min_quantity_range[$key] ?? null;
-                    $priceRange->max_quantity_range = $request->max_quantity_range[$key] ?? null;
-                    $priceRange->price_range = $price;
-                    $priceRange->save();
+                foreach ($request->price_range as $key => $price) {
 
-                // // Skip empty price ranges
-                // if ($price !== null) {
-                //     $priceRange = $priceRanges->get($key, new ProductPriceRange());
-                //     $priceRange->product_id = $d_id;
-                //     $priceRange->selector_range = $request->selector_range[$key] ?? null;
-                //     $priceRange->min_quantity_range = $request->min_quantity_range[$key] ?? null;
-                //     $priceRange->max_quantity_range = $request->max_quantity_range[$key] ?? null;
-                //     $priceRange->price_range = $price;
-                //     $priceRange->save();
-                // }
+                        $priceRange = $priceRanges->get($key, new ProductPriceRange());
+                        $priceRange->product_id = $d_id;
+                        $priceRange->selector_range = $request->selector_range[$key] ?? null;
+                        $priceRange->min_quantity_range = $request->min_quantity_range[$key] ?? null;
+                        $priceRange->max_quantity_range = $request->max_quantity_range[$key] ?? null;
+                        $priceRange->price_range = $price;
+                        $priceRange->save();
+
+                    // // Skip empty price ranges
+                    // if ($price !== null) {
+                    //     $priceRange = $priceRanges->get($key, new ProductPriceRange());
+                    //     $priceRange->product_id = $d_id;
+                    //     $priceRange->selector_range = $request->selector_range[$key] ?? null;
+                    //     $priceRange->min_quantity_range = $request->min_quantity_range[$key] ?? null;
+                    //     $priceRange->max_quantity_range = $request->max_quantity_range[$key] ?? null;
+                    //     $priceRange->price_range = $price;
+                    //     $priceRange->save();
+                    // }
+                }
             }
-
 
             session()->flash('success', 'Product Updated Successfully');
             return redirect()->route('seller.products.index');
