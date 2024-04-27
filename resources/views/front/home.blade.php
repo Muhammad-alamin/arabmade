@@ -392,6 +392,45 @@
 </section>
 <!-- Product slider end -->
 
+<section class="p-0">
+    <div class="slider-animate home-slider">
+        @foreach($sliders as $slider)
+        <div>
+            <div class="home">
+                <img src="{{ asset($slider->slider_image) }}" alt="" class="bg-img blur-up lazyload">
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                            <div class="slider-contain product-detail">
+                                <div>
+                                    @if (app()->getLocale() == "en")
+                                        <h1 class="animated font-cormorant" data-animation-in="fadeInUp"
+                                        data-delay-in="1.3">{{ $slider->slider_title }}</h1>
+                                    <p class="animated d-lg-block d-none" data-delay-in="1.4"
+                                        data-animation-in="fadeInUp">{{ $slider->slider_description }}</p>
+                                    <a href="{{ $slider->link }}" class="btn btn-solid animated" data-animation-in="fadeInUp"
+                                        data-delay-in="0.5">shop now</a>
+                                    @else
+                                        <h1 class="animated font-cormorant" data-animation-in="fadeInUp"
+                                        data-delay-in="1.3">{{ $slider->title_arabic }}</h1>
+                                    <p class="animated d-lg-block d-none" data-delay-in="1.4"
+                                        data-animation-in="fadeInUp">{{ $slider->slider_description_arabic }}</p>
+                                    <a href="{{ $slider->link }}" class="btn btn-solid animated" data-animation-in="fadeInUp"
+                                        data-delay-in="0.5">تسوق الآن</a>
+                                    @endif
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+</section>
+
+
 
 @endsection
 

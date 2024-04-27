@@ -384,30 +384,41 @@
                                         </div>
                                     </a>
                                     <!-- Vertical Menu -->
-                                    @php
-                                        $categories = DB::table('categories')->get();
-                                    @endphp
-
-                                    <ul @if(count($categories) > 0)id="sub-menu"@endif class="sm pixelstrap sm-vertical">
+                                    <ul @if(count($categories) > 0) id="sub-menu" @endif class="sm pixelstrap sm-vertical">
                                         @foreach($categories as $category)
                                             <li>
                                                 @if (app()->getLocale() == 'arab')
-                                                <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}">{{ $category->category_name_arabic }}</a>
+                                                    <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}">{{ $category->category_name_arabic }}</a>
                                                 @else
-                                                <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}">{{ $category->category_name }}</a>
+                                                    <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}">{{ $category->category_name }}</a>
                                                 @endif
                                                 @php
                                                     $sub_cat = DB::table('parent_sub_categories')->where('parent_category_id', $category->id)->get();
                                                 @endphp
                                                 @if(count($sub_cat) > 0)
-                                                    <ul>
-                                                        @foreach($sub_cat as $each_cat)
-                                                        @if (app()->getLocale() == 'arab')
-                                                        <li><a href="{{ route('sub-category.product', ['categoryName' => str_replace(' ', '-', $category->category_name), 'subCategoryName' => str_replace(' ', '-', $each_cat->sub_cat_name)]) }}">{{ $each_cat->sub_cat_name_arabic }}</a></li>
-                                                        @else
-                                                        <li><a href="{{ route('sub-category.product', ['categoryName' => str_replace(' ', '-', $category->category_name), 'subCategoryName' => str_replace(' ', '-', $each_cat->sub_cat_name)]) }}">{{ $each_cat->sub_cat_name }}</a></li>
-                                                        @endif
-                                                        @endforeach
+                                                    <ul class="mega-menu clothing-menu">
+                                                        <li>
+                                                            <div class="row m-0">
+                                                                <div class="col-xl-6">
+                                                                    <div class="link-section">
+                                                                        <ul>
+                                                                            @foreach($sub_cat as $each_cat)
+                                                                                <li>
+                                                                                    @if (app()->getLocale() == 'arab')
+                                                                                        <a href="{{ route('sub-category.product', ['categoryName' => str_replace(' ', '-', $category->category_name), 'subCategoryName' => str_replace(' ', '-', $each_cat->sub_cat_name)]) }}">{{ $each_cat->sub_cat_name_arabic }}</a>
+                                                                                    @else
+                                                                                        <a href="{{ route('sub-category.product', ['categoryName' => str_replace(' ', '-', $category->category_name), 'subCategoryName' => str_replace(' ', '-', $each_cat->sub_cat_name)]) }}">{{ $each_cat->sub_cat_name }}</a>
+                                                                                    @endif
+                                                                                </li>
+                                                                            @endforeach
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xl-6">
+                                                                    <a href="{{ route('category.product', ['categoryName' => str_replace(' ', '-', $category->category_name)]) }}" class="mega-menu-banner"><img src="{{ asset($category->category_image) }}" alt="" class="img-fluid blur-up lazyload"></a>
+                                                                </div>
+                                                            </div>
+                                                        </li>
                                                     </ul>
                                                 @endif
                                             </li>

@@ -26,6 +26,33 @@
                                                 <div class="col-lg-10">
                                                     <div class="form-group">
                                                         <div class="form-control-wrap">
+                                                            <label for="title" class="form-label">Slider Tittle Arabic</label>
+                                                            <input type="text" class="form-control" name="title_arabic" id="title_arabic" value="" placeholder="Enter Slider Title Arabic">
+                                                            @error('title_arabic')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="title" class="form-label">Slider Description</label>
+                                                            <textarea type="text" class="form-control" name="slider_description" id="title" value="" placeholder="Enter Slider Slider Description"></textarea>
+                                                            @error('slider_description')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="title" class="form-label">Slider Description Arabic</label>
+                                                            <textarea type="text" class="form-control" name="slider_description_arabic" id="slider_description_arabic" value="" placeholder="Enter Slider Slider Description Arabic"></textarea>
+                                                            @error('slider_description_arabic')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
                                                             <label for="title" class="form-label">Slider Link</label>
                                                             <input type="text" class="form-control" name="link" id="title" value="" placeholder="Enter Slider Link">
                                                             @error('link')<i class="text-danger">{{$message}}</i>@enderror

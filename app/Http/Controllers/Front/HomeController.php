@@ -64,7 +64,7 @@ class HomeController extends Controller
 
         $products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->get();
 
-        return view("front.home", compact('data', 'products', 'featured_products', 'best_selling_products', 'popular_products'));
+        return view("front.home",$data, compact('products', 'featured_products', 'best_selling_products', 'popular_products'));
     }
 
 

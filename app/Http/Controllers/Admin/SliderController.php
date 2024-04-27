@@ -47,6 +47,9 @@ class SliderController extends Controller
 
             $slider->slider_title = $request->title;
             $slider->link = $request->link;
+            $slider->slider_description = $request->slider_description;
+            $slider->title_arabic = $request->title_arabic;
+            $slider->slider_description_arabic = $request->slider_description_arabic;
 
             if ($request->hasFile('image')){
 
@@ -115,6 +118,9 @@ class SliderController extends Controller
 
             $slider = Slider::find($d_id);
             $slider->slider_title = $request->title;
+            $slider->slider_description = $request->slider_description;
+            $slider->title_arabic = $request->title_arabic;
+            $slider->slider_description_arabic = $request->slider_description_arabic;
             $slider->link = $request->link;
 
 

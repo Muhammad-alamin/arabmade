@@ -19,9 +19,42 @@
                                                 <div class="col-lg-10">
                                                     <div class="form-group">
                                                         <div class="form-control-wrap">
-                                                            <label for="name" class="form-label">Name</label>
+                                                            <label for="name" class="form-label">Slider Title</label>
                                                             <input type="text" class="form-control" name="title" id="title" value="{{old('title', isset($slider)?$slider->slider_title:null)}}" placeholder="Enter Slider Title">
                                                             @error('title')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="name" class="form-label">Slider Title Arabic</label>
+                                                            <input type="text" class="form-control" name="title_arabic" id="title_arabic" value="{{old('title_arabic', isset($slider)?$slider->title_arabic:null)}}" placeholder="Enter Slider Title Arabic">
+                                                            @error('title_arabic')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="title" class="form-label">Slider Description</label>
+                                                            <textarea type="text" class="form-control" name="slider_description" id="title" value="" placeholder="Enter Slider Description">{{old('slider_description', isset($slider)?$slider->slider_description:null)}}</textarea>
+                                                            @error('slider_description')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="title" class="form-label">Slider Description Arabic</label>
+                                                            <textarea type="text" class="form-control" name="slider_description_arabic" id="title" value="" placeholder="Enter Slider Description Arabic">{{old('slider_description_arabic', isset($slider)?$slider->slider_description_arabic:null)}}</textarea>
+                                                            @error('slider_description_arabic')<i class="text-danger">{{$message}}</i>@enderror
                                                         </div>
                                                     </div>
                                                 </div>
