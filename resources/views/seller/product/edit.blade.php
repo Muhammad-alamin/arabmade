@@ -112,7 +112,7 @@
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="form-group">
-                                                        <label for="country" class="form-label">@lang('public.country')</label>
+                                                        <label for="country" class="form-label">@lang('public.origin_of_product')</label>
                                                         <select class="form-control font-sm select-style1 color-gray-700"  name="product_country">
                                                             <option value="" disabled>@lang('public.country')</option>
                                                             <option value="Afghanistan" {{ old('product_country', $product->product_country) == 'Afghanistan' ? 'selected' : '' }}>Afghanistan</option>
@@ -372,7 +372,7 @@
                                                 </div>
                                                 <div class="col-lg-12">
                                                     <div class="form-group">
-                                                        <label for="countries" class="form-label">Deliver To Countries</label>
+                                                        <label for="countries" class="form-label">@lang('public.deliver_to_countries')</label>
                                                         <select class="form-control" id="js-example-basic-hide-search-multi" name="countries[]" multiple>
                                                             @if (isset($deliverToCountries))
                                                             <optgroup label="Specific Region">

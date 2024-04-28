@@ -114,7 +114,7 @@
 
                                                 <div class="col-lg-6">
                                                     <div class="form-group">
-                                                        <label for="country" class="form-label">@lang('public.Origin of Product')</label>
+                                                        <label for="country" class="form-label">@lang('public.origin_of_product')</label>
                                                         <select class="form-control font-sm select-style1 color-gray-700"  name="product_country">
                                                             <option value="" disabled>@lang('public.country')</option>
                                                             <option value="Afghanistan">Afghanistan</option>
@@ -366,7 +366,7 @@
                                                 </div>
                                                 <div class="col-lg-12">
                                                     <div class="form-group">
-                                                        <label for="country" class="form-label">@lang('public.deliver_to')</label>
+                                                        <label for="country" class="form-label">@lang('public.deliver_to_countries')</label>
                                                         <select class="form-control font-sm select-style1 color-gray-700" id="js-example-basic-hide-search-multi" name="countries[]" multiple="multiple">
                                                             <optgroup label="Sepecific Region">
                                                                 <option value="all">All over the world</option>
