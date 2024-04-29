@@ -680,14 +680,14 @@
                         @if (Route::has('login'))
                             @auth()
                                 @if (auth()->user()->role_as == 'admin')
-                                <li class="onhover-dropdown mobile-account"><a href="{{ route('admin.dashboard') }}"><i class="fa fa-user" aria-hidden="true"></i> @lang('public.dashboard')</a></li>
+                                <a href="{{ route('admin.dashboard') }}"><li class="onhover-dropdown mobile-account"><i class="fa fa-user" aria-hidden="true"></i> @lang('public.dashboard')</li></a>
                                 @elseif (auth()->user()->role_as == 'vendor')
-                                <li class="onhover-dropdown mobile-account"><a href="{{ route('seller.dashboard') }}"><i class="fa fa-user" aria-hidden="true"></i> @lang('public.dashboard')</a></li>
+                                <a href="{{ route('seller.dashboard') }}"><li class="onhover-dropdown mobile-account"><i class="fa fa-user" aria-hidden="true"></i> @lang('public.dashboard')</li></a>
                                 @else
-                                <li class="onhover-dropdown mobile-account"><a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}"><i class="fa fa-user" aria-hidden="true"></i> {{ Str::limit(auth()->user()->name,8) }}</a></li>
+                                <a href="{{ route('front.account.edit', encrypt(auth()->user()->id)) }}"><li class="onhover-dropdown mobile-account"><i class="fa fa-user" aria-hidden="true"></i> {{ Str::limit(auth()->user()->name,8) }}</li></a>
                                 @endif
                             @else
-                            <li class="onhover-dropdown mobile-account"><a href="{{ route('login') }}"><i class="fa fa-user" aria-hidden="true"></i> @lang('public.sign_in')</a></li>
+                            <a href="{{ route('login') }}"><li class="onhover-dropdown mobile-account"><i class="fa fa-user" aria-hidden="true"></i> @lang('public.sign_in')</li></a>
                             @endauth
                         @endif
                     </ul>
@@ -806,6 +806,10 @@
                                             </div>
                                         </div>
                                     </div>
+                                </li>
+                                <li class="onhover-div mobile-cart">
+                                    <div><img src="{{ asset('front/assets/images/icon/cart.png') }}"
+                                            class="img-fluid blur-up lazyload" alt=""><a href="{{ Url('/chatify') }}"><i class="fa-regular fa-message"></i></a></div>
                                 </li>
                                 @endif
                             </ul>

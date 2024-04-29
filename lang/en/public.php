@@ -11,7 +11,7 @@ return [
     'rfq' => 'RFQ',
     'select' => 'Select',
     'store_information' => 'Store Information',
-    'footer_line' => 'Arab Made Marketplace. All rights reserved.',
+    'footer_line' => 'ArabsMade Ecommerce Marketplace. All rights reserved.',
     'filter_by_country' => 'Filter by Origin',
     'origin_of_product' => 'Origin of product',
     'origin' => 'Origin',

@@ -6,7 +6,7 @@ return [
     | Messenger display name
     |-------------------------------------
     */
-    'name' => env('CHATIFY_NAME', 'Kraftee'),
+    'name' => env('CHATIFY_NAME', 'ArabsMade'),
 
     /*
     |-------------------------------------
