@@ -99,8 +99,11 @@ class HomeController extends Controller
 
         $totalProducts = $query->count(); // Count the total number of products
 
+        $flag = Product::where('vendor_id', $vendor->id)->first();
+
         $data['products'] = $query->paginate(15);
-        return view("front.vendorDetails", $data, compact('vendor', 'totalProducts'));
+
+        return view("front.vendorDetails", $data, compact('vendor','flag','totalProducts'));
     }
 
     public function vendorReview($id)
@@ -255,7 +258,7 @@ class HomeController extends Controller
             if ($selectedCountry) {
                 // Modify the query to check if the selected country is in the deliver_to_countries column
                 $product = $query->whereJsonContains('deliver_to_countries', $selectedCountry);
-                
+
             }
         }
 
@@ -293,6 +296,50 @@ class HomeController extends Controller
         return view('front.product', compact('products', 'categories', 'brand'));
     }
 
+    public function filterProducts(Request $request)
+{
+    // Get the category ID from the request
+    $categoryId = $request->input('category_id');
+
+    // Get the min and max price from the request
+    $minPrice = $request->input('min_price');
+    $maxPrice = $request->input('max_price');
+
+    // Get the brand filters from the request
+    $brandFilters = $request->input('brand_ids');
+
+    // Get the country filters from the request
+    $countryFilters = $request->input('countryFilter');
+
+    // Query to fetch products
+    $query = Product::query();
+
+    // Filter by category if category ID is provided
+    if ($categoryId) {
+        $query->where('category_id', $categoryId);
+    }
+
+    // Filter by price range if min and max price are provided
+    if ($minPrice && $maxPrice) {
+        $query->whereBetween('product_regular_price', [$minPrice, $maxPrice]);
+    }
+
+    // Filter by brand if brand filters are provided
+    if ($brandFilters) {
+        $query->whereIn('vendor_id', $brandFilters);
+    }
+
+    // Filter by country if country filters are provided
+    if ($countryFilters) {
+        $query->whereIn('product_country', $countryFilters);
+    }
+
+    // Fetch filtered products
+    $products = $query->get();
+
+    // Return the filtered products as HTML (or JSON if preferred)
+    return view('front.product-list', compact('products'));
+}
 
     public function fetch_category_product(Request $request, $categoryName) {
         $query = $this->buildProductQuery($request, $categoryName, null);

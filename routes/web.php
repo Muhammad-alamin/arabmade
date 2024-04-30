@@ -50,6 +50,7 @@ use App\Http\Controllers\Seller\WithdrawController;
 
 Route::get('/', [HomeController::class,'index'])->name('home');
 
+
 // Route::get('/', function () {
 //     return view('front.home');
 // })->name('home');
@@ -494,6 +495,11 @@ Route::get('front/product/details/{id}',[ProductController::class,'details'])->n
 Route::post('/update-quantity', [ProductController::class, 'updateQuantity'])->name('update.quantity');
 Route::post('/request-order', [OrderController::class, 'requestOrder'])->name('request.order')->middleware('web');
 Route::get('shop',[HomeController::class,'fetch_all_product'])->name('front.shop');
+// web.php
+Route::get('/filter-products',[HomeController::class,'filterProducts']);
+
+
+
 Route::get('category-product/bulk/{categoryName}', [HomeController::class, 'fetch_category_product'])->name('category.product');
 Route::get('sub-category-product/bulk/{categoryName}/{subCategoryName}',[HomeController::class,'fetch_sub_category_product'])->name('sub-category.product');
 Route::match(['get','post'],'/search',[HomeController::class,'search'])->name('front.product.search');

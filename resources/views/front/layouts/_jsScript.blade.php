@@ -39,6 +39,99 @@
 <script src="{{ asset('front/assets/js/color-setting.js') }}"></script>
 <script src="{{ asset('front/assets/js/custom-slick-animated.js') }}"></script>
 
+<script>
+$(document).ready(function() {
+    var selectedCategoryId = null; // Initialize selected category ID variable
+    var selectedBrandIds = []; // Initialize selected brand IDs array
+    var selectedCountryFilters = []; // Initialize selected country filters array
+
+    // Function to filter products
+    function filterProducts(categoryId, brandIds, countryFilters, minPrice, maxPrice) {
+        // Make an AJAX request to fetch filtered products
+        $.ajax({
+            url: '/filter-products', // Replace with your filter endpoint
+            method: 'GET',
+            data: {
+                category_id: categoryId,
+                brand_ids: brandIds,
+                countryFilter: countryFilters,
+                min_price: minPrice,
+                max_price: maxPrice
+            },
+            success: function(response) {
+                // Update the product-list div with the retrieved products
+                $('#product-list').html(response);
+            },
+            error: function(xhr, status, error) {
+                console.error(xhr.responseText);
+                // Handle error if necessary
+            }
+        });
+    }
+
+    // Event listener for category links
+    $('.category-link').click(function(e) {
+        e.preventDefault(); // Prevent default link behavior
+
+        // Get the category ID from the data attribute
+        selectedCategoryId = $(this).data('category-id');
+
+        // Call the filterProducts function with the selected category ID, brand IDs, country filters, and price range
+        filterProducts(selectedCategoryId, selectedBrandIds, selectedCountryFilters, $('.min_price').val(), $('.max_price').val());
+    });
+
+    // Event listener for brand checkboxes
+    $('input[name="brandFilter[]"]').change(function() {
+        // Get the selected brand IDs
+        selectedBrandIds = $('input[name="brandFilter[]"]:checked').map(function() {
+            return $(this).val();
+        }).get();
+
+        // Call the filterProducts function with the selected category ID, brand IDs, country filters, and price range
+        filterProducts(selectedCategoryId, selectedBrandIds, selectedCountryFilters, $('.min_price').val(), $('.max_price').val());
+    });
+
+    // Event listener for country checkboxes
+    $('input[name="countryFilter[]"]').change(function() {
+        // Get the selected country filters
+        selectedCountryFilters = $('input[name="countryFilter[]"]:checked').map(function() {
+            return $(this).val();
+        }).get();
+
+        // Call the filterProducts function with the selected category ID, brand IDs, country filters, and price range
+        filterProducts(selectedCategoryId, selectedBrandIds, selectedCountryFilters, $('.min_price').val(), $('.max_price').val());
+    });
+
+    // Event listener for price range form submission
+    $('.price-range').submit(function(e) {
+        e.preventDefault(); // Prevent default form submission
+
+        // Get the price range from the input fields
+        var minPrice = $('.min_price').val();
+        var maxPrice = $('.max_price').val();
+
+        // Call the filterProducts function with the selected category ID, brand IDs, country filters, and price range
+        filterProducts(selectedCategoryId, selectedBrandIds, selectedCountryFilters, minPrice, maxPrice);
+    });
+
+    // Event listener for input change in price range fields
+    $('.min_price, .max_price').on('input', function() {
+        // Get the price range from the input fields
+        var minPrice = $('.min_price').val();
+        var maxPrice = $('.max_price').val();
+
+        // Call the filterProducts function with the selected category ID, brand IDs, country filters, and price range
+        filterProducts(selectedCategoryId, selectedBrandIds, selectedCountryFilters, minPrice, maxPrice);
+    });
+});
+
+
+    // Initially load products on page load (for example, with the first category)
+$(document).ready(function(){
+    filterCategories(defaultCategoryId);
+});
+</script>
+
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
     var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
@@ -54,7 +147,6 @@
     <!--End of Tawk.to Script-->
 
 <script>
-
 
 $(".userLogin").click(function () {
         Command: toastr["warning"]("Login to add products in your Wishlist")
@@ -175,7 +267,7 @@ $(document).ready(function() {
             }
         });
     });
-    
+
 </script>
 
 
