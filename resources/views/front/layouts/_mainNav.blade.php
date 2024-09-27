@@ -764,12 +764,28 @@
                         $header_contents = DB::table('header_contents')->first();
                     ?>
                     @if (isset($header_contents->logo))
-                    <div class="brand-logo layout2-logo">
-                        <a href="{{ route('home') }}"><img src="{{asset($header_contents->logo)}}" style="height: 30px;" class="img-fluid blur-up lazyload"
-                            alt="">
-                        </a>
-                    </div>
+                        <div class="brand-logo layout2-logo">
+                            <a href="{{ route('home') }}">
+                                <img src="{{ asset($header_contents->logo) }}" class="img-fluid blur-up lazyload" alt="">
+                            </a>
+                        </div>
                     @endif
+                    <style>
+                        /* Add this to your CSS file or within a <style> tag in your Blade file */
+
+.brand-logo img {
+    max-width: 200px; /* Adjust for desktop view */
+    height: auto; /* Keep aspect ratio */
+}
+
+@media (max-width: 768px) { /* Mobile view */
+    .brand-logo img {
+        max-width: 150px; /* Adjust for mobile view */
+    }
+}
+
+                    </style>
+
                     <div class="menu-right pull-right">
                         <div class="icon-nav">
                             <ul>
