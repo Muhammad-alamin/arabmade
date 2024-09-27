@@ -409,7 +409,7 @@
                                     <p class="animated d-lg-block d-none" data-delay-in="1.4"
                                         data-animation-in="fadeInUp">{{ $slider->slider_description }}</p>
                                     <a href="{{ $slider->link }}" class="btn btn-solid animated" data-animation-in="fadeInUp"
-                                        data-delay-in="0.5">shop now</a>
+                                        data-delay-in="0.5">Buy now</a>
                                     @else
                                         <h1 class="animated font-cormorant" data-animation-in="fadeInUp"
                                         data-delay-in="1.3">{{ $slider->title_arabic }}</h1>
