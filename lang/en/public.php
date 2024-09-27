@@ -22,6 +22,8 @@ return [
     'sign_in' => 'Sign In',
     'best_selling_products' => 'Best Selling Products',
     'latest_trends_description' => "The leading B2B e-commerce platform for global trade in electronics, connecting buyers and suppliers.",
+    'popular_trends_description' => "Explore millions of offerings tailored to your business needs",
+    'best_trends_description' => "The only B2B e-commerce platform for global electronics trade that allows buyers to purchase in bulk using USDT, while sellers receive USD through our exclusive payment aggregator, Mandioca. Be part of the first-ever solution for seamless crypto-to-fiat transactions in the electronics industry!",
     'featured_products' => 'Featured Products',
     'popular_products' => 'Popular Products',
     'add_to_wishlist' => 'Add to Wishlist',

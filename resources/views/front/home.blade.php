@@ -80,7 +80,7 @@
     <div class="row">
         <div class="col-lg-6 offset-lg-3">
             <div class="product-para">
-                <p class="text-center">@lang('public.latest_trends_description')</p>
+                <p class="text-center">@lang('public.best_trends_description')</p>
             </div>
         </div>
     </div>
@@ -294,7 +294,7 @@
     <div class="row">
         <div class="col-lg-6 offset-lg-3">
             <div class="product-para">
-                <p class="text-center">@lang('public.latest_trends_description')</p>
+                <p class="text-center">@lang('public.popular_trends_description')</p>
             </div>
         </div>
     </div>
