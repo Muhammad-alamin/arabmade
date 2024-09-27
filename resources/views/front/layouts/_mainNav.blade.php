@@ -698,7 +698,7 @@
     <div class="container">
         <div class="row">
             <div class="col-sm-12">
-                <div class="main-menu border-section border-top-0" style="height: 80px;">
+                <div class="main-menu border-section border-top-0" style="height: 100px;">
                     <div class="menu-left">
                         <div class="navbar">
                             <a href="javascript:void(0)" onclick="openNav()">
