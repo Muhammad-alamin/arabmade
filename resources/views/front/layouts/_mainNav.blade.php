@@ -698,7 +698,7 @@
     <div class="container">
         <div class="row">
             <div class="col-sm-12">
-                <div class="main-menu border-section border-top-0" style="height: 100px;">
+                <div class="main-menu border-section border-top-0" style="height: 80px;">
                     <div class="menu-left">
                         <div class="navbar">
                             <a href="javascript:void(0)" onclick="openNav()">
@@ -773,16 +773,16 @@
                     <style>
                         /* Add this to your CSS file or within a <style> tag in your Blade file */
 
-.brand-logo img {
-    max-width: 200px; /* Adjust for desktop view */
-    height: auto; /* Keep aspect ratio */
-}
+                    .brand-logo img {
+                        max-width: 300px; /* Adjust for desktop view */
+                        height: auto; /* Keep aspect ratio */
+                    }
 
-@media (max-width: 768px) { /* Mobile view */
-    .brand-logo img {
-        max-width: 150px; /* Adjust for mobile view */
-    }
-}
+                    @media (max-width: 768px) { /* Mobile view */
+                        .brand-logo img {
+                            max-width: 200px; /* Adjust for mobile view */
+                        }
+                    }
 
                     </style>
 
