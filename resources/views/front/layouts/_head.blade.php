@@ -15,7 +15,7 @@
     <meta name="csrf-token" content="{{csrf_token()}}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ asset('front/assets/images/favicon/22.png') }}" type="image/x-icon">
-    <!-- <link rel="shortcut icon" href="{{ asset('front/assets/images/favicon/22.png') }}" type="image/x-icon"> -->
+    <link rel="shortcut icon" href="{{ asset('front/assets/images/favicon/22.png') }}" type="image/x-icon">
     @if (isset($mainPageSeo->mainpage_seo_title))
         <title>{{$mainPageSeo->mainpage_seo_title}}. @yield('title')</title>
     @endif
