@@ -14,10 +14,7 @@
     <meta name="author" content="multikart">
     <meta name="csrf-token" content="{{csrf_token()}}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('front/assets/images/favicon/180x180.png') }}">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('front/assets/images/favicon/192x192.png') }}">
-    <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('front/assets/images/favicon/512x512.png') }}">
-
+    <link rel="icon" href="{{ asset('front/assets/images/favicon/22.png') }}" type="image/x-icon">
     <!-- <link rel="shortcut icon" href="{{ asset('front/assets/images/favicon/22.png') }}" type="image/x-icon"> -->
     @if (isset($mainPageSeo->mainpage_seo_title))
         <title>{{$mainPageSeo->mainpage_seo_title}}. @yield('title')</title>
