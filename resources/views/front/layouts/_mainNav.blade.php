@@ -698,7 +698,7 @@
     <div class="container">
         <div class="row">
             <div class="col-sm-12">
-                <div class="main-menu border-section border-top-0">
+                <div class="main-menu border-section border-top-0" style="height: 100px;">
                     <div class="menu-left">
                         <div class="navbar">
                             <a href="javascript:void(0)" onclick="openNav()">
@@ -840,7 +840,7 @@
             <div class="col-lg-12">
                 <div class="main-nav-center">
                     <nav id="main-nav">
-                        <div class="toggle-nav"><i class="fa fa-bars sidebar-bar" style="color: white"></i></div>
+                        <div class="toggle-nav" style="padding-top: 10px;"><i class="fa fa-bars sidebar-bar" style="color: white"></i></div>
                         <ul id="main-menu" class="sm pixelstrap sm-horizontal">
                             <li>
                                 <div class="mobile-back text-end">@lang('public.back')<i class="fa fa-angle-right ps-2"
