@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'welcome' => 'Welcome to Our store Arab made',
+    'welcome' => 'Welcome to Mandiocabuy',
     'wishlist' => 'Wishlist',
     'call_us' => 'Call Us',
     'home' => 'Home',
@@ -11,7 +11,7 @@ return [
     'rfq' => 'RFQ',
     'select' => 'Select',
     'store_information' => 'Store Information',
-    'footer_line' => 'ArabsMade Ecommerce Marketplace. All rights reserved.',
+    'footer_line' => 'Mandiocabuy Ecommerce Marketplace.',
     'filter_by_country' => 'Filter by Origin',
     'origin_of_product' => 'Origin of product',
     'origin' => 'Origin',
@@ -21,7 +21,7 @@ return [
     'trade_assurance' => 'Trade Assurance',
     'sign_in' => 'Sign In',
     'best_selling_products' => 'Best Selling Products',
-    'latest_trends_description' => "Looking for the latest trends in clothing, shoes and accessories? Welcome to our 'Latest Drops' edit, bringing you all the latest styles from all your fave brands.",
+    'latest_trends_description' => "The leading B2B e-commerce platform for global trade in electronics, connecting buyers and suppliers.",
     'featured_products' => 'Featured Products',
     'popular_products' => 'Popular Products',
     'add_to_wishlist' => 'Add to Wishlist',
