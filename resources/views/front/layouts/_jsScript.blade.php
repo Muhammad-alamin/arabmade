@@ -132,48 +132,19 @@ $(document).ready(function(){
 });
 </script>
 
-<!-- Start of Tawk.to Script -->
+<!--Start of Tawk.to Script-->
 <script type="text/javascript">
-    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
     (function(){
-        var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-        s1.async = true;
-        s1.src = 'https://embed.tawk.to/66166ad41ec1082f04e0c85f/1hr3p2k36';
-        s1.charset = 'UTF-8';
-        s1.setAttribute('crossorigin', '*');
-        s0.parentNode.insertBefore(s1, s0);
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/66166ad41ec1082f04e0c85f/1hr3p2k36';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
     })();
-
-    // Function to replace the avatar once Tawk.to is loaded
-    Tawk_API.onLoad = function() {
-        // URL to your custom avatar image
-        var customAvatarUrl = 'https://yourwebsite.com/path/to/your-avatar.jpg'; // Replace with your avatar URL
-
-        // Use MutationObserver to observe when the Tawk.to DOM element is inserted
-        var observer = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-                // Find the avatar img element
-                var tawkAvatarImg = document.querySelector('.tawk-avatar-image img'); // Adjusted selector for the img
-
-                // If the avatar img element is available, update its src attribute
-                if (tawkAvatarImg) {
-                    tawkAvatarImg.src = customAvatarUrl;  // Change the image source to your custom avatar
-                    observer.disconnect(); // Stop observing once avatar is replaced
-                }
-            });
-        });
-
-        // Start observing the body for changes
-        observer.observe(document.body, {
-            childList: true, // Monitor child nodes being added/removed
-            subtree: true    // Observe all child elements, not just direct children
-        });
-    };
 </script>
-<!-- End of Tawk.to Script -->
-
-
-
+    <!--End of Tawk.to Script-->
 
 <script>
 
