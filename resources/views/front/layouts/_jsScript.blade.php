@@ -132,19 +132,35 @@ $(document).ready(function(){
 });
 </script>
 
-<!--Start of Tawk.to Script-->
+<!-- Start of Tawk.to Script -->
 <script type="text/javascript">
-    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
     (function(){
-    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-    s1.async=true;
-    s1.src='https://embed.tawk.to/66166ad41ec1082f04e0c85f/1hr3p2k36';
-    s1.charset='UTF-8';
-    s1.setAttribute('crossorigin','*');
-    s0.parentNode.insertBefore(s1,s0);
+        var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = 'https://embed.tawk.to/66166ad41ec1082f04e0c85f/1hr3p2k36';
+        s1.charset = 'UTF-8';
+        s1.setAttribute('crossorigin', '*');
+        s0.parentNode.insertBefore(s1, s0);
     })();
+
+    // Customize the Tawk.to widget after it's fully loaded
+    Tawk_API.onLoad = function() {
+        // Use your custom avatar URL here
+        var customAvatarUrl = 'https://mandiocabuy.com/images/header/logo/2824-phpO7H81B.png';
+
+        // Wait for the widget to load the default avatar and then replace it
+        var interval = setInterval(function(){
+            var tawkAvatar = document.querySelector('.tawk-avatar');
+            if(tawkAvatar) {
+                tawkAvatar.style.backgroundImage = 'url(' + customAvatarUrl + ')';
+                clearInterval(interval); // Stop checking once avatar is replaced
+            }
+        }, 500); // Adjust the interval time if necessary
+    };
 </script>
-    <!--End of Tawk.to Script-->
+<!-- End of Tawk.to Script -->
+
 
 <script>
 
