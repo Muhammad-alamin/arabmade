@@ -144,22 +144,21 @@ $(document).ready(function(){
         s0.parentNode.insertBefore(s1, s0);
     })();
 
-    // Customize the Tawk.to widget after it's fully loaded
+    // Function to replace the avatar once Tawk.to is loaded
     Tawk_API.onLoad = function() {
-        // Use your custom avatar URL here
-        var customAvatarUrl = 'https://mandiocabuy.com/images/header/logo/2824-phpO7H81B.png';
-
-        // Wait for the widget to load the default avatar and then replace it
-        var interval = setInterval(function(){
-            var tawkAvatar = document.querySelector('.tawk-avatar');
-            if(tawkAvatar) {
+        var customAvatarUrl = 'https://yourwebsite.com/path/to/your-avatar.jpg'; // Replace with your avatar URL
+        var checkAvatar = setInterval(function(){
+            var tawkAvatar = document.querySelector('.tawk-min-chat-avatar .tawk-avatar'); // Adjusted selector
+            if (tawkAvatar) {
                 tawkAvatar.style.backgroundImage = 'url(' + customAvatarUrl + ')';
-                clearInterval(interval); // Stop checking once avatar is replaced
+                tawkAvatar.style.backgroundSize = 'cover'; // Ensure the image is correctly sized
+                clearInterval(checkAvatar); // Stop checking once avatar is replaced
             }
-        }, 500); // Adjust the interval time if necessary
+        }, 500);
     };
 </script>
 <!-- End of Tawk.to Script -->
+
 
 
 <script>
