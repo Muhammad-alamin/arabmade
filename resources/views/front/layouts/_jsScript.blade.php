@@ -146,18 +146,32 @@ $(document).ready(function(){
 
     // Function to replace the avatar once Tawk.to is loaded
     Tawk_API.onLoad = function() {
+        // URL to your custom avatar image
         var customAvatarUrl = 'https://yourwebsite.com/path/to/your-avatar.jpg'; // Replace with your avatar URL
-        var checkAvatar = setInterval(function(){
-            var tawkAvatar = document.querySelector('.tawk-min-chat-avatar .tawk-avatar'); // Adjusted selector
-            if (tawkAvatar) {
-                tawkAvatar.style.backgroundImage = 'url(' + customAvatarUrl + ')';
-                tawkAvatar.style.backgroundSize = 'cover'; // Ensure the image is correctly sized
-                clearInterval(checkAvatar); // Stop checking once avatar is replaced
-            }
-        }, 500);
+
+        // Use MutationObserver to observe when the Tawk.to DOM element is inserted
+        var observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                // Find the avatar img element
+                var tawkAvatarImg = document.querySelector('.tawk-avatar-image img'); // Adjusted selector for the img
+
+                // If the avatar img element is available, update its src attribute
+                if (tawkAvatarImg) {
+                    tawkAvatarImg.src = customAvatarUrl;  // Change the image source to your custom avatar
+                    observer.disconnect(); // Stop observing once avatar is replaced
+                }
+            });
+        });
+
+        // Start observing the body for changes
+        observer.observe(document.body, {
+            childList: true, // Monitor child nodes being added/removed
+            subtree: true    // Observe all child elements, not just direct children
+        });
     };
 </script>
 <!-- End of Tawk.to Script -->
+
 
 
 
