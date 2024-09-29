@@ -714,7 +714,10 @@
                                     </a>
                                     <!-- Vertical Menu -->
                                     @php
-                                        $categories = DB::table('categories')->orderBy('id', 'asc')->get();
+                                    $categories = DB::table('categories')
+                                    ->orderBy('id', 'asc')
+                                    ->get();
+                                    dd($categories);
                                     @endphp
                                     <ul @if(count($categories) > 0) id="sub-menu" @endif class="sm pixelstrap sm-vertical">
                                         @foreach($categories as $category)
