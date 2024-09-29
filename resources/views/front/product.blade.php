@@ -55,7 +55,7 @@
                                         </li>
                                     @endforeach
                                 </ul>
-
+                                
                                 <div>
                                     <div class="collapse" id="moreMenu">
                                         <ul class="list-nav-arrow">

@@ -714,9 +714,11 @@
                                     </a>
                                     <!-- Vertical Menu -->
                                     @php
-                                    $categories = DB::table('categories')
-                                    ->orderBy('id', 'desc')
-                                    ->get();
+                                        $excludedCategories = [8, 9, 10, 11, 12, 13, 15, 16, 17]; // IDs of categories to exclude
+                                        $categories = DB::table('categories')
+                                                        ->whereNotIn('id', $excludedCategories) // Exclude specific categories
+                                                        ->orderBy('id', 'desc')
+                                                        ->get();
                                     @endphp
                                     <ul @if(count($categories) > 0) id="sub-menu" @endif class="sm pixelstrap sm-vertical">
                                         @foreach($categories as $category)
