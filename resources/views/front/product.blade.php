@@ -77,7 +77,6 @@
                                     <a class="link-see-more mt-5" data-bs-toggle="collapse" href="#moreMenu" role="button" aria-expanded="false" aria-controls="moreMenu" style="font-size: medium; color: orange;">@lang('public.see_more')</a>
                                 </div>
                             </div>
-
                         </div>
                         <!-- price filter start here -->
                         <div class="collection-collapse-block open">

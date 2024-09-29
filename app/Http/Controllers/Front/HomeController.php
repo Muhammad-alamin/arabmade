@@ -289,8 +289,10 @@ class HomeController extends Controller
         $products = $query->paginate(12);
 
 
-        // Get categories and brands
-        $categories = Category::orderBy('id', 'desc')->get();
+        // Exclude certain category IDs (e.g., 9, 10, 11)
+        $excludedCategories = [8, 9, 10, 11, 12, 13, 15, 16, 17];
+        $categories = Category::whereNotIn('id', $excludedCategoryIds)->orderBy('id', 'desc')->get();
+
         $brand = User::where('role_as', 'vendor')->orderBy('id', 'desc')->get();
 
         return view('front.product', compact('products', 'categories', 'brand'));
@@ -348,7 +350,9 @@ class HomeController extends Controller
         $products = $query->paginate(8);
 
         // Get categories and brands
-        $categories = Category::orderBy('id', 'desc')->get();
+        // Exclude certain category IDs (e.g., 9, 10, 11)
+        $excludedCategories = [8, 9, 10, 11, 12, 13, 15, 16, 17];
+        $categories = Category::whereNotIn('id', $excludedCategoryIds)->orderBy('id', 'desc')->get();
         $brand = User::where('role_as', 'vendor')->orderBy('id', 'desc')->get();
 
         return view('front.product', compact('products', 'categories', 'brand'));
