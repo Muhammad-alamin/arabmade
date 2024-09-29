@@ -291,7 +291,7 @@ class HomeController extends Controller
 
         // Exclude certain category IDs (e.g., 9, 10, 11)
         $excludedCategories = [8, 9, 10, 11, 12, 13, 15, 16, 17];
-        $categories = Category::whereNotIn('id', $excludedCategoryIds)->orderBy('id', 'desc')->get();
+        $categories = Category::whereNotIn('id', $excludedCategories)->orderBy('id', 'desc')->get();
 
         $brand = User::where('role_as', 'vendor')->orderBy('id', 'desc')->get();
 
@@ -352,7 +352,7 @@ class HomeController extends Controller
         // Get categories and brands
         // Exclude certain category IDs (e.g., 9, 10, 11)
         $excludedCategories = [8, 9, 10, 11, 12, 13, 15, 16, 17];
-        $categories = Category::whereNotIn('id', $excludedCategoryIds)->orderBy('id', 'desc')->get();
+        $categories = Category::whereNotIn('id', $excludedCategories)->orderBy('id', 'desc')->get();
         $brand = User::where('role_as', 'vendor')->orderBy('id', 'desc')->get();
 
         return view('front.product', compact('products', 'categories', 'brand'));
