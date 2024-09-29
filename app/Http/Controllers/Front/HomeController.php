@@ -37,7 +37,7 @@ use Illuminate\Support\Facades\Session;
 class HomeController extends Controller
 {
     public function index(){
-        $data['categories'] = Category::all();
+        $data['categories'] = Category::orderBy('id', 'asc')->get();
         $data['subCategories'] = ParentSubCategory::all();
         $data['sliders'] = Slider::all();
 
