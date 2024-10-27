@@ -75,7 +75,7 @@
         <div class="mobile-nav-menu">
             <ul>
                 <li style="margin-right: 10px;"><a href="{{ route('trackOrder') }}" style="color: #222">Track Order</a></li>
-                <li style="margin-right: 10px;">
+                {{-- <li style="margin-right: 10px;">
                     <a href="#ex1" rel="modal:open" style="color: #222">Deliver To</a>
                     <!-- Modal HTML embedded directly into document -->
                     <div id="ex1" class="modal" style="height: 400px;">
@@ -346,7 +346,7 @@
                             </div>
                         </div>
                     </div>
-                </li>
+                </li> --}}
                 <li>
                     <div class="lngg">
                         <select onChange="top.location.href=this.options[this.selectedIndex].value;" class="selectpicker" data-width="fit">
@@ -371,22 +371,21 @@
                     <div class="header-contact">
                         <ul>
                             <li>@lang('public.welcome')</li>
-                            <li id="deliver-to" style="cursor: pointer;">
+                            {{-- <li id="deliver-to" style="cursor: pointer;">
                                 <i class="fa fa-map-marker" aria-hidden="true"></i>
                                 <a href="#ex1" rel="modal:open" style="color: white">
                                    @lang('public.deliver_to') {{ Illuminate\Support\Facades\Session::get('selected_country') }}
                                 </a>
-                            </li>
+                            </li> --}}
                         </ul>
                     </div>
                 </div>
                 <!-- Modal HTML embedded directly into document -->
-                <div id="ex1" class="modal" style="height: 400px;">
+                {{-- <div id="ex1" class="modal" style="height: 400px;">
                     <div class="modal-dialog modal-sm">
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h5 class="modal-title">@lang('public.country')</h5>
-                                {{-- <button type="button" class="close" data-dismiss="modal">&times;</button> --}}
                             </div>
                             <form action="{{ route('store.country') }}" method="post">
                                 @csrf
@@ -660,7 +659,7 @@
                     max-width: 300px;
                 }
 
-                </style>
+                </style> --}}
                 <div class="col-lg-6 text-end">
                     <ul class="header-dropdown">
                         <li class="mobile-wishlist"><a href="{{ route('wishlist') }}"><i class="fa fa-heart" aria-hidden="true"></i>@lang('public.wishlist')</a></li>
