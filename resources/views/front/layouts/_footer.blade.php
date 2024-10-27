@@ -20,21 +20,38 @@
                                     <ul class="contact-list">
                                         @if (isset($header_contents->address))
                                             @if (app()->getLocale() == 'arab')
-                                            <li><i class="fa fa-map-marker"></i>{{ $header_contents->address_arabic }}</li>
+                                                <li><i class="fa fa-map-marker"></i>{{ $header_contents->address_arabic }}</li>
                                             @else
-                                            <li><i class="fa fa-map-marker"></i>{{ $header_contents->address }}</li>
+                                                <li><i class="fa fa-map-marker"></i>{{ $header_contents->address }}</li>
                                             @endif
                                         @endif
-                                        @if (isset($header_contents->phone))
-                                        <li><i class="fa fa-phone"></i>Call Us: {{ $header_contents->phone }}</li>
-                                        @endif
-                                        @if (isset($header_contents->email))
-                                        <li><i class="fa fa-envelope"></i>Email Us: {{ $header_contents->email }}</li>
-                                        @endif
+                                            <li>
+                                                <a href="https://wa.me/{{ preg_replace('/\D/', '', $header_contents->phone) }}" target="_blank" class="whatsapp-button">
+                                                    <img src="{{ asset('front/assets/images/whatsapp-icon.png')}}" alt="WhatsApp" style="width: 16px; height: 16px; margin-right: 5px;">
+                                                    Chat with us on WhatsApp
+                                                </a>
+                                            </li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
+                        <style>
+                        .whatsapp-button {
+    color: #fff;
+    background-color: #25D366;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+}
+
+.whatsapp-button i {
+    margin-right: 5px;
+}
+
+                        </style>
                         {{-- <div class="footer-social">
                             <ul>
                                 <li><a href="#"><i class="fa fa-facebook-f"></i></a></li>
