@@ -26,7 +26,7 @@
                                             @endif
                                         @endif
                                             <li>
-                                                <a href="https://wa.me/{{ preg_replace('/\D/', '', $header_contents->phone) }}" target="_blank" class="whatsapp-button">
+                                                <a href="https://wa.me/{{ preg_replace('/\D/', '', $header_contents->phone) }}" target="_blank" class="whatsapp-button1">
                                                     <img src="{{ asset('front/assets/images/whatsapp-icon.png')}}" alt="WhatsApp" style="width: 16px; height: 16px; margin-right: 5px;">
                                                     Chat with us on WhatsApp
                                                 </a>
@@ -36,20 +36,20 @@
                             </div>
                         </div>
                         <style>
-                        .whatsapp-button {
-    color: #fff;
-    background-color: #25D366;
-    padding: 10px 15px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: bold;
-    display: inline-flex;
-    align-items: center;
-}
+                        .whatsapp-button1 {
+                            color: #fff;
+                            background-color: #25D366;
+                            padding: 10px 15px;
+                            border-radius: 5px;
+                            text-decoration: none;
+                            font-weight: bold;
+                            display: inline-flex;
+                            align-items: center;
+                        }
 
-.whatsapp-button i {
-    margin-right: 5px;
-}
+                        .whatsapp-button1 i {
+                            margin-right: 5px;
+                        }
 
                         </style>
                         {{-- <div class="footer-social">
