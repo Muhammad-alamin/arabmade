@@ -134,3 +134,29 @@
     </div>
 </footer>
 <!-- footer end -->
+
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/16463166970" class="whatsapp-button" target="_blank">
+    <img src="{{asset('front/assets/images/whatsapp-icon.png')}}" alt="WhatsApp" />
+</a>
+
+<!-- Add this CSS to style the floating button -->
+<style>
+.whatsapp-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366; /* WhatsApp green color */
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    z-index: 1000;
+}
+
+.whatsapp-button img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+</style>
